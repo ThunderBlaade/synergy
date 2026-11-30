@@ -2655,7 +2655,7 @@ async function poll(){if(!hasPC())return setTimeout(poll,20000);try{const j=awai
 setTimeout(poll,4000);
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.)/.test(location.hostname)))navigator.serviceWorker.register(STATIC?'./sw.js':'/sw.js').catch(()=>{});
 // stay up to date: when a newer Momentum is published, switch to it by itself at a quiet moment (never mid-call or mid-typing)
-const BUILD='20261130195440';let UPD=false;
+const BUILD='20261130234532';let UPD=false;
 async function updCheck(){if(!STATIC||BUILD.startsWith('__')||!navigator.onLine)return;try{const t=await (await fetch('sw.js?'+Date.now(),{cache:'no-store'})).text();const m=t.match(/momentum-(\d+)/);if(m&&m[1]!==BUILD)UPD=true}catch(e){}updApply()}
 function updApply(){if(!UPD)return;const busy=(typeof LV!=='undefined'&&LV.on)||talking||($('ask')&&$('ask').value)||document.querySelector('.sheet.on')||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName));
  if(busy){setTimeout(updApply,15000);return}UPD=false;try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})}catch(e){}setTimeout(()=>location.reload(),400)}
@@ -3288,4 +3288,421 @@ spRefresh();document.addEventListener('visibilitychange',()=>{if(!document.hidde
 
 
 render();sync();gFloatInit();
-</script></body></html>
+</script><style>
+/* ===== The Grimoire: The Body of Knowledge ===== */
+#bok{position:fixed;inset:0;z-index:135;background:#0c0b0a;color:#e9e1d0;opacity:0;pointer-events:none;transition:opacity .45s ease;overflow:hidden;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-user-select:none;user-select:none}
+#bok.on{opacity:1;pointer-events:auto}
+#bok .bkv{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+#bok .bkv.off{opacity:0;pointer-events:none;transform:scale(1.03)}
+#bok .bkin{position:relative;max-width:460px;margin:0 auto;min-height:100%;padding:calc(env(safe-area-inset-top) + 22px) 26px calc(env(safe-area-inset-bottom) + 40px);box-sizing:border-box;text-align:center}
+#bok button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bkmom{font:500 10px/1 var(--sans);letter-spacing:.62em;text-indent:.62em;opacity:.62;text-transform:uppercase}
+.bkcap{font:500 9.5px/1.4 var(--sans);letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;opacity:.6}
+/* hall */
+#bkhall{background:radial-gradient(120% 60% at 50% 38%,#2a2620 0%,#151412 48%,#0a0908 100%)}
+#bkhall .bkarch{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#bkhall .bkin{display:flex;flex-direction:column;align-items:center}
+.bkx{position:absolute;left:18px;top:calc(env(safe-area-inset-top) + 14px);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#cdb98e;opacity:.7;z-index:3}
+.bkx svg{width:20px;height:20px}
+.bktitle{position:relative;margin:16px 0 2px;width:100%}
+.bktitle svg{position:absolute;left:50%;top:50%;width:330px;height:110px;transform:translate(-50%,-50%);pointer-events:none}
+.bktitle h2{position:relative;margin:0;font-weight:400;font-size:33px;letter-spacing:.1em;text-indent:.1em;color:#c9ad74;line-height:1.5}
+/* Insight */
+.bkins{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;height:64px;margin:4px 0 0;width:100%}
+.bkeye{flex:none;width:112px;height:60px;transition:width .55s cubic-bezier(.2,.8,.2,1),height .55s cubic-bezier(.2,.8,.2,1)}
+.bkeye svg{width:100%;height:100%;overflow:visible}
+.bkeye .ibeam{transition:opacity .3s}
+.bkins.on .bkeye{width:78px;height:42px}
+#bkq{width:0;opacity:0;border:0;outline:0;background:transparent;color:#efe3c6;font:400 24px/1.2 "Iowan Old Style",Palatino,Georgia,serif;caret-color:#d9bd84;padding:0;transition:opacity .4s .15s,width .25s ease;text-align:left}
+.bkins.on #bkq{opacity:1}
+#bkq::-webkit-search-cancel-button,#bkq::-webkit-search-decoration{-webkit-appearance:none;display:none}#bkq{-webkit-appearance:none;appearance:none}
+#bkq::placeholder{color:rgba(217,189,132,.32)}
+.bkbody{margin-top:6px}
+/* shelf */
+.bkshelf{position:relative;width:100%;max-width:370px;height:330px;margin:18px auto 0}
+.bkshelf svg.ledge{position:absolute;left:-8px;right:-8px;bottom:42px;width:calc(100% + 16px);height:46px}
+.bkbook{position:absolute;bottom:80px;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .5s,opacity .5s}
+.bkbook svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 8px rgba(0,0,0,.55))}
+.bkbook:active{transform:translateY(-6px)}
+.bkbook.pull{transform:translateY(-22px) scale(1.04)}
+.bkbook.lit svg{filter:drop-shadow(0 0 14px rgba(232,206,150,.55)) drop-shadow(0 10px 8px rgba(0,0,0,.55))}
+.bkbook.dim{opacity:.28;filter:saturate(.4)}
+.bknames{position:absolute;left:0;right:0;bottom:0;height:40px}
+.bknames span{position:absolute;top:4px;transform:translateX(-50%);font:500 8px/1 var(--sans);letter-spacing:.1em;text-indent:.1em;color:#cdbb92;opacity:.85;white-space:nowrap;transition:opacity .5s}
+.bknames span.dim{opacity:.25}
+.bknames span i{display:block;font-style:normal;margin-top:8px;opacity:.55;font-size:12px;letter-spacing:0;text-indent:0}
+#bkthreads{position:absolute;inset:0;pointer-events:none;overflow:visible;width:100%;height:100%}
+#bkthreads path{fill:none;stroke:url(#bkiri);stroke-width:1.1;stroke-dasharray:3 5;opacity:.85;animation:bkflow 2.4s linear infinite}
+@keyframes bkflow{to{stroke-dashoffset:-32}}
+.bkres{width:100%;max-width:370px;margin:6px auto 0;text-align:left}
+.bkres button{display:flex;width:100%;align-items:baseline;gap:10px;padding:11px 4px;border-bottom:1px solid rgba(205,187,146,.12)}
+.bkres b{font-weight:400;font-size:17px;color:#eadfc6}
+.bkres small{margin-left:auto;font:400 11px var(--sans);color:#a8987a;white-space:nowrap}
+.bkres p{font:400 14px/1.5 var(--sans);color:#9d917a;margin:12px 4px}
+.bkfoot{margin-top:auto;padding-top:18px;font:400 12px var(--sans);letter-spacing:.06em;color:#8f8268}
+.bkfoot button{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(143,130,104,.4)}
+/* volume */
+.bkvol{--bg:#111;--ink:#eee;--acc:#ccc;--dim:#999;--line:rgba(255,255,255,.2)}
+.bkvol{background:var(--bg);color:var(--ink)}
+.bkvol .bkmarg{position:absolute;top:0;bottom:0;width:62px;pointer-events:none;color:var(--line)}
+.bkvol .bkmarg.l{left:0}.bkvol .bkmarg.r{right:0;transform:scaleX(-1)}
+.bkvol .bkmarg svg{width:100%;height:100%}
+.bkback{position:absolute;left:30px;top:calc(env(safe-area-inset-top) + 20px);font-size:15px;color:var(--ink);opacity:.72;z-index:2}
+#bok .bkvol .bkin{padding-top:calc(env(safe-area-inset-top) + 66px);padding-left:30px;padding-right:30px}
+.bkvol h3{margin:14px 0 6px;font-weight:400;font-size:46px;line-height:1.05;color:var(--ink)}
+.bkvol .bkinst{font:500 10.5px/1 var(--sans);letter-spacing:.45em;text-indent:.45em;color:var(--acc);text-transform:uppercase}
+.bkstage{position:relative;width:300px;max-width:88%;aspect-ratio:1;margin:18px auto 4px}
+.bkstage svg{width:100%;height:100%;overflow:visible;display:block}
+.bkmotto{font:500 9.5px/1.4 var(--sans);letter-spacing:.34em;text-indent:.34em;color:var(--acc);opacity:.85}
+.bkread{min-height:40px;margin:10px auto 0;max-width:300px;font-size:14px;line-height:1.45;color:var(--dim);font-style:italic;transition:opacity .4s}
+.bkcont{margin:22px 0 10px;font:400 14px/1 var(--sans);letter-spacing:.5em;text-indent:.5em;color:var(--ink);opacity:.85}
+.bktoc{text-align:left;margin:0 -4px}
+.bktoc button{display:flex;align-items:baseline;width:100%;padding:13px 0;gap:0}
+.bktoc em{flex:none;width:40px;font-style:normal;font-size:13px;color:var(--dim)}
+.bktoc b{font-weight:400;font-size:21px;color:var(--ink);white-space:nowrap}
+.bktoc i{flex:1;min-width:14px;margin:0 8px;border-bottom:1.5px dotted var(--line);transform:translateY(-5px)}
+.bktoc span{flex:none;font-size:14px;color:var(--dim);font-variant-numeric:oldstyle-nums}
+.bkfol{margin-top:22px;font-size:13px;color:var(--dim);letter-spacing:.2em}
+/* chapter */
+.bkch h4{margin:12px 0 8px;font-weight:400;font-size:34px;line-height:1.1}
+.bkch .bkents{text-align:left;margin-top:26px}
+.bkch .bkents button,.bkch .bkents div.bke{display:block;width:100%;text-align:left;padding:14px 0;border-bottom:1px solid var(--line)}
+.bkch .bkents b{display:block;font-weight:400;font-size:20px}
+.bkch .bkents small{display:block;margin-top:4px;font:400 13.5px/1.45 var(--sans);color:var(--dim)}
+.bknote{margin:40px auto 0;max-width:280px;font-size:16px;line-height:1.6;color:var(--dim);font-style:italic}
+.bkgo{display:inline-block;margin-top:26px;padding:11px 22px;border:1px solid var(--line);border-radius:22px;font:500 12px var(--sans)!important;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)!important}
+/* palettes */
+.v-arcana{--bg:radial-gradient(90% 55% at 50% 30%,#3a2d55 0%,#221a33 55%,#17121f 100%);--ink:#ece6f6;--acc:#b9a9d8;--dim:#9a8fb2;--line:rgba(190,170,225,.38)}
+.v-lexicon{--bg:#c4c1b6;--ink:#2e2d29;--acc:#55534b;--dim:#6e6b62;--line:rgba(60,58,50,.42)}
+.v-lexicon{background:radial-gradient(80% 60% at 50% 40%,#d0cdc3 0%,#bdb9ad 70%,#aeaa9e 100%)}
+.v-lexicon h3{color:#f3f1ea;text-shadow:0 1px 0 rgba(0,0,0,.18),0 0 1px rgba(0,0,0,.3);letter-spacing:.04em}
+.v-lexicon .bkcont{color:#f6f4ee;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.v-almanac{--bg:radial-gradient(90% 55% at 50% 32%,#22365a 0%,#16233d 55%,#0e1628 100%);--ink:#e6e8f0;--acc:#c9ad7a;--dim:#9aa5bd;--line:rgba(201,173,122,.4)}
+.v-herbarium{--bg:radial-gradient(90% 55% at 50% 32%,#3a5640 0%,#243829 55%,#18261b 100%);--ink:#eef0e4;--acc:#d2c28f;--dim:#a7b39a;--line:rgba(200,190,140,.4)}
+.v-therion{--bg:radial-gradient(90% 55% at 50% 30%,#3a3128 0%,#231d18 55%,#15110d 100%);--ink:#eee6d8;--acc:#bba88a;--dim:#a39580;--line:rgba(190,168,130,.45)}
+.v-arcana,.v-almanac,.v-herbarium,.v-therion{background:var(--bg)}
+.v-therion h3{font-variant:small-caps;letter-spacing:.06em;font-size:50px}
+.v-arcana h3{font-variant:small-caps;letter-spacing:.05em}
+/* instruments */
+.ar-veil{transform-origin:150px 150px;transition:transform 1.4s cubic-bezier(.2,.8,.2,1),opacity 1.4s}
+.ar-star{transform-origin:150px 150px;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.ar-glow{transition:opacity 1.2s}
+.lx-sym{cursor:pointer}.lx-sym circle.o{transition:fill .35s,stroke-width .35s}
+.lx-sym.on circle.o{fill:rgba(255,255,255,.55);stroke-width:2.2}
+.lx-link{transition:opacity .4s}
+.al-ring{transform-origin:150px 150px}
+.al-hand{transform-origin:150px 150px;transition:transform 2.2s cubic-bezier(.3,.7,.2,1)}
+.hb-tissue{transform-origin:150px 150px;transition:transform 1.3s cubic-bezier(.2,.8,.2,1),filter 1.3s}
+.hb-lens{cursor:pointer}.hb-lens circle.f{transition:fill .4s}
+.hb-lens.on circle.f{fill:#5d7a4c}
+.hb-drop{animation:hbdrift 9s ease-in-out infinite alternate}
+@keyframes hbdrift{to{transform:translate(4px,-6px)}}
+.th-rune .hi{transition:opacity .6s}
+@media (prefers-reduced-motion:reduce){#bok *{animation:none!important;transition-duration:.01s!important}}
+</style>
+<div id="bok" aria-label="The Grimoire">
+ <div class="bkv" id="bkhall"></div>
+ <div class="bkv off bkvol" id="bkvol"></div>
+ <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="bkgrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="3" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 -.18"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  <filter id="bkpaper"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9"/><feColorMatrix type="matrix" values="0 0 0 0 .2  0 0 0 0 .2  0 0 0 0 .18  0 0 0 .09 0"/></filter>
+  <linearGradient id="bkiri" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cdb4f0"/><stop offset=".35" stop-color="#9fd8d0"/><stop offset=".7" stop-color="#e8cf8f"/><stop offset="1" stop-color="#e7a9c4"/></linearGradient>
+  <radialGradient id="bkstarglow"><stop offset="0" stop-color="#f4ecff" stop-opacity=".95"/><stop offset=".35" stop-color="#b9a0e6" stop-opacity=".45"/><stop offset="1" stop-color="#6b4fa0" stop-opacity="0"/></radialGradient>
+  <radialGradient id="bkleaf" cx=".45" cy=".4"><stop offset="0" stop-color="#a9b97c"/><stop offset=".55" stop-color="#5f7744"/><stop offset="1" stop-color="#263a22"/></radialGradient>
+  <linearGradient id="bkbrass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5cf98"/><stop offset=".5" stop-color="#a7874f"/><stop offset="1" stop-color="#d9bf86"/></linearGradient>
+  <linearGradient id="bksweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ </defs></svg>
+</div>
+<script>
+/* ===== The Grimoire: The Body of Knowledge =====
+   Registry: add a volume to BK_VOLS and it appears on the shelf, in Insight and in navigation.
+   Chapter link kinds: sp:'<section>' opens the existing grimoire section, spv:{...} opens another existing view,
+   loc:'<key>' shows entries kept here (BK_LOC), none = not written yet (shown honestly). */
+const BK_VOLS=[
+ {id:'arcana',name:'Arcana',inst:'The Veilfold',motto:'REVEAL · UNDERSTAND · CONNECT',verb:'Reveal',book:{x:.13,w:44,h:200,c:'#4b3768',c2:'#2d2042',g:'#cbb6e6'},
+  ch:[['Tarot',1,{sp:'tarot'}],['Spells & Rituals',19,{sp:'rituals'}],['Deities',37,{sp:'deities'}],['The Elements',51],['Spiritual Journal',63]]},
+ {id:'lexicon',name:'Lexicon',inst:'The Glyphloom',motto:'MEANING · FORM · CONNECTION',verb:'Connect',book:{x:.31,w:40,h:226,c:'#6c7062',c2:'#454839',g:'#e3d7b0'},
+  ch:[['The Foundations',1,{loc:'found'}],['The Seven',9],['The Language of Momentum',17,{loc:'lang'}],['Personal Symbols',29],['The Threads',37]]},
+ {id:'almanac',name:'Almanac',inst:'The Meridian Dial',motto:'SOLAR · LUNAR · TERRESTRIAL',verb:'Align',book:{x:.5,w:52,h:250,c:'#24365a',c2:'#141f36',g:'#d7bd85'},
+  ch:[['Days of Significance',1,{sp:'days'}],['The Lunar Cycle',15,{sp:'moon'}],['The Celestial Bodies',31,{sp:'planets'}],['The Zodiac',47],['The Turning of the Year',63,{sp:'wheel'}],['Festivals & Observances',79,{sp:'occasions'}],['Dates of Personal Significance',95,{spv:{v:'home'},go:'Open the calendar'}]]},
+ {id:'herbarium',name:'Herbarium',inst:'The Verdant Lens',motto:'OBSERVE · UNDERSTAND · APPLY',verb:'Observe',book:{x:.69,w:42,h:214,c:'#30503a',c2:'#1b3022',g:'#d3c68e'},
+  ch:[['The Botanical World',1],['Herbs & Flowers',17,{sp:'herbs'}],['Trees & Roots',35],['Properties & Preparations',49],['Botanical Correspondences',67],['My Botanical Collection',83]]},
+ {id:'therion',name:'Therion',inst:'The Stele',motto:'INSTINCT · BEHAVIOUR · SYMBOLISM',verb:'Recognise',book:{x:.87,w:54,h:238,c:'#5c3f2b',c2:'#36241a',g:'#d8b98c'},
+  ch:[['The Animal Kingdom',1],['Mythical Creatures',27],['The Language of Beasts',45],['Folklore & Symbolism',61],['Personal Encounters',79]]}
+];
+const BK_LEX=[['point','Point','Existence, moment, intention','<circle cx="0" cy="0" r="3.2" fill="currentColor" stroke="none"/>'],
+ ['line','Line','Direction, action, time','<path d="M-8 0H8"/>'],['circle','Circle','Cycle, unity, completion','<circle r="7"/>'],
+ ['opening','Opening','Freedom, choice','<path d="M7 -3A7 7 0 1 0 7 3"/>'],['inter','Intersection','Connection','<path d="M-6 -6L6 6M6 -6L-6 6"/>'],
+ ['branch','Branch','Evolution','<path d="M0 8V-1M0 -1L-5 -7M0 -1L5 -7"/>'],['orbit','Orbit','Purposeful movement','<ellipse rx="8" ry="4.5" transform="rotate(-25)"/><circle cx="2" cy="0" r="1.4" fill="currentColor" stroke="none"/>'],
+ ['arc','Arc','Transition','<path d="M-7 4A8 8 0 0 1 7 4"/>']];
+const BK_LOC={
+ found:BK_LEX.map(s=>({n:s[1],d:s[2]})).concat([{n:'',d:'These eight are the fundamental components from which more complex Momentum symbols emerge.',note:1}]),
+ lang:[{n:'The Insight',d:'The eye holding a typographic I-beam. Search and discovery throughout Momentum: tap it, and knowledge shows where it lives.'},{n:'',d:'More of the language will be written here as Momentum grows.',note:1}]
+};
+const BK_TYPEVOL={days:'almanac',moon:'almanac',wheel:'almanac',occasions:'almanac',planets:'almanac',herbs:'herbarium',rituals:'arcana',deities:'arcana',tarot:'arcana',practices:'arcana'};
+const BKS={v:null,ch:null,from:null};
+const bk$=id=>document.getElementById(id),bkE=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const BK_ROM=n=>['','I','II','III','IV','V','VI','VII','VIII','IX','X'][n]||n;
+const bkBuzz=n=>{try{typeof buzz==='function'&&buzz(n)}catch(e){}};
+const bkRM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* --- the Insight eye (ornate, for the Grimoire) --- */
+function bkEye(){return '<svg viewBox="-60 -32 120 64" aria-hidden="true"><g fill="none" stroke="#caa96c" stroke-linecap="round">'
+ +'<path d="M-56 0C-36 -26 -14 -29 0 -29C14 -29 36 -26 56 0C36 26 14 29 0 29C-14 29 -36 26 -56 0Z" stroke-width="1.6"/>'
+ +'<path d="M-50 -1C-30 -21 -12 -24 0 -24C12 -24 30 -21 50 -1" stroke-width=".7" opacity=".6"/>'
+ +'<path d="M-46 3C-28 20 -12 23 0 23C12 23 28 20 46 3" stroke-width=".7" opacity=".6"/>'
+ +'<path d="M-30 -19L-38 -27M-14 -26L-17 -33M2 -29L3 -36M18 -26L23 -32M33 -18L42 -24" stroke-width="1.1" opacity=".85"/>'
+ +'<path d="M-22 22L-27 28M8 25L10 31M28 18L34 23" stroke-width=".9" opacity=".6"/>'
+ +'<circle r="17" fill="#0f0d0b" stroke-width="1.3"/><circle r="13.5" stroke-width=".5" opacity=".55"/>'
+ +'<path d="M-9 -14C-4 -16 4 -16 9 -14M-9 14C-4 16 4 16 9 14" stroke-width=".6" opacity=".5"/></g>'
+ +'<g class="ibeam" stroke="#e6c88a" stroke-linecap="round" fill="none"><path d="M0 -11V11" stroke-width="2.6"/><path d="M-5 -11.5C-2 -11.5 -1 -11 0 -10C1 -11 2 -11.5 5 -11.5M-5 11.5C-2 11.5 -1 11 0 10C1 11 2 11.5 5 11.5" stroke-width="1.6"/></g></svg>'}
+
+/* --- book spines: each with its own leather, binding, engraving and wear --- */
+function bkSpine(v){const b=v.book,w=b.w,h=b.h,g=b.g,id='bk'+v.id;
+ let s='<svg viewBox="0 0 '+w+' '+h+'" aria-hidden="true"><defs><linearGradient id="'+id+'L" x1="0" x2="1"><stop offset="0" stop-color="'+b.c2+'"/><stop offset=".22" stop-color="'+b.c+'"/><stop offset=".6" stop-color="'+b.c+'"/><stop offset="1" stop-color="'+b.c2+'"/></linearGradient>'
+ +'<clipPath id="'+id+'C"><path d="'+bkSpinePath(v)+'"/></clipPath></defs>'
+ +'<path d="'+bkSpinePath(v)+'" fill="url(#'+id+'L)"/>'
+ +'<g clip-path="url(#'+id+'C)"><rect width="'+w+'" height="'+h+'" filter="url(#bkgrain)" opacity=".9"/>'
+ +'<path d="M0 0H'+w+'V5H0ZM0 '+(h-5)+'H'+w+'V'+h+'H0Z" fill="#000" opacity=".25"/>'
+ +'<circle cx="2" cy="3" r="6" fill="#fff" opacity=".07"/><circle cx="'+(w-3)+'" cy="'+(h-2)+'" r="7" fill="#fff" opacity=".08"/><circle cx="'+(w*.7)+'" cy="'+(h*.43)+'" r="'+(w*.3)+'" fill="#000" opacity=".08"/></g>';
+ const bands=[.07,.13,h>220?.87:.88,.93];
+ bands.forEach(t=>{const y=h*t;s+='<path d="M1.5 '+y+'Q'+w/2+' '+(y-2.4)+' '+(w-1.5)+' '+y+'" stroke="#000" stroke-opacity=".45" stroke-width="3.2" fill="none"/><path d="M1.5 '+(y-1.3)+'Q'+w/2+' '+(y-3.6)+' '+(w-1.5)+' '+(y-1.3)+'" stroke="'+g+'" stroke-opacity=".55" stroke-width=".8" fill="none"/>'});
+ s+='<g fill="none" stroke="'+g+'" stroke-width=".85" stroke-linecap="round" stroke-linejoin="round" opacity=".92">'+bkEngrave(v)+'</g>';
+ s+='<path d="'+bkSpinePath(v)+'" fill="none" stroke="#000" stroke-opacity=".5" stroke-width=".8"/>';
+ if(v.id==='therion'){const x=w*.5;s+='<path d="M'+(w*.2)+' '+(h*.47)+'L'+(x+1)+' '+(h*.53)+'L'+(w*.82)+' '+(h*.6)+'L'+(x+3)+' '+(h*.555)+'Z" fill="#0b0705"/>'
+  +'<path d="M'+(w*.2)+' '+(h*.47)+'L'+(x+1)+' '+(h*.53)+'L'+(w*.82)+' '+(h*.6)+'" fill="none" stroke="#b08a66" stroke-width=".9" stroke-dasharray="2 1 3 1"/>'
+  +'<path d="M'+(w*.2)+' '+(h*.47)+'L'+(x+3)+' '+(h*.555)+'L'+(w*.82)+' '+(h*.6)+'" fill="none" stroke="#8b6a4d" stroke-width=".6"/>'}
+ return s+'</svg>'}
+function bkSpinePath(v){const w=v.book.w,h=v.book.h;
+ const wob={arcana:[.6,.3],lexicon:[0,0],almanac:[.3,.2],herbarium:[.5,.6],therion:[1,.8]}[v.id];
+ return 'M'+(1.5+wob[0])+' 1Q'+w/2+' -1.5 '+(w-1.5)+' 1.2L'+(w-.6)+' '+(h*.5)+'L'+(w-1.2-wob[1])+' '+(h-1)+'Q'+w/2+' '+(h+1.6)+' 1.4 '+(h-.8)+'L.6 '+(h*.5)+'Z'}
+function bkEngrave(v){const w=v.book.w,h=v.book.h,cx=w/2;let s='';
+ const fr=(y1,y2)=>'<path d="M'+(cx-w*.34)+' '+(y1+4)+'V'+(y2-4)+'M'+(cx+w*.34)+' '+(y1+4)+'V'+(y2-4)+'"/><path d="M'+(cx-w*.34)+' '+(y1+4)+'Q'+(cx-w*.34)+' '+y1+' '+(cx-w*.2)+' '+y1+'M'+(cx+w*.34)+' '+(y1+4)+'Q'+(cx+w*.34)+' '+y1+' '+(cx+w*.2)+' '+y1+'M'+(cx-w*.34)+' '+(y2-4)+'Q'+(cx-w*.34)+' '+y2+' '+(cx-w*.2)+' '+y2+'M'+(cx+w*.34)+' '+(y2-4)+'Q'+(cx+w*.34)+' '+y2+' '+(cx+w*.2)+' '+y2+'"/>';
+ if(v.id==='arcana'){s+=fr(h*.17,h*.83);
+  s+='<path d="M'+(cx+5)+' '+(h*.25)+'A7 7 0 1 1 '+(cx+5)+' '+(h*.25+10)+'A5.4 5.4 0 1 0 '+(cx+5)+' '+(h*.25)+'Z"/>';
+  s+='<path d="M'+(cx-11)+' '+(h*.42)+'Q'+cx+' '+(h*.42-9)+' '+(cx+11)+' '+(h*.42)+'Q'+cx+' '+(h*.42+9)+' '+(cx-11)+' '+(h*.42)+'Z"/><circle cx="'+cx+'" cy="'+(h*.42)+'" r="3"/>';
+  s+='<path d="M'+(cx-9)+' '+(h*.53)+'C'+(cx+9)+' '+(h*.57)+' '+(cx+9)+' '+(h*.61)+' '+(cx-9)+' '+(h*.65)+'M'+(cx+9)+' '+(h*.53)+'C'+(cx-9)+' '+(h*.57)+' '+(cx-9)+' '+(h*.61)+' '+(cx+9)+' '+(h*.65)+'"/>';
+  s+='<path d="M'+cx+' '+(h*.72)+'L'+(cx+2)+' '+(h*.745)+'L'+(cx+6)+' '+(h*.75)+'L'+(cx+2)+' '+(h*.755)+'L'+cx+' '+(h*.78)+'L'+(cx-2)+' '+(h*.755)+'L'+(cx-6)+' '+(h*.75)+'L'+(cx-2)+' '+(h*.745)+'Z"/>'}
+ else if(v.id==='lexicon'){for(let i=0;i<6;i++){const y=h*(.2+i*.115);s+='<path d="M'+cx+' '+(y-11)+'L'+(cx+8)+' '+y+'L'+cx+' '+(y+11)+'L'+(cx-8)+' '+y+'Z"/><path d="M'+cx+' '+(y-6)+'L'+(cx+4)+' '+y+'L'+cx+' '+(y+6)+'L'+(cx-4)+' '+y+'Z" opacity=".7"/><path d="M'+(cx-8)+' '+y+'H'+(cx+8)+'M'+cx+' '+(y-11)+'V'+(y+11)+'" opacity=".5"/>'}
+  s+='<path d="M'+(cx-12)+' '+(h*.165)+'H'+(cx+12)+'M'+(cx-12)+' '+(h*.835)+'H'+(cx+12)+'" opacity=".6"/>'}
+ else if(v.id==='almanac'){s+=fr(h*.16,h*.84);
+  s+='<circle cx="'+cx+'" cy="'+(h*.23)+'" r="12"/><circle cx="'+cx+'" cy="'+(h*.23)+'" r="7"/><path d="M'+cx+' '+(h*.23-16)+'V'+(h*.23+16)+'M'+(cx-5)+' '+(h*.23+5)+'L'+(cx+5)+' '+(h*.23-5)+'"/>';
+  [.36,.44,.52,.6,.68].forEach((t,i)=>{const y=h*t,r=3+i%3;s+='<circle cx="'+cx+'" cy="'+y+'" r="'+r+'"/><ellipse cx="'+cx+'" cy="'+y+'" rx="'+(r+5)+'" ry="2" transform="rotate('+(i*22-30)+' '+cx+' '+y+')" opacity=".8"/>'});
+  s+='<circle cx="'+cx+'" cy="'+(h*.77)+'" r="11"/><path d="M'+(cx-11)+' '+(h*.77)+'H'+(cx+11)+'M'+cx+' '+(h*.77-11)+'V'+(h*.77+11)+'"/>'}
+ else if(v.id==='herbarium'){s+=fr(h*.16,h*.84);
+  s+='<path d="M'+cx+' '+(h*.8)+'C'+(cx-6)+' '+(h*.6)+' '+(cx+6)+' '+(h*.4)+' '+cx+' '+(h*.2)+'"/>';
+  for(let i=0;i<7;i++){const y=h*(.27+i*.075),d=i%2?1:-1;s+='<path d="M'+cx+' '+y+'Q'+(cx+d*11)+' '+(y-9)+' '+(cx+d*13)+' '+(y-14)+'Q'+(cx+d*4)+' '+(y-10)+' '+cx+' '+y+'Z"/><path d="M'+cx+' '+y+'L'+(cx+d*9)+' '+(y-10)+'" opacity=".5"/>'}}
+ else if(v.id==='therion'){s+=fr(h*.16,h*.84);
+  s+='<path d="M'+cx+' '+(h*.2)+'L'+(cx+5)+' '+(h*.235)+'L'+cx+' '+(h*.27)+'L'+(cx-5)+' '+(h*.235)+'Z"/>';
+  s+='<path d="M'+cx+' '+(h*.42)+'V'+(h*.3)+'M'+cx+' '+(h*.36)+'L'+(cx-8)+' '+(h*.31)+'L'+(cx-10)+' '+(h*.28)+'M'+(cx-8)+' '+(h*.31)+'L'+(cx-13)+' '+(h*.315)+'M'+cx+' '+(h*.36)+'L'+(cx+8)+' '+(h*.31)+'L'+(cx+10)+' '+(h*.28)+'M'+(cx+8)+' '+(h*.31)+'L'+(cx+13)+' '+(h*.315)+'"/>';
+  s+='<path d="M'+cx+' '+(h*.44)+'V'+(h*.66)+'" opacity=".8"/>';
+  s+='<path d="M'+(cx-12)+' '+(h*.73)+'Q'+cx+' '+(h*.73-9)+' '+(cx+12)+' '+(h*.73)+'Q'+cx+' '+(h*.73+9)+' '+(cx-12)+' '+(h*.73)+'Z"/><circle cx="'+cx+'" cy="'+(h*.73)+'" r="3"/>'}
+ return s}
+
+/* --- architecture behind the shelf --- */
+function bkArch(){let s='<svg class="bkarch" viewBox="0 0 390 844" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g fill="none" stroke="#c7ae7c">';
+ for(let i=0;i<7;i++){const k=i/6,x1=8+k*112,x2=382-k*112,top=40+k*230,sp=210+k*220,c=195;
+  s+='<path d="M'+x1+' 860V'+sp+'Q'+x1+' '+(top+60)+' '+c+' '+top+'Q'+x2+' '+(top+60)+' '+x2+' '+sp+'V860" stroke-opacity="'+(.2-k*.12)+'" stroke-width="'+(2.2-k*1.4)+'"/>';
+  s+='<path d="M'+(x1+7)+' 860V'+(sp+8)+'Q'+(x1+7)+' '+(top+70)+' '+c+' '+(top+12)+'Q'+(x2-7)+' '+(top+70)+' '+(x2-7)+' '+(sp+8)+'V860" stroke-opacity="'+(.1-k*.06)+'" stroke-width=".8"/>'}
+ for(let i=0;i<9;i++){const x=-60+i*63.75;s+='<path d="M195 540L'+x+' 860" stroke-opacity=".06" stroke-width=".7"/>'}
+ [600,650,720,810].forEach((y,i)=>s+='<path d="M0 '+y+'H390" stroke-opacity="'+(.05+i*.01)+'" stroke-width=".6"/>');
+ s+='<g transform="translate(195 64)" stroke-opacity=".55" stroke-width=".8"><path d="M0 -34L7 -7L34 0L7 7L0 34L-7 7L-34 0L-7 -7Z"/><circle r="16" stroke-opacity=".3"/><path d="M-50 0H50M0 -50V50" stroke-opacity=".2"/></g>';
+ s+='<g transform="translate(195 790)" stroke-opacity=".5" stroke-width=".9"><path d="M-170 -60Q0 10 170 -60" stroke-opacity=".35"/><path d="M-120 -40Q0 20 120 -40" stroke-opacity=".3"/><path d="M-26 -38Q0 6 26 -38M0 -70V30M0 18L-8 30L0 42L8 30Z"/></g>';
+ return s+'</g></svg>'}
+function bkTitleOrn(){return '<svg viewBox="0 0 330 110" fill="none" stroke="#b8975d" stroke-linecap="round" aria-hidden="true"><path d="M70 30C30 34 20 62 52 68M260 30C300 34 310 62 278 68" stroke-width=".9" opacity=".7"/><path d="M42 84C110 96 220 96 288 84" stroke-width=".9" opacity=".7"/><path d="M165 78L172 88L165 98L158 88Z" stroke-width=".9" opacity=".8"/><path d="M95 30C130 22 200 22 235 30" stroke-width=".5" opacity=".35"/></svg>'}
+
+/* --- hall --- */
+function bkHall(){const h=bk$('bkhall');
+ h.innerHTML=bkArch()+'<button class="bkx" id="bkclose" aria-label="Leave the Grimoire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M15 5L8 12L15 19"/></svg></button>'
+ +'<div class="bkin"><div class="bkmom" style="margin-top:88px;color:#d4c3a0">Momentum</div>'
+ +'<div class="bktitle">'+bkTitleOrn()+'<h2>THE GRIMOIRE</h2></div>'
+ +'<div class="bkins" id="bkins"><button class="bkeye" id="bkeye" aria-label="The Insight: search the Grimoire">'+bkEye()+'</button><input id="bkq" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Search the Grimoire" size="1"></div>'
+ +'<div class="bkcap bkbody" style="color:#d4c3a0">The Body of Knowledge</div>'
+ +'<div class="bkshelf" id="bkshelf"><svg id="bkthreads"></svg>'+bkLedge()
+ +BK_VOLS.map(v=>'<button class="bkbook" data-vol="'+v.id+'" aria-label="'+v.name+'" style="left:calc('+(v.book.x*100)+'% - '+v.book.w/2+'px);width:'+v.book.w+'px;height:'+v.book.h+'px">'+bkSpine(v)+'</button>').join('')
+ +'<div class="bknames">'+BK_VOLS.map(v=>'<span data-vol="'+v.id+'" style="left:'+(v.book.x*100)+'%">'+v.name.toUpperCase()+'<i>+</i></span>').join('')+'</div></div>'
+ +'<div class="bkres" id="bkres"></div>'
+ +'<div class="bkfoot"><button id="bkindex">Index of every entry</button></div></div>';
+ bk$('bkclose').onclick=grClose;bk$('bkeye').onclick=bkInsight;bk$('bkindex').onclick=()=>{bkBuzz(6);spOpen({v:'index'})};
+ h.querySelectorAll('.bkbook').forEach(b=>b.onclick=()=>{b.classList.add('pull');bkBuzz(8);setTimeout(()=>{b.classList.remove('pull');bkOpenVol(b.dataset.vol)},bkRM()?0:380)});
+ h.querySelectorAll('.bknames span').forEach(s=>s.onclick=()=>bkOpenVol(s.dataset.vol));
+ const q=bk$('bkq');q.oninput=()=>{bkSize();bkSeek(q.value)};q.onblur=()=>{if(!q.value.trim())bkInsightOff()};q.onkeydown=e=>{if(e.key==='Escape'){q.value='';bkSeek('');q.blur()}if(e.key==='Enter')q.blur()}}
+function bkLedge(){return '<svg class="ledge" viewBox="0 0 386 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4H386V16H0Z" fill="#3a2a1c"/><path d="M0 4H386V7H0Z" fill="#6a4e33"/><path d="M0 16H386L374 24H12Z" fill="#24180f"/><rect width="386" height="16" y="4" filter="url(#bkgrain)" opacity=".7"/><path d="M14 24H40L36 44H18ZM346 24H372L368 44H350Z" fill="#2a1c12"/><path d="M20 28Q27 36 34 28M352 28Q359 36 366 28" stroke="#7a5c3d" stroke-width=".8" fill="none"/><path d="M0 16.5H386" stroke="#000" stroke-opacity=".6"/><path d="M0 4.5H386" stroke="#9c7b52" stroke-opacity=".6" stroke-width=".6"/></svg>'}
+function bkSize(){const q=bk$('bkq'),n=Math.max(1,q.value.length);q.style.width=Math.min(n*0.6+0.5,13)+'em'}
+function bkInsight(){const w=bk$('bkins'),q=bk$('bkq');bkBuzz(6);if(w.classList.contains('on')){q.focus();return}w.classList.add('on');bkSize();q.focus()}
+function bkInsightOff(){bk$('bkins').classList.remove('on');bk$('bkq').style.width='0'}
+
+/* --- Insight: search titles, chapters, entries and the existing grimoire text --- */
+function bkSeek(raw){const q=raw.trim().toLowerCase(),res=bk$('bkres'),books=[...document.querySelectorAll('#bkshelf .bkbook')],names=[...document.querySelectorAll('#bkshelf .bknames span')],th=bk$('bkthreads');
+ if(!q){books.forEach(b=>b.classList.remove('lit','dim'));names.forEach(n=>n.classList.remove('dim'));th.innerHTML='';res.innerHTML='';return}
+ const hits=[];const lit=new Set();
+ BK_VOLS.forEach(v=>{if((v.name+' '+v.inst+' '+v.motto+' '+v.verb).toLowerCase().includes(q)){lit.add(v.id);hits.push({t:v.name,s:v.inst,go:()=>bkOpenVol(v.id)})}
+  v.ch.forEach((c,i)=>{const L=c[2]&&c[2].loc?BK_LOC[c[2].loc]:[];if(c[0].toLowerCase().includes(q)){lit.add(v.id);hits.push({t:c[0],s:v.name,go:()=>bkOpenCh(v.id,i)})}
+   L.forEach(e=>{if(e.n&&(e.n+' '+e.d).toLowerCase().includes(q)){lit.add(v.id);hits.push({t:e.n,s:v.name+' › '+c[0],go:()=>bkOpenCh(v.id,i)})}})})});
+ try{const R=spRef();spSearchIx().filter(x=>x.t.includes(q)).slice(0,40).forEach(x=>{const e=R[x.id];if(!e)return;const vol=BK_TYPEVOL[e.type];if(vol)lit.add(vol);
+  const sec=(SP_SECTIONS.find(s=>s[0]===e.type)||[])[1]||'';hits.push({t:e.name,s:(vol?BK_VOLS.find(v=>v.id===vol).name+' › ':'')+sec,go:()=>spOpen({v:'entry',id:e.id}),rank:e.name.toLowerCase().startsWith(q)?0:1})})}catch(e){}
+ hits.sort((a,b)=>(a.rank||0)-(b.rank||0));
+ books.forEach(b=>{const on=lit.has(b.dataset.vol);b.classList.toggle('lit',on);b.classList.toggle('dim',!on)});names.forEach(n=>n.classList.toggle('dim',!lit.has(n.dataset.vol)));
+ const sh=bk$('bkshelf').getBoundingClientRect(),eye=bk$('bkeye').getBoundingClientRect();th.setAttribute('viewBox','0 0 '+sh.width+' '+sh.height);
+ const ex=eye.left+eye.width/2-sh.left,ey=eye.bottom-sh.top-6;
+ th.innerHTML=books.filter(b=>lit.has(b.dataset.vol)).map(b=>{const r=b.getBoundingClientRect(),bx=r.left+r.width/2-sh.left,by=r.top-sh.top+4;return '<path d="M'+ex+' '+ey+'C'+ex+' '+(ey+(by-ey)*.6)+' '+bx+' '+(by-(by-ey)*.5)+' '+bx+' '+by+'"/>'}).join('');
+ const seen=new Set(),list=hits.filter(h=>{const k=h.t+'|'+h.s;if(seen.has(k))return false;seen.add(k);return true}).slice(0,8);
+ res.innerHTML=list.length?list.map((h,i)=>'<button data-i="'+i+'"><b>'+bkE(h.t)+'</b><small>'+bkE(h.s)+'</small></button>').join(''):'<p>Nothing here holds that yet.</p>';
+ res.querySelectorAll('button').forEach(b=>b.onclick=()=>{bk$('bkq').blur();list[+b.dataset.i].go()})}
+
+/* --- margins: each room furnished differently --- */
+function bkMargin(id){const H=844;let s='<svg viewBox="0 0 62 '+H+'" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-linecap="round">';
+ if(id==='arcana'){s+='<path d="M14 0V'+H+'" stroke-width=".7"/><path d="M40 30C10 120 52 210 20 320C-4 400 50 470 22 560C4 640 46 720 30 '+H+'" stroke-width=".9"/><path d="M52 60C30 140 58 230 40 300" stroke-width=".5"/>';
+  [150,420,700].forEach(y=>s+='<g transform="translate(24 '+y+')" stroke-width=".8"><path d="M0 -16C9 -6 9 6 0 16C-9 6 -9 -6 0 -16Z"/><circle r="3.5"/></g>');
+  [300,560].forEach(y=>s+='<g transform="translate(26 '+y+')" stroke-width=".7"><path d="M0 -22C7 -10 7 -4 0 0C-7 -4 -7 -10 0 -22ZM0 0C7 10 7 18 0 24C-7 18 -7 10 0 0Z"/><circle r="4"/></g>')}
+ else if(id==='lexicon'){s+='<path d="M8 6V'+(H-6)+'M13 12V'+(H-12)+'" stroke-width=".8"/><path d="M28 96V'+(H-96)+'" stroke-width="1" stroke-dasharray="1 4"/>';
+  for(let y=110;y<H-90;y+=58)s+='<path d="M28 '+(y-5)+'L33 '+y+'L28 '+(y+5)+'L23 '+y+'Z" stroke-width=".8" fill="#c4c1b6"/>';
+  s+='<path d="M13 12H62M13 12L60 52M13 '+(H-12)+'H62M13 '+(H-12)+'L60 '+(H-52)+'" stroke-width=".8"/>'}
+ else if(id==='almanac'){s+='<path d="M10 0V'+H+'" stroke-width=".7" stroke-dasharray="1 5"/>';
+  s+='<ellipse cx="-4" cy="300" rx="44" ry="120" stroke-width=".8"/><ellipse cx="-4" cy="300" rx="28" ry="70" stroke-width=".6" stroke-dasharray="2 4"/><path d="M-30 300H62" stroke-width=".5"/>';
+  s+='<g transform="translate(26 120)" stroke-width=".8"><circle r="10"/><circle r="3"/><path d="M-16 0H16M0 -16V16"/></g>';
+  s+='<g transform="translate(26 600)" stroke-width=".8"><path d="M0 -40C14 -20 14 20 0 40C-14 20 -14 -20 0 -40Z"/><circle r="8"/><path d="M-14 0H14"/><path d="M0 -70V-40M0 40V70"/></g>';
+  s+='<g stroke-width=".6"><path d="M18 470L34 500L22 520L40 545"/>'+[[18,470],[34,500],[22,520],[40,545]].map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="1.8" fill="currentColor"/>').join('')+'</g>';
+  s+='<path d="M8 720V'+(H-8)+'H62" stroke-width=".8"/>'}
+ else if(id==='herbarium'){s+='<path d="M22 0C40 80 4 160 24 240C42 320 6 400 26 480C44 560 8 640 26 720C38 780 22 820 26 '+H+'" stroke-width="1"/>';
+  for(let y=30,i=0;y<H;y+=46,i++){const d=i%2?1:-1,x=24+Math.sin(y/40)*10;s+='<path d="M'+x+' '+y+'Q'+(x+d*16)+' '+(y-8)+' '+(x+d*22)+' '+(y-20)+'Q'+(x+d*8)+' '+(y-16)+' '+x+' '+y+'Z" stroke-width=".7"/><path d="M'+x+' '+y+'L'+(x+d*17)+' '+(y-16)+'" stroke-width=".4"/>'}}
+ else if(id==='therion'){s+='<path d="M30 0C14 120 44 220 20 330C4 420 40 520 18 620C6 700 30 780 26 '+H+'" stroke-width="1.3"/><path d="M40 0C26 130 54 220 32 330C16 430 52 520 30 620C18 700 42 780 38 '+H+'" stroke-width=".6"/>';
+  for(let y=40;y<H;y+=34){const x=24+Math.sin(y/55)*10;s+='<path d="M'+x+' '+y+'Q'+(x+18)+' '+(y-6)+' '+(x+30)+' '+(y-20)+'M'+x+' '+(y+6)+'Q'+(x-6)+' '+(y+2)+' '+(x-14)+' '+(y-10)+'" stroke-width=".7"/>'}
+  [200,470,740].forEach(y=>s+='<path d="M8 '+(y-30)+'L20 '+y+'L8 '+(y+30)+'M14 '+(y-14)+'L26 '+y+'L14 '+(y+14)+'" stroke-width=".7"/>')}
+ return s+'</svg>'}
+
+/* --- instruments: five ways of knowing --- */
+const BK_INST={
+ arcana(){let s='<svg viewBox="0 0 300 300" class="bkinstr" aria-label="The Veilfold. Tap to reveal."><g fill="none" stroke="#c7b6e8">';
+  const L=[[0,118,.06],[22,104,.07],[45,92,.08],[68,80,.09],[90,68,.1],[112,58,.11]];
+  L.forEach((l,i)=>{const r=l[1];s+='<g class="ar-veil" data-i="'+i+'" style="transform:rotate('+l[0]+'deg)"><path d="M150 '+(150-r)+'C'+(150+r*.55)+' '+(150-r*.45)+' '+(150+r*.55)+' '+(150+r*.45)+' 150 '+(150+r)+'C'+(150-r*.55)+' '+(150+r*.45)+' '+(150-r*.55)+' '+(150-r*.45)+' 150 '+(150-r)+'Z" fill="#b39ce0" fill-opacity="'+l[2]+'" stroke-opacity="'+(.32+i*.06)+'" stroke-width=".8"/></g>'});
+  s+='<circle cx="150" cy="150" r="128" stroke-opacity=".25" stroke-dasharray="1 5"/><circle cx="150" cy="150" r="138" stroke-opacity=".14"/>';
+  s+='<g stroke-opacity=".6" stroke-width=".8"><path d="M150 6L156 18L150 30L144 18Z"/><path d="M150 270L156 282L150 294L144 282Z"/><path d="M12 150H38M262 150H288"/><path d="M40 150C46 142 58 142 64 150C58 158 46 158 40 150Z"/><circle cx="52" cy="150" r="3"/><path d="M248 140C254 146 254 158 248 162C242 158 242 146 248 140ZM236 162H260"/></g>';
+  s+='<g stroke-opacity=".5"><rect x="140" y="40" width="20" height="28" rx="2"/><path d="M150 46L155 54L150 62L145 54Z"/><path d="M150 236L162 254H138Z M150 260L162 242H138Z" stroke-width=".7"/></g></g>';
+  s+='<circle class="ar-glow" cx="150" cy="150" r="70" fill="url(#bkstarglow)" opacity=".7"/>';
+  s+='<g class="ar-star"><path d="M150 92C154 128 160 140 196 150C160 160 154 172 150 208C146 172 140 160 104 150C140 140 146 128 150 92Z" fill="#e6dcf7"/><path d="M150 116C152 138 156 144 176 150C156 156 152 162 150 184C148 162 144 156 124 150C144 144 148 138 150 116Z" fill="#cbbbe9" opacity=".7"/><circle cx="150" cy="150" r="6" fill="#f2ead6"/></g>';
+  return s+'</svg>'},
+ lexicon(){const R=96,cx=150,cy=150;let s='<svg viewBox="0 0 300 300" aria-label="The Glyphloom. Tap a symbol."><g fill="none" stroke="#4d4b44" stroke-linecap="round">';
+  s+='<circle cx="150" cy="150" r="'+(R+14)+'" stroke-width=".8" stroke-dasharray="1.5 4"/><circle cx="150" cy="150" r="'+(R-6)+'" stroke-width=".5" opacity=".6"/>';
+  s+='<path d="M150 48L238 201H62Z" stroke-width=".5" opacity=".55"/><path d="M150 252L62 99H238Z" stroke-width=".5" opacity=".55"/><path d="M150 30V270M30 150H270" stroke-width=".45" opacity=".5"/>';
+  s+='<g class="lx-links"></g>';
+  s+='<circle cx="150" cy="150" r="34" stroke-width="1.4" fill="#cfccc2"/><path d="M150 124L176 150L150 176L124 150Z" stroke-width="1.2"/><circle cx="150" cy="150" r="10" stroke-width="1"/><circle cx="150" cy="150" r="2.6" fill="#3a3933" stroke="none"/>';
+  BK_LEX.forEach((sy,i)=>{const a=(i/8)*Math.PI*2-Math.PI/2,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);s+='<g class="lx-sym" data-i="'+i+'" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+')"><circle class="o" r="17" fill="#cfccc2" stroke-width="1.2"/><g stroke-width="1.5" color="#3a3933">'+sy[3]+'</g><circle r="22" fill="transparent" stroke="none"/></g>'});
+  s+='<path d="M110 266H140M160 266H190" stroke-width=".9"/><path d="M150 259L157 266L150 273L143 266Z" stroke-width=".9"/>';
+  return s+'</g></svg>'},
+ almanac(){const cx=150,cy=150;let s='<svg viewBox="0 0 300 300" aria-label="The Meridian Dial. Tap to align with now."><g fill="none" stroke-linecap="round">';
+  s+='<circle cx="150" cy="150" r="142" stroke="#9aa5bd" stroke-opacity=".25" stroke-dasharray="1 4"/>';
+  s+='<circle cx="150" cy="150" r="126" stroke="url(#bkbrass)" stroke-width="5"/><circle cx="150" cy="150" r="120" stroke="#c9ad7a" stroke-width=".7" stroke-opacity=".8"/>';
+  let t='';for(let d=0;d<360;d+=5){const a=d*Math.PI/180,r1=120,r2=d%30?114:108;t+='M'+(cx+r1*Math.sin(a)).toFixed(1)+' '+(cy-r1*Math.cos(a)).toFixed(1)+'L'+(cx+r2*Math.sin(a)).toFixed(1)+' '+(cy-r2*Math.cos(a)).toFixed(1)}
+  s+='<path d="'+t+'" stroke="#c9ad7a" stroke-width=".7" stroke-opacity=".75"/>';
+  s+='<g font-family="Georgia,serif" font-size="8" fill="#c9ad7a" fill-opacity=".7" stroke="none" text-anchor="middle">';[0,60,90,120,180,240,270,300].forEach(d=>{const a=d*Math.PI/180;s+='<text x="'+(cx+101*Math.sin(a)).toFixed(1)+'" y="'+(cy-101*Math.cos(a)+3).toFixed(1)+'">'+d+'</text>'});
+  s+='<text x="150" y="14" font-size="11">N</text><text x="150" y="296" font-size="11">S</text><text x="290" y="154" font-size="11">E</text><text x="10" y="154" font-size="11">W</text></g>';
+  s+='<g class="al-ring" id="alz"><circle cx="150" cy="150" r="88" stroke="#c9ad7a" stroke-width="1" stroke-opacity=".8"/><circle cx="150" cy="150" r="66" stroke="#c9ad7a" stroke-width=".6" stroke-opacity=".6" stroke-dasharray="1 3"/>';
+  const Z=['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];s+='<g font-family="Georgia,serif" font-size="14" fill="#d8be87" stroke="none" text-anchor="middle">';
+  Z.forEach((z,i)=>{const a=(i*30+15)*Math.PI/180;s+='<text x="'+(cx+77*Math.sin(a)).toFixed(1)+'" y="'+(cy-77*Math.cos(a)+5).toFixed(1)+'">'+z+'︎</text>'});s+='</g>';
+  for(let i=0;i<12;i++){const a=i*30*Math.PI/180;s+='<path d="M'+(cx+66*Math.sin(a)).toFixed(1)+' '+(cy-66*Math.cos(a)).toFixed(1)+'L'+(cx+88*Math.sin(a)).toFixed(1)+' '+(cy-88*Math.cos(a)).toFixed(1)+'" stroke="#c9ad7a" stroke-width=".6" stroke-opacity=".7"/>'}
+  s+='</g><ellipse cx="150" cy="150" rx="104" ry="44" transform="rotate(-28 150 150)" stroke="#c9ad7a" stroke-width=".8" stroke-opacity=".55"/><ellipse cx="150" cy="150" rx="96" ry="52" transform="rotate(32 150 150)" stroke="#c9ad7a" stroke-width=".6" stroke-opacity=".4"/>';
+  s+='<circle cx="150" cy="150" r="44" fill="#121b30" stroke="#c9ad7a" stroke-width=".8"/><circle cx="150" cy="150" r="34" stroke="#c9ad7a" stroke-width=".5" stroke-dasharray="1 3"/>';
+  s+='<g stroke="#e3c98f" stroke-width=".9">';for(let i=0;i<16;i++){const a=i*Math.PI/8,r2=i%2?16:22;s+='<path d="M'+(cx+11*Math.cos(a)).toFixed(1)+' '+(cy+11*Math.sin(a)).toFixed(1)+'L'+(cx+r2*Math.cos(a)).toFixed(1)+' '+(cy+r2*Math.sin(a)).toFixed(1)+'"/>'}
+  s+='</g><circle cx="150" cy="150" r="9" fill="#d9bf86"/><circle cx="150" cy="150" r="4" fill="#f4e6c2"/>';
+  s+='<g id="albod"></g>';
+  s+='<g class="al-hand" id="alhand"><path d="M150 150L150 40" stroke="url(#bkbrass)" stroke-width="2.4"/><path d="M150 36L155 52L150 64L145 52Z" fill="#d9bf86"/><path d="M150 150L150 190" stroke="#c9ad7a" stroke-width="1.2"/><circle cx="150" cy="194" r="4" stroke="#c9ad7a"/></g>';
+  return s+'</g></svg>'},
+ herbarium(){let s='<svg viewBox="0 0 300 300" aria-label="The Verdant Lens. Tap a small lens."><g fill="none" stroke-linecap="round">';
+  s+='<ellipse cx="150" cy="150" rx="136" ry="70" transform="rotate(-18 150 150)" stroke="url(#bkbrass)" stroke-width="2"/><ellipse cx="150" cy="150" rx="136" ry="74" transform="rotate(62 150 150)" stroke="url(#bkbrass)" stroke-width="1.6" stroke-opacity=".8"/>';
+  s+='<circle cx="150" cy="150" r="146" stroke="#d2c28f" stroke-opacity=".3" stroke-dasharray="1 4"/>';
+  s+='<circle cx="150" cy="150" r="98" fill="#1b2a1d" stroke="url(#bkbrass)" stroke-width="5"/>';
+  let t='';for(let d=0;d<360;d+=4){const a=d*Math.PI/180,r2=d%20?88:85;t+='M'+(150+92*Math.sin(a)).toFixed(1)+' '+(150-92*Math.cos(a)).toFixed(1)+'L'+(150+r2*Math.sin(a)).toFixed(1)+' '+(150-r2*Math.cos(a)).toFixed(1)}
+  s+='<path d="'+t+'" stroke="#d2c28f" stroke-width=".6" stroke-opacity=".7"/>';
+  s+='<clipPath id="hbclip"><circle cx="150" cy="150" r="82"/></clipPath><g clip-path="url(#hbclip)"><g class="hb-tissue" id="hbt"><circle cx="150" cy="150" r="90" fill="url(#bkleaf)"/>';
+  let cells='',seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+  for(let i=0;i<120;i++){const x=70+rnd()*160,y=70+rnd()*160,r=3+rnd()*5;cells+='<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="'+r.toFixed(1)+'" ry="'+(r*.75).toFixed(1)+'" transform="rotate('+(rnd()*180).toFixed(0)+' '+x.toFixed(1)+' '+y.toFixed(1)+')"/>'}
+  s+='<g stroke="#c8d39a" stroke-opacity=".2" stroke-width=".5">'+cells+'</g>';
+  s+='<g stroke="#e4e6b8" stroke-opacity=".75"><path d="M92 228C130 170 170 120 214 64" stroke-width="2.6"/><path d="M92 228C130 170 170 120 214 64" stroke="#2f4426" stroke-width=".8" stroke-opacity=".6"/>';
+  [[.2,1],[.32,-1],[.45,1],[.58,-1],[.7,1],[.82,-1]].forEach(([k,d])=>{const x=92+(214-92)*k,y=228+(64-228)*k;s+='<path d="M'+x.toFixed(1)+' '+y.toFixed(1)+'Q'+(x+d*34).toFixed(1)+' '+(y+d*6).toFixed(1)+' '+(x+d*58).toFixed(1)+' '+(y+d*30).toFixed(1)+'" stroke-width="1"/><path d="M'+(x+d*20).toFixed(1)+' '+(y+d*3).toFixed(1)+'q'+(d*6)+' '+(-12)+' '+(d*18)+' '+(-18)+'" stroke-width=".5" stroke-opacity=".5"/>'});
+  s+='</g>';
+  [[118,110,7],[176,176,5],[190,118,4],[134,182,6],[160,92,3]].forEach(([x,y,r])=>s+='<g class="hb-drop"><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#d7e2b0" fill-opacity=".18" stroke="#eef2d2" stroke-opacity=".6" stroke-width=".7"/><circle cx="'+(x-r*.35)+'" cy="'+(y-r*.35)+'" r="'+(r*.25)+'" fill="#fff" fill-opacity=".6"/></g>');
+  s+='</g><path d="M96 98A82 82 0 0 1 170 70" stroke="#fff" stroke-opacity=".18" stroke-width="5"/></g>';
+  const LZ=[['NATURA',150,40,'<path d="M0 8V-2M0 -2C-6 -10 -12 -6 -11 -1C-6 0 -2 -1 0 -2ZM0 -2C6 -10 12 -6 11 -1C6 0 2 -1 0 -2Z"/>'],['PROPRIETAS',258,150,'<path d="M0 -10C6 -2 8 2 8 5A8 8 0 0 1 -8 5C-8 2 -6 -2 0 -10Z"/>'],['USUS',150,260,'<path d="M-10 -2H10C10 6 5 10 0 10C-5 10 -10 6 -10 -2ZM2 -2L8 -12"/>'],['SIGNIFICATIO',42,150,'<path d="M0 -11C2 -3 3 -2 11 0C3 2 2 3 0 11C-2 3 -3 2 -11 0C-3 -2 -2 -3 0 -11Z"/>']];
+  LZ.forEach((l,i)=>{s+='<g class="hb-lens" data-i="'+i+'" transform="translate('+l[1]+' '+l[2]+')"><circle class="f" r="21" fill="#2a3f2c" stroke="url(#bkbrass)" stroke-width="3"/><circle r="16" stroke="#d2c28f" stroke-opacity=".5" stroke-width=".6"/><g stroke="#e8dcae" stroke-width="1.3">'+l[3]+'</g><circle r="26" fill="transparent"/></g>'});
+  s+='<g font-family="Georgia,serif" font-size="7" letter-spacing="1.6" fill="#d2c28f" fill-opacity=".75" stroke="none" text-anchor="middle"><text x="150" y="12">NATURA</text><text x="150" y="296">USUS</text><text transform="translate(293 150) rotate(90)">PROPRIETAS</text><text transform="translate(8 150) rotate(-90)">SIGNIFICATIO</text></g>';
+  return s+'</g></svg>'},
+ therion(){const RUNES=[['Terrestrial','M50 15V95M50 45L27 69V35M50 45L73 69V35M50 95L30 125M50 95L70 125M35 15L50 30L65 15'],['Aerial','M50 15V100M15 28L50 53L85 28M25 53L50 71L75 53M50 100L35 125M50 100L65 125M35 15L50 30L65 15'],['Aquatic','M50 15V125M25 65L50 40L75 65M32 85L50 65L68 85M50 95L32 125M50 95L68 125M35 15L50 30L65 15']];
+  let s='<svg viewBox="0 0 300 300" aria-label="The Stele. Drag across the stone to reveal its runes."><g fill="none">';
+  s+='<circle cx="150" cy="150" r="140" stroke="#a39580" stroke-opacity=".22" stroke-dasharray="1 4"/>';
+  s+='<path d="M150 14L250 76V224L150 286L50 224V76Z" stroke="#bba88a" stroke-opacity=".55" stroke-width="1"/><path d="M150 4L262 70M150 296L262 230M150 4L38 70M150 296L38 230" stroke="#bba88a" stroke-opacity=".25" stroke-width=".7"/>';
+  s+='<path d="M44 96V196M256 96V196" stroke="#bba88a" stroke-opacity=".4" stroke-width="1.4"/>';
+  s+='<path d="M150 26L240 82V218L150 274L60 218V82Z" fill="#0a0909"/>';
+  s+='<path d="M150 26L240 82L196 70L150 26Z" fill="#232120"/><path d="M150 26L104 70L60 82Z" fill="#1a1918"/><path d="M104 70H196L150 26Z" fill="#2c2a28"/>';
+  s+='<path d="M60 82L104 70L108 230L60 218Z" fill="#141313"/><path d="M104 70H196L192 232H108Z" fill="#1d1c1b"/><path d="M196 70L240 82V218L192 232Z" fill="#121111"/>';
+  s+='<path d="M60 218L108 230L150 274Z" fill="#0d0c0c"/><path d="M108 230H192L150 274Z" fill="#191817"/><path d="M192 232L240 218L150 274Z" fill="#0b0b0b"/>';
+  s+='<path d="M104 70L108 230M196 70L192 232" stroke="#3a3836" stroke-width=".8"/><path d="M150 26L240 82V218L150 274L60 218V82Z" stroke="#4a4744" stroke-width="1.2"/>';
+  s+='<rect id="thsweep" x="-120" y="20" width="110" height="260" fill="url(#bksweep)" style="mix-blend-mode:screen"/>';
+  [[84,'-14'],[150,'0'],[214,'14']].forEach(([x],i)=>{const tr='translate('+(x-18)+' 108) scale(.36 .55)';s+='<g class="th-rune" data-i="'+i+'"><path d="'+RUNES[i][1]+'" transform="'+tr+'" stroke="#000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><path class="hi" d="'+RUNES[i][1]+'" transform="translate('+(x-18+.9)+' 109) scale(.36 .55)" stroke="#8d8478" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".18"/></g>'});
+  return s+'</g></svg>'}
+};
+const BK_READ={arcana:'Tap the Veilfold. What is hidden is shown in layers.',lexicon:'Tap a symbol to learn what it carries.',almanac:'Tap the dial to align it with this moment.',herbarium:'Choose a lens. The same leaf shows different knowledge depending on how it is observed.',therion:'Draw your finger across the stone.'};
+
+/* accurate-enough positions (low-precision formulas, errors well under a degree for the Sun, about a degree for the Moon) */
+function bkSky(d){const JD=d.getTime()/864e5+2440587.5,n=JD-2451545,r=Math.PI/180,nm=x=>((x%360)+360)%360;
+ const L=nm(280.46+.9856474*n),g=nm(357.528+.9856003*n),sun=nm(L+1.915*Math.sin(g*r)+.02*Math.sin(2*g*r));
+ const Lm=nm(218.316+13.176396*n),M=nm(134.963+13.064993*n),F=nm(93.272+13.22935*n),D=nm(297.850+12.190749*n);
+ const moon=nm(Lm+6.289*Math.sin(M*r)+1.274*Math.sin((2*D-M)*r)+.658*Math.sin(2*D*r)+.214*Math.sin(2*M*r)-.186*Math.sin(g*r)-.114*Math.sin(2*F*r));
+ const el=nm(moon-sun),ill=(1-Math.cos(el*r))/2;return {sun,moon,el,ill}}
+function bkSign(l){return ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'][Math.floor(l/30)]+' '+Math.floor(l%30)+'°'}
+function bkPhase(el){const p=[[11,'New Moon'],[79,'Waxing crescent'],[101,'First quarter'],[169,'Waxing gibbous'],[191,'Full Moon'],[259,'Waning gibbous'],[281,'Last quarter'],[349,'Waning crescent'],[361,'New Moon']];return p.find(x=>el<x[0])[1]}
+
+function bkWire(id,el){const read=el.querySelector('.bkread'),say=t=>{read.style.opacity=0;setTimeout(()=>{read.textContent=t;read.style.opacity=1},bkRM()?0:200)};
+ const svg=el.querySelector('.bkstage svg');
+ if(id==='arcana'){let open=false;svg.onclick=()=>{open=!open;bkBuzz(8);svg.querySelectorAll('.ar-veil').forEach((g,i)=>{const base=[0,22,45,68,90,112][i];g.style.transform=open?'rotate('+(base+(i%2?-1:1)*(28+i*9))+'deg) scale('+(1.08+i*.05)+')':'rotate('+base+'deg)';g.style.opacity=open?.55:1});
+  svg.querySelector('.ar-star').style.transform=open?'scale(1.18) rotate(45deg)':'none';svg.querySelector('.ar-glow').style.opacity=open?1:.7;
+  say(open?'The veils part. Arcana holds what is revealed: the Tarot, the rituals, the deities and the elements.':BK_READ.arcana)}}
+ if(id==='lexicon'){svg.querySelectorAll('.lx-sym').forEach(g=>g.onclick=e=>{e.stopPropagation();bkBuzz(6);const i=+g.dataset.i,on=!g.classList.contains('on');svg.querySelectorAll('.lx-sym').forEach(x=>x.classList.remove('on'));
+  const lk=svg.querySelector('.lx-links');if(!on){lk.innerHTML='';say(BK_READ.lexicon);return}g.classList.add('on');const a=(i/8)*Math.PI*2-Math.PI/2;lk.innerHTML='<path d="M'+(150+34*Math.cos(a))+' '+(150+34*Math.sin(a))+'L'+(150+79*Math.cos(a))+' '+(150+79*Math.sin(a))+'" stroke="#2e2d29" stroke-width="1.4"/>';
+  say(BK_LEX[i][1]+' — '+BK_LEX[i][2].toLowerCase()+'.')})}
+ if(id==='almanac'){const draw=()=>{const k=bkSky(new Date()),P=(l,r)=>{const a=l*Math.PI/180;return [150+r*Math.sin(a),150-r*Math.cos(a)]},s=P(k.sun,88),m=P(k.moon,66);
+   svg.querySelector('#albod').innerHTML='<circle cx="'+s[0].toFixed(1)+'" cy="'+s[1].toFixed(1)+'" r="5" fill="#e3c98f"/><circle cx="'+m[0].toFixed(1)+'" cy="'+m[1].toFixed(1)+'" r="4" fill="#cfd6e6"/>';return k};
+  let k=draw();svg.onclick=()=>{bkBuzz(8);k=draw();svg.querySelector('#alhand').style.transform='rotate('+k.sun+'deg)';
+   say('Now: the Sun at '+bkSign(k.sun)+', the Moon at '+bkSign(k.moon)+'. '+bkPhase(k.el)+', '+Math.round(k.ill*100)+'% lit. (Positions are calculated; the signs are the traditional tropical zodiac.)')}}
+ if(id==='herbarium'){const T=[['NATURA','Nature: what the plant is, its form and family.','scale(1.25) rotate(-8deg)','none'],['PROPRIETAS','Properties: what it contains and what evidence supports.','scale(1.6) translate(-10px,8px)','hue-rotate(-18deg) saturate(1.2)'],['USUS','Application: how it is prepared and used, with care.','scale(1.15) rotate(14deg)','sepia(.35)'],['SIGNIFICATIO','Symbolism: what it has meant to people across traditions.','scale(1.4) rotate(-20deg)','hue-rotate(28deg) brightness(1.1)']];
+  svg.querySelectorAll('.hb-lens').forEach(g=>g.onclick=()=>{bkBuzz(6);const i=+g.dataset.i,on=!g.classList.contains('on');svg.querySelectorAll('.hb-lens').forEach(x=>x.classList.remove('on'));const t=svg.querySelector('#hbt');
+   if(!on){t.style.transform='none';t.style.filter='none';say(BK_READ.herbarium);return}g.classList.add('on');t.style.transform=T[i][2];t.style.filter=T[i][3];say(T[i][1])})}
+ if(id==='therion'){const sw=svg.querySelector('#thsweep'),R=[...svg.querySelectorAll('.th-rune')],N=['Terrestrial — the mammals','Aerial — the birds','Aquatic — the fish'];let last=-1;
+  const light=x=>{sw.setAttribute('x',x-55);R.forEach((g,i)=>{const cx=[84,150,214][i],d=Math.abs(x-cx),o=Math.max(.18,1-d/60);g.querySelector('.hi').style.opacity=o.toFixed(2);if(d<20&&last!==i){last=i;bkBuzz(4);say(N[i])}})};
+  const pos=e=>{const r=svg.getBoundingClientRect(),p=e.touches?e.touches[0]:e;return (p.clientX-r.left)/r.width*300};
+  svg.addEventListener('pointerdown',e=>{light(pos(e));svg.setPointerCapture&&svg.setPointerCapture(e.pointerId)});svg.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')light(pos(e))});
+  svg.addEventListener('pointerup',()=>{last=-1;setTimeout(()=>{sw.setAttribute('x',-120);R.forEach(g=>g.querySelector('.hi').style.opacity=.18)},900)});svg.style.touchAction='pan-y'}}
+
+/* --- volume opening page --- */
+function bkOpenVol(id){const v=BK_VOLS.find(x=>x.id===id),el=bk$('bkvol');BKS.v=id;BKS.ch=null;
+ el.className='bkv bkvol v-'+id;
+ el.innerHTML='<div class="bkmarg l">'+bkMargin(id)+'</div><div class="bkmarg r">'+bkMargin(id)+'</div><button class="bkback" id="bkback">‹ The Grimoire</button>'
+ +'<div class="bkin"><div class="bkmom" style="color:var(--ink)">Momentum</div><h3>'+v.name+'</h3><div class="bkinst">'+v.inst+'</div>'
+ +'<div class="bkstage">'+BK_INST[id]()+'</div><div class="bkmotto">'+v.motto+'</div><div class="bkread">'+BK_READ[id]+'</div>'
+ +'<div class="bkcont">CONTENTS</div><div class="bktoc">'+v.ch.map((c,i)=>'<button data-i="'+i+'"><em>'+BK_ROM(i+1)+'.</em><b>'+bkE(c[0])+'</b><i></i><span>'+c[1]+'</span></button>').join('')+'</div>'
+ +'<div class="bkfol">— i —</div></div>';
+ bk$('bkback').onclick=bkHallShow;el.querySelectorAll('.bktoc button').forEach(b=>b.onclick=()=>{bkBuzz(6);bkOpenCh(id,+b.dataset.i)});
+ bkWire(id,el);bkFlip(el)}
+function bkFlip(el){bk$('bkhall').classList.add('off');el.classList.remove('off');el.scrollTop=0;if(!bkRM()&&el.animate)el.animate([{opacity:0,transform:'scale(.97)'},{opacity:1,transform:'none'}],{duration:520,easing:'cubic-bezier(.2,.8,.2,1)'})}
+function bkHallShow(){bk$('bkvol').classList.add('off');bk$('bkhall').classList.remove('off');BKS.v=null}
+
+/* --- chapter page --- */
+function bkOpenCh(id,i){const v=BK_VOLS.find(x=>x.id===id),c=v.ch[i],ln=c[2]||{};
+ if(ln.sp){spOpen({v:'section',s:ln.sp});return}
+ const el=bk$('bkvol');if(BKS.v!==id){BKS.v=id;el.className='bkv bkvol v-'+id}BKS.ch=i;
+ let body='';
+ if(ln.loc)body='<div class="bkents">'+BK_LOC[ln.loc].map(e=>e.note?'<p class="bknote" style="margin-top:28px">'+bkE(e.d)+'</p>':'<div class="bke"><b>'+bkE(e.n)+'</b><small>'+bkE(e.d)+'</small></div>').join('')+'</div>';
+ else if(ln.spv)body='<p class="bknote">These dates live in your calendar, beside the days the Almanac already knows.</p><button class="bkgo" id="bkgo">'+bkE(ln.go||'Open')+'</button>';
+ else body='<p class="bknote">This chapter has not been written yet.</p>';
+ el.innerHTML='<div class="bkmarg l">'+bkMargin(id)+'</div><div class="bkmarg r">'+bkMargin(id)+'</div><button class="bkback" id="bkback">‹ '+v.name+'</button>'
+ +'<div class="bkin bkch"><div class="bkmom" style="color:var(--ink)">'+v.name+'</div><h4>'+bkE(c[0])+'</h4><div class="bkinst">Chapter '+BK_ROM(i+1)+'</div>'+body+'<div class="bkfol" style="margin-top:44px">— '+c[1]+' —</div></div>';
+ bk$('bkback').onclick=()=>bkOpenVol(id);if(bk$('bkgo'))bk$('bkgo').onclick=()=>spOpen(ln.spv);
+ bkFlip(el)}
+
+/* --- open / close --- */
+function grOpen(){const b=bk$('bok');if(!bk$('bkshelf'))bkHall();b.classList.add('on');document.body.classList.add('bokon');bkBuzz(8)}
+function grClose(){const q=bk$('bkq');if(q){q.value='';bkSeek('');bkInsightOff()}bkHallShow();bk$('bok').classList.remove('on');document.body.classList.remove('bokon')}
+document.querySelectorAll('nav button[data-g]').forEach(b=>b.onclick=()=>{bkBuzz(6);grOpen()});
+</script>
+
+</body></html>
