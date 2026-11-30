@@ -1811,10 +1811,10 @@ if(!store('garyVxLock')){store('garyVx',JSON.stringify(vxSaved()));store('garyVx
 const vxLocked=()=>store('garyVxLock')==='1';
 function vxCur(){return VXT||vxSaved()}
 function vxStyle(c){const ph=(c.m||[]).map(k=>(VX_MODS.find(x=>x[1]===k)||[])[2]).filter(Boolean);return VX_BASE+(ph.length?', '+ph.join(', '):'')}
-const VX_SAY=['Rodger, at your service. How does this sound, sir?','Good evening, sir. Is this more to your liking?','At your service, Mr Fice. Shall I keep this voice?'];
+const VX_SAY=['Rodger, at your service. How does this sound, sir?','Good evening, sir. Is this more to your liking?','At your service, {MR}. Shall I keep this voice?'];
 function vxTry(c,you,note){VXT=c;bubble('you',you);const n=VX_LIST.indexOf(c.v)+1;
  bubble('gary',note+' (Voice '+n+' of '+VX_LIST.length+(c.m.length?' · '+c.m.join(', '):'')+'.) Say "next" for another, "save" to keep it, or tell me deeper, slower, softer, warmer… "Cancel" puts it back.');
- const p=$('p-gary');p.scrollTop=p.scrollHeight;gMood('happy',2500);speak(VX_SAY[Math.floor(Math.random()*VX_SAY.length)])}
+ const p=$('p-gary');p.scrollTop=p.scrollHeight;gMood('happy',2500);speak(gMr(VX_SAY[Math.floor(Math.random()*VX_SAY.length)]))}
 function vxCmd(text){const t=text.toLowerCase().trim().replace(/[.!?…]+$/,'').replace(/^(ok(ay)?|right|rodger|please)[, ]+/,'');const on=!!VXT,cur=vxCur();
  const say=(m,sp)=>{bubble('you',text);bubble('gary',m);const p=$('p-gary');p.scrollTop=p.scrollHeight;if(sp)speak(sp)};
  if(/\b(unlock|unfreeze) (your|ur|the) voice\b/.test(t)){store('garyVxLock','0');voicePicker();say('Unlocked. Say "change your voice" whenever you want to try something new.');return true}
@@ -2237,7 +2237,9 @@ setInterval(()=>{GS.tick++;if(GW.anim)GW.step=(GW.step||0)+3.2;try{GSPK=(typeof 
  $('gcut').classList.toggle('on',GSPK&&tab==='gary'&&!LV.on);gPaint()},210);
 // --- floating Rodger: no box, just Rodger, happily drifting about
 const GF={x:0,y:0,vx:-0.22,vy:-0.14,drag:false,moved:false,last:0,hold:0,next:0};
-const G_LINES={today:['Shall I tidy today\'s plan for you, sir?','A fine day for getting things done, Sam.','Your day awaits, Mr Fice.'],todo:['That list won\'t tick itself, sir.','Shall we pick just one, Sam?'],focus:['I\'ll keep quiet while you focus, sir.','Head down, Mr Fice. I\'m right here.'],you:['Admiring your progress, Sam?','Looking rather well, sir.']};
+// How Rodger addresses you in his bubbles comes from your private settings (settings.title), never from this public code.
+const gMr=t=>String(t).replace(/\{MR\}/g,(S.settings&&S.settings.title)||'sir');
+const G_LINES={today:['Shall I tidy today\'s plan for you, sir?','A fine day for getting things done, Sam.','Your day awaits, {MR}.'],todo:['That list won\'t tick itself, sir.','Shall we pick just one, Sam?'],focus:['I\'ll keep quiet while you focus, sir.','Head down, {MR}. I\'m right here.'],you:['Admiring your progress, Sam?','Looking rather well, sir.']};
 const G_FLOATFUN=['whistling','humming','wave','cheeky','tiphat','dance','happy','stargazing','birdwatching','flourish','thumbsup','dapper','pose','fistpump'];
 function gIdleBase(){return tab==='gary'?(GB.sit?'sitting':'idle'):'floating'}
 function gFloatOn(){return store('garyFloat')!=='0'}
@@ -2254,7 +2256,7 @@ function gfPick(from){const b=gFloatBounds(),T=gfText();let best=null,bs=1e18;
   c+=Math.random()*400;if(c<bs){bs=c;best={x,y}}}return best}
 function gFloatSync(){const f=$('gfloat');if(!f)return;const show=gFloatOn()&&tab!=='gary'&&!(typeof LV!=='undefined'&&LV.on);GS.base=gIdleBase();if(!GS.until)GS.mood=GS.base;
  if(show&&!f.classList.contains('on')){if(!GF.placed){GF.placed=true;const p=gfPick(null);GF.x=p.x;GF.y=p.y}GF.to=null;GF.pause=performance.now()+1200;gFloatPlace();f.classList.add('on');
-  if(Date.now()-GF.last>150000){GF.last=Date.now();setTimeout(()=>gSay((G_LINES[tab]||G_LINES.today)[Math.floor(Math.random()*2)],'nodding'),700)}}
+  if(Date.now()-GF.last>150000){GF.last=Date.now();setTimeout(()=>gSay(gMr((G_LINES[tab]||G_LINES.today)[Math.floor(Math.random()*2)]),'nodding'),700)}}
  if(!show)f.classList.remove('on')}
 function gSay(text,mood,moved){const f=$('gfloat');if(!f.classList.contains('on'))return;$('gfbub').textContent=text;f.classList.toggle('left',GF.x<innerWidth/2);
  if(gfBubPlace()>1500&&!moved&&!GF.drag){f.classList.remove('say');GF.sayQ=[text,mood];{const b=gFloatBounds(),T=gfText();let bt=null,bc=1e18;for(let k=0;k<50;k++){const x=b.x0+Math.random()*Math.max(1,b.x1-b.x0),y=b.y0+Math.random()*Math.max(1,b.y1-b.y0),c=gfBubPlace(x,y,T)+gfCost(T,x,y)+Math.hypot(x-GF.x,y-GF.y)*2;if(c<bc){bc=c;bt={x,y}}}GF.to=bt}GF.pause=0;return}GF.sayQ=null;f.classList.add('say');gMood(mood||'wave',2400);clearTimeout(GF.sayT);GF.sayT=setTimeout(()=>f.classList.remove('say'),5200)}
@@ -2272,7 +2274,7 @@ function gFloatPlace(){const b=gFloatBounds();GF.x=Math.max(b.x0,Math.min(b.x1,G
 // --- on his page: stands; gets bored and sits; then starts a conversation you can answer
 const GB={last:Date.now(),sit:false,next:0,asked:0,shown:false};
 const G_SITBORED=['sitbored','sityawn','sitwatch','sittea','sitread','sitdoze','sittwiddle','sitwhistle'];
-const G_OPEN=['I\'ve been wondering, sir - does tea genuinely taste better from a proper cup? I\'m firmly of the view it does.','Penny for your thoughts, Sam?','Did you know a group of owls is called a parliament? I find that enormously satisfying.','How\'s the day really treating you, Mr Fice?','I was thinking about the stars just now. Have you ever seen the Milky Way properly, away from the lights?','Anything on your mind you\'d like a second pair of eyes on, sir?'];
+const G_OPEN=['I\'ve been wondering, sir - does tea genuinely taste better from a proper cup? I\'m firmly of the view it does.','Penny for your thoughts, Sam?','Did you know a group of owls is called a parliament? I find that enormously satisfying.','How\'s the day really treating you, {MR}?','I was thinking about the stars just now. Have you ever seen the Milky Way properly, away from the lights?','Anything on your mind you\'d like a second pair of eyes on, sir?'];
 function gPoke(){GB.last=Date.now();if(GB.bored){GB.bored=false;GW.to=null;if(GS.mood==='strut')GS.mood=GS.base||'idle'}if(GB.sit){GB.sit=false;GS.base=gIdleBase();gMood('nodding',1300)}}
 ['pointerdown','keydown','input'].forEach(ev=>addEventListener(ev,gPoke,{passive:true}));
 setInterval(()=>{if(tab!=='gary'||talking||GSPK||LV.on||document.hidden)return;const idle=Date.now()-GB.last;
@@ -2281,7 +2283,7 @@ setInterval(()=>{if(tab!=='gary'||talking||GSPK||LV.on||document.hidden)return;c
  if(!GB.wait)GB.wait=90000+Math.random()*240000;if(idle>GB.wait&&!GB.shown&&!GB.chat&&!GL.guest&&Date.now()-GB.asked>600000){GB.asked=Date.now();GB.wait=0;if(Math.random()<0.6)gOpener()}},2000);
 async function gOpener(){if(GB.chat)return;let text='';
  if(CS&&navigator.onLine){try{const r=await garyFetch({mode:'opener',text:'opener',convo:CHAT,ctx:garyCtx(),items:garyItems()});const j=await r.json();text=(j.text||'').trim()}catch(e){}}
- else text=G_OPEN[Math.floor(Math.random()*G_OPEN.length)];
+ else text=gMr(G_OPEN[Math.floor(Math.random()*G_OPEN.length)]);
  if(!text||/^SKIP\b/i.test(text)||tab!=='gary'||talking)return;GB.pending=text;GB.shown=true;gBubble(text,45000);gMood('sitting')}
 function gBubble(text,ms){const g=$('gsay');g.textContent=text;const gl=Math.max(0,Math.min($('gbar').clientWidth-g.offsetWidth-4,GW.x+14));g.style.left=gl+'px';g.style.setProperty('--tx',Math.max(10,Math.min(g.offsetWidth-22,GW.x+($('gdock').offsetWidth/2)-gl-6))+'px');
  g.classList.add('on');clearTimeout(g._t);g._t=setTimeout(()=>{g.classList.remove('on');GB.shown=false},ms||4000)}
