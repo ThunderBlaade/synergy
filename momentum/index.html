@@ -2916,11 +2916,17 @@ function spBuild(from,to){const E=[],now=new Date().toISOString().slice(0,10),ad
    ['pancake',eo(-47),'Shrove Tuesday (Pancake Day)','The day before Lent begins (moves with Easter).',[]],['mothering',eo(-21),'Mothering Sunday','UK Mother\'s Day - three weeks before Easter Sunday.',['Thank your mum or a mother figure']],['goodfri',eo(-2),'Good Friday','Christian day remembering the crucifixion; UK bank holiday.',[]],['easter',eo(0),'Easter Sunday','The Christian celebration of the resurrection; the date follows the moon (first Sunday after the spring full moon, by church rules).',['Decorate eggs','Celebrate renewal']],['eastermon',eo(1),'Easter Monday','UK bank holiday (not Scotland).',[]],
    ['fathers',spIso(spNthSun(y,5,3)),'Father\'s Day','Third Sunday in June in the UK.',[]]].forEach(([k,ds,n,d,a])=>add({id:'cult-'+k+'-'+y,name:n,cat:'culture',kw:SP_KW[k]||'',date:ds,desc:d,sig:SP_MEAN[k]||'',acts:a,grim:['occasions'],src:['pancake','mothering','goodfri','easter','eastermon'].includes(k)?'Calculated from the date of Easter (Gregorian computus)':k==='fathers'?'Third Sunday of June':'Fixed annual date',dtype:['pancake','mothering','goodfri','easter','eastermon','fathers'].includes(k)?'calc':'fixed'}));
   // personal dates
-  for(const p of spUser().personal||[]){const ds=y+'-'+p.md;add({id:'pers-'+p.id+'-'+y,name:p.name+(p.year?' ('+(y-p.year)+')':''),cat:'personal',kw:SP_KW[p.id]||'Celebration · Reflection · Renewal',date:ds,time:p.time||'',desc:p.note||'',sig:p.id==='bday'?'Your personal new year. Born on the eve of Samhain, when the veil is said to be thinnest - a fitting time to look back with pride and set intentions for the year ahead.':'',acts:p.acts||[],grim:['occasions'],src:'Your personal date',dtype:'fixed'})}
+  for(const p of spUser().personal||[]){const ds=y+'-'+p.md;add({id:'pers-'+p.id+'-'+y,name:p.name+(p.year?' ('+(y-p.year)+')':''),cat:'personal',kw:SP_KW[p.id]||'Celebration · Reflection · Renewal',date:ds,time:p.time||'',desc:p.note||'',sig:p.id==='bday'?'Your personal new year - a fitting time to look back with pride and set intentions for the year ahead.':'',acts:p.acts||[],grim:['occasions'],src:'Your personal date',dtype:'fixed'})}
  }
  return E}
 // ---------- storage, 30-day refresh, rolling 12+ month window. Personal notes, completions and bookmarks live separately and are never touched by a refresh.
-function spUser(){try{const u=JSON.parse(store('spUser')||'null');if(u)return u}catch(e){}return {personal:[{id:'bday',name:'Your birthday',md:'10-30',year:2000,time:'03:30',note:'Born 30 October 2000 at 3:30am - the day before Samhain.',acts:['Celebrate how far you have come','Write a letter to yourself for next year']}],done:{},saved:[],bm:[],notes:{},rem:{},last:null,custom:{}}}
+// Your birth date and time are personal: they live only in your private settings (synced to your own account), never in this public code.
+function spBirth(){const b=S.settings&&S.settings.birth;return b&&b.md?[{id:'bday',name:'Your birthday',md:b.md,year:b.year||null,time:b.time||'',note:'Your birthday - your personal new year.',acts:['Celebrate how far you have come','Write a letter to yourself for next year']}]:[]}
+function spUser(){let u=null;try{u=JSON.parse(store('spUser')||'null')}catch(e){}
+ if(u){try{const bd=(u.personal||[]).find(p=>p.id==='bday'),b=S.settings.birth;
+   if(bd&&bd.md&&!(b&&b.md)){S.settings.birth={md:bd.md,year:bd.year||null,time:bd.time||''};S.settings.updated=Date.now();S.dirty.settings=true;save();scheduleSync()}
+   else if(!bd&&b&&b.md)u.personal=(u.personal||[]).concat(spBirth())}catch(e){}return u}
+ return {personal:spBirth(),done:{},saved:[],bm:[],notes:{},rem:{},last:null,custom:{}}}
 function spSaveUser(u){store('spUser',JSON.stringify(u))}
 function spEvents(){try{return JSON.parse(store('spEvents')||'{}')}catch(e){return {}}}
 function spRefresh(force){if(store('spVer')!=='3'){store('spVer','3');store('spEvents','{}');force=true}const meta=(()=>{try{return JSON.parse(store('spMeta')||'{}')}catch(e){return {}}})(),now=new Date(),need=force||!meta.at||Date.now()-meta.at>30*864e5||!meta.to||meta.to<spIso(new Date(now.getTime()+365*864e5));
@@ -3029,7 +3035,7 @@ function spRef(){if(spRef.c)return spRef.c;const R={},put=(id,o)=>{R[id]=Object.
   ['halloween','Halloween','31 October','All Hallows\' Eve, the night before All Saints\' Day, with roots in the Gaelic festival of Samhain.'],
   ['christmas','Christmas Eve & Day','24-25 December','The Christian celebration of the birth of Jesus; many customs (evergreens, candles, feasting) echo midwinter and Yule traditions.'],
   ['newyear','New Year\'s Eve & Day','31 December - 1 January','The turn of the calendar year - a natural time for reflection and intentions.'],
-  ['birthday','Your birthday','30 October','Born 30 October 2000 at 3:30am - the eve of Samhain. A personal new year: a time to look back with pride and set intentions.']].forEach(([k,n,s,t])=>put('occ:'+k,{type:'occasions',name:n,sub:s,text:t}));
+  ['birthday','Your birthday',(()=>{const b=S.settings&&S.settings.birth;return b&&b.md?(+b.md.slice(3))+' '+MON[+b.md.slice(0,2)-1]:'Your own date'})(),'A personal new year: a time to look back with pride and set intentions.']].forEach(([k,n,s,t])=>put('occ:'+k,{type:'occasions',name:n,sub:s,text:t}));
  both('occ:halloween','Occasions','sabbat:samhain','Wheel of the Year');both('occ:christmas','Occasions','sabbat:yule','Wheel of the Year');both('occ:birthday','Occasions','sabbat:samhain','Wheel of the Year');
  SP_ANGEL.forEach(([n,t])=>{const id='tarot:'+SP_SLUG(n);put(id,{type:'tarot',name:n,sub:'Modern numerology',text:t})});both('occ:1111','Occasions','tarot:11-11','Tarot & Divination');
  // personal practices
