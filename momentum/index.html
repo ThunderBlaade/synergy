@@ -1007,6 +1007,7 @@ function go(t){if(wide()&&t==='todo')t='today';if(t===tab)return;if(t==='gary'){
  const old=$('p-'+tab);old.classList.remove('on');old.classList.toggle('left',fwd);const nw=$('p-'+t);nw.classList.remove('left');if(!fwd){nw.style.transform='translateX(-14px)';requestAnimationFrame(()=>nw.style.transform='')}
  nw.classList.add('on');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===(t==='todo'?'today':t)));tab=t;gFloatSync();if(t==='gary')gMood('wave',1800);
  $('fab').classList.toggle('hide',!(t==='today'||t==='todo'));document.body.classList.toggle('plan',wide()&&t==='today');$('askbar').classList.toggle('on',t==='gary');buzz(6);render()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('pointerdown',()=>{b.classList.add('bkglow');setTimeout(()=>b.classList.remove('bkglow'),700)}));
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>b.dataset.g?(buzz(6),spOpen({v:'home'})):go(b.dataset.t));
 
 // ---------- TODAY
@@ -2655,7 +2656,7 @@ async function poll(){if(!hasPC())return setTimeout(poll,20000);try{const j=awai
 setTimeout(poll,4000);
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.)/.test(location.hostname)))navigator.serviceWorker.register(STATIC?'./sw.js':'/sw.js').catch(()=>{});
 // stay up to date: when a newer Momentum is published, switch to it by itself at a quiet moment (never mid-call or mid-typing)
-const BUILD='20261201112715';let UPD=false;
+const BUILD='20261201120613';let UPD=false;
 async function updCheck(){if(!STATIC||BUILD.startsWith('__')||!navigator.onLine)return;try{const t=await (await fetch('sw.js?'+Date.now(),{cache:'no-store'})).text();const m=t.match(/momentum-(\d+)/);if(m&&m[1]!==BUILD)UPD=true}catch(e){}updApply()}
 function updApply(){if(!UPD)return;const busy=(typeof LV!=='undefined'&&LV.on)||talking||($('ask')&&$('ask').value)||document.querySelector('.sheet.on')||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName));
  if(busy){setTimeout(updApply,15000);return}UPD=false;try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})}catch(e){}setTimeout(()=>location.reload(),400)}
@@ -3503,9 +3504,6 @@ render();sync();gFloatInit();
 #bok nav .nvpill{background:rgba(24,20,16,.32)!important;border:1px solid rgba(226,196,132,.2)!important;box-shadow:0 8px 26px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,240,210,.06)!important;-webkit-backdrop-filter:blur(16px) saturate(1.3)!important;backdrop-filter:blur(16px) saturate(1.3)!important}
 #bok nav button{background:none!important;color:rgba(222,204,166,.62)!important;transition:color .35s}
 #bok nav button svg{transition:filter .35s,color .35s}
-#bok nav button.bkon,#bok nav button.bkglow{color:#ebc97a!important}
-#bok nav button.bkon svg,#bok nav button.bkglow svg{filter:drop-shadow(0 0 5px rgba(235,201,122,.75))}
-#bok nav button:not(.on) svg.dg{color:inherit!important}
 .bkback{display:flex!important;align-items:center;gap:8px;transition:color .3s}
 .bkret{flex:none;width:26px;height:26px;transition:filter .3s,color .3s}
 .bkback.bkglow,.bkx.bkglow{color:#ebc97a!important;opacity:1!important}
@@ -3514,18 +3512,18 @@ render();sync();gFloatInit();
 
 #bok nav>button{background:rgba(24,20,16,.32)!important;border:1px solid rgba(226,196,132,.2)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 8px 26px rgba(0,0,0,.35)!important}
 
-#bok nav button.bkon,#bok nav button.bkglow{color:#d9c8ff!important}
-#bok nav button.bkon svg,#bok nav button.bkglow svg{filter:drop-shadow(0 0 4px rgba(190,170,255,.7)) drop-shadow(0 0 9px rgba(140,230,220,.35));animation:bkiri 4.5s linear infinite}
 @keyframes bkiri{0%{color:#d9c8ff}25%{color:#bfeee6}50%{color:#f3dca2}75%{color:#f2c4dd}100%{color:#d9c8ff}}
-@keyframes bkrspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 
-nav button[data-t="gary"] svg.bkspin{animation:rpower 2s cubic-bezier(.35,.1,.2,1);transform-box:fill-box;transform-origin:center}
-nav button[data-t="gary"] svg.bkspin ellipse{transform-box:view-box;transform-origin:24px 24px;animation:rosc .28s ease-in-out 6 alternate}
-nav button[data-t="gary"] svg.bkspin ellipse+ellipse{animation-delay:.14s}
-@keyframes rpower{0%{transform:rotate(0) scale(1);filter:none}25%{transform:rotate(270deg) scale(1.14);filter:drop-shadow(0 0 5px #cdbcff) drop-shadow(0 0 11px #8fe3da)}55%{transform:rotate(560deg) scale(1.08);filter:drop-shadow(0 0 7px #f3dca2) drop-shadow(0 0 14px #cdbcff)}100%{transform:rotate(720deg) scale(1);filter:none}}
-@keyframes rosc{from{transform:scale(1,1)}to{transform:scale(.82,1.08)}}
 
 body.bokon #gfloat,body.bokpeek #gfloat{z-index:136}
+
+/* dock: every symbol glows iridescent */
+nav button svg.dg,nav button svg{color:#ece7f8!important;animation:none;filter:drop-shadow(0 0 2px rgba(232,224,255,.55)) drop-shadow(-1.5px -.5px 4px rgba(196,176,255,.32)) drop-shadow(1.5px .5px 4px rgba(158,228,220,.26));opacity:.8;transition:opacity .3s}
+nav button.on svg,nav button.bkon svg{opacity:1}
+nav button{transition:filter .5s ease-out}nav button.bkglow{filter:brightness(1.8)}
+@keyframes navIri{0%{filter:drop-shadow(0 0 3px rgba(226,216,255,.5)) drop-shadow(0 0 7px rgba(200,190,240,.22)) hue-rotate(0deg)}100%{filter:drop-shadow(0 0 3px rgba(226,216,255,.5)) drop-shadow(0 0 7px rgba(200,190,240,.22)) hue-rotate(360deg)}}
+@keyframes navIriOn{0%{filter:drop-shadow(0 0 4px rgba(215,200,255,.9)) drop-shadow(0 0 10px rgba(150,230,220,.45)) hue-rotate(0deg)}100%{filter:drop-shadow(0 0 4px rgba(215,200,255,.9)) drop-shadow(0 0 10px rgba(150,230,220,.45)) hue-rotate(360deg)}}
+@keyframes navIriTap{0%{filter:drop-shadow(0 0 9px rgba(235,220,255,1)) drop-shadow(0 0 16px rgba(150,230,220,.7)) hue-rotate(0deg)}100%{filter:drop-shadow(0 0 3px rgba(205,188,255,.55)) hue-rotate(120deg)}}
 </style>
 <div id="bok" aria-label="The Grimoire">
  <div class="bkv" id="bkhall"></div>
@@ -4031,10 +4029,7 @@ document.querySelector('nav')&&document.querySelector('nav').addEventListener('c
    setTimeout(()=>{el.style.transition='none';el.style.transform='';el.style.opacity='';if(el.id==='bkhall')grClose();else{const b=bk$('bkback');b?b.click():bkHallShow()}},200)}
   else{el.style.transition='transform .25s cubic-bezier(.2,.8,.2,1),opacity .25s';el.style.transform='';el.style.opacity=''}},{passive:true})})();
 
-/* Rodger's symbol spins when you arrive at his page (tap or swipe) */
-(function(){const b=document.querySelector('nav button[data-t="gary"]');if(!b)return;const spin=()=>{const s=b.querySelector('svg');if(!s||matchMedia('(prefers-reduced-motion: reduce)').matches)return;s.classList.remove('bkspin');void s.getBoundingClientRect();s.classList.add('bkspin')};
- let was=b.classList.contains('on');new MutationObserver(()=>{const on=b.classList.contains('on');if(on&&!was)spin();was=on}).observe(b,{attributes:true,attributeFilter:['class']});
- b.addEventListener('click',()=>{if(b.classList.contains('on'))spin()})})();
+
 
 /* ===== Page swipe (as in Synergy): the dock destinations move as one strip ===== */
 (function(){const ORDER=['timeline','you','grim','today','focus','creation','gary'];const B=bk$('bok');
@@ -4064,6 +4059,39 @@ document.querySelector('nav')&&document.querySelector('nav').addEventListener('c
   else{cur.style.transition=ease;cur.style.transform='';if(nx){nx.style.transition=ease;nx.style.transform='translateX('+(s.dx<0?W:-W)+'px)'}
    setTimeout(()=>{if(nk==='grim')peekGrim(false);if(s.k==='grim')B.style.background='';clean([cur,nx,s.under])},300)}},{passive:true});
 })();
+
+/* ===== Rodger: Nexus activation (approved v24 timing, easing, glow and filaments) ===== */
+(function(){const b=document.querySelector('nav button[data-t="gary"]');if(!b)return;const host=b.querySelector('#navg')||b;let run=null;
+ const stop=()=>{if(!run)return;cancelAnimationFrame(run.raf);run.cv.remove();run.svg.style.visibility='';run=null};
+ const play=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;stop();const svg=host.querySelector('svg');if(!svg)return;
+  const r=svg.getBoundingClientRect();if(!r.width)return;const box=r.width*3.2,dpr=Math.min(3,devicePixelRatio||1),cv=document.createElement('canvas');
+  cv.width=cv.height=Math.round(box*dpr);cv.style.cssText='position:absolute;pointer-events:none;width:'+box+'px;height:'+box+'px;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1';
+  if(getComputedStyle(host).position==='static')host.style.position='relative';host.appendChild(cv);svg.style.visibility='hidden';
+  const x=cv.getContext('2d'),C=box/2,s=(r.height/48)*20/192,lw=1.7*(r.height/48);
+  /* geometry from the existing static asset (rx:ry = 1:2, axes at ±35°) so the last frame matches it exactly */
+  const RX=96,RY=192,AX=35*Math.PI/180,P=950,duration=3200,ignition=260;
+  const clamp=v=>Math.max(0,Math.min(1,v)),smooth=v=>v*v*v*(10+v*(-15+6*v)),t0=performance.now();
+  run={cv,svg,raf:0};
+  const frame=now=>{if(!run)return;const elapsed=now-t0,p=clamp(elapsed/duration),a=ignition/duration,q=clamp((p-a)/(1-a));
+   let motion=p<a?a*(p/a-Math.sin(Math.PI*p/a)/Math.PI):a+(1-a)*(q+Math.sin(Math.PI*q)/Math.PI);motion+=.12*motion*Math.pow(1-motion,2);
+   const phase=3*Math.PI*motion,energy=p<a?smooth(p/a):1-smooth(q);
+   x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,box,box);
+   const gr=(125+energy*140)*s,g=x.createRadialGradient(C,C,0,C,C,gr);
+   [[0,'239,235,255',.37],[.15,'217,214,239',.31],[.35,'177,169,210',.23],[.6,'131,117,177',.10],[.85,'99,83,147',.018],[1,'99,83,147',0]].forEach(([o,c,k])=>g.addColorStop(o,'rgba('+c+','+(k*energy)+')'));
+   x.fillStyle=g;x.beginPath();x.arc(C,C,gr,0,Math.PI*2);x.fill();
+   for(let i=0;i<3;i++){const rot=i*Math.PI/3+phase*.12,rad=(56+energy*18)*s;x.save();x.translate(C,C);x.rotate(rot);
+    const fg=x.createLinearGradient(-rad,0,rad,0);fg.addColorStop(0,'rgba(230,224,255,0)');fg.addColorStop(.3,'rgba(230,224,255,'+energy*.08+')');fg.addColorStop(.5,'rgba(250,247,255,'+energy*.23+')');fg.addColorStop(.7,'rgba(230,224,255,'+energy*.08+')');fg.addColorStop(1,'rgba(230,224,255,0)');
+    x.strokeStyle=fg;x.lineWidth=Math.max(.5,lw*1.4/6.5);x.shadowColor='#E3D9FF';x.shadowBlur=energy*14*s*dpr;
+    x.beginPath();x.moveTo(-rad,0);x.bezierCurveTo(-rad*.45,-rad*.65,rad*.45,rad*.65,rad,0);x.stroke();x.restore()}
+   for(let ring=0;ring<2;ring++){const sign=ring===0?-1:1,axis=sign*AX,angle=sign*phase;x.beginPath();
+    for(let j=0;j<=240;j++){const u=j*Math.PI/120;let px=RX*Math.cos(u);const py=RY*Math.sin(u),pz=px*Math.sin(angle);px*=Math.cos(angle);
+     const X=px*Math.cos(axis)-py*Math.sin(axis),Y=px*Math.sin(axis)+py*Math.cos(axis),d=P/(P-pz);const sx=C+X*d*s,sy=C+Y*d*s;j?x.lineTo(sx,sy):x.moveTo(sx,sy)}
+    x.closePath();const rg=x.createLinearGradient(C-RY*s,C-RY*s,C+RY*s,C+RY*s);rg.addColorStop(0,'hsl(245,'+energy*14+'%,94%)');rg.addColorStop(.5,'hsl(265,'+energy*16+'%,97%)');rg.addColorStop(1,'hsl(275,'+energy*13+'%,92%)');
+    x.strokeStyle=rg;x.lineWidth=lw*(6.5+energy*.6)/6.5;x.lineJoin='round';x.lineCap='round';x.shadowColor='rgba(220,208,255,'+energy*.85+')';x.shadowBlur=energy*32*s*dpr;x.stroke()}
+   x.shadowBlur=0;if(p<1)run.raf=requestAnimationFrame(frame);else stop()};
+  run.raf=requestAnimationFrame(frame)};
+ let was=b.classList.contains('on');new MutationObserver(()=>{const on=b.classList.contains('on');if(on&&!was)play();if(!on&&was)stop();was=on}).observe(b,{attributes:true,attributeFilter:['class']});
+ window.rodgerNexusPlay=play})();
 </script>
 
 </body></html>
