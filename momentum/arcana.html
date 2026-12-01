@@ -38,7 +38,7 @@ function sigilTexture(art){const S=192,c=document.createElement('canvas');c.widt
   for(const m of art.matchAll(/<path d="([^"]+)"( transform="rotate\(([-\d.]+) ([-\d.]+) ([-\d.]+)\)")?/g)){x.save();if(m[2]){x.translate(+m[4],+m[5]);x.rotate(+m[3]*Math.PI/180);x.translate(-m[4],-m[5])}x.stroke(new Path2D(m[1]));x.restore()}
   for(const m of art.matchAll(/<circle([^>]*)\/>/g)){const a=m[1],g=k=>{const r=a.match(new RegExp(k+'="([-\\d.]+)"'));return r?+r[1]:0};x.beginPath();x.arc(g('cx'),g('cy'),g('r'),0,Math.PI*2);/ fill/.test(a)?x.fill():x.stroke()}
   x.restore()};
- x.globalCompositeOperation='lighter';draw(34,.28,2.4);draw(20,.4,1.8);draw(9,.7,1.3);draw(3,.9,1.05);draw(0,1,.75);{const src=x.getImageData(0,0,S,S),dst=x.createImageData(S,S),sd=Math.random()*9;const n=(u,v)=>Math.sin(u*.071+sd)*Math.cos(v*.053+sd*1.7)+.5*Math.sin((u+v)*.11+sd*2.3);for(let yy=0;yy<S;yy++)for(let xx=0;xx<S;xx++){const ox=Math.round(xx+1.6*n(xx,yy)),oy=Math.round(yy+1.6*n(yy+40,xx+17));const k=(yy*S+xx)*4;if(ox<0||oy<0||ox>=S||oy>=S)continue;const q=(oy*S+ox)*4;const w=.7+.3*Math.sin(xx*.09+yy*.07+sd);dst.data[k]=src.data[q];dst.data[k+1]=src.data[q+1];dst.data[k+2]=src.data[q+2];dst.data[k+3]=src.data[q+3]*w}x.putImageData(dst,0,0)}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+ x.globalCompositeOperation='lighter';draw(22,.22,2);draw(8,.5,1.3);draw(2,.9,1.05);draw(0,1,.95);draw(0,1,.95);{const src=x.getImageData(0,0,S,S),dst=x.createImageData(S,S),sd=Math.random()*9;const n=(u,v)=>Math.sin(u*.071+sd)*Math.cos(v*.053+sd*1.7)+.5*Math.sin((u+v)*.11+sd*2.3);for(let yy=0;yy<S;yy++)for(let xx=0;xx<S;xx++){const ox=Math.round(xx+.8*n(xx,yy)),oy=Math.round(yy+.8*n(yy+40,xx+17));const k=(yy*S+xx)*4;if(ox<0||oy<0||ox>=S||oy>=S)continue;const q=(oy*S+ox)*4;const w=.88+.12*Math.sin(xx*.09+yy*.07+sd);dst.data[k]=src.data[q];dst.data[k+1]=src.data[q+1];dst.data[k+2]=src.data[q+2];dst.data[k+3]=src.data[q+3]*w}x.putImageData(dst,0,0)}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
 
 /* ---------- renderer ---------- */
 const stage=document.getElementById('stage');
@@ -158,15 +158,15 @@ const coreMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blendi
   gl_FragColor=vec4(c*I,I);}`});
 const core=new THREE.Mesh(new THREE.PlaneGeometry(1.7,1.7),coreMat);core.renderOrder=2;art.add(core);
 const heart={scale:{setScalar(){}}};
-const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex([[0,'rgba(200,180,255,.32)'],[.25,'rgba(150,125,235,.16)'],[.55,'rgba(110,90,200,.05)'],[1,'rgba(60,40,120,0)']]),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));halo.scale.setScalar(EMBED?4.6:7.5);halo.renderOrder=0;scene.add(halo);const shade=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex([[0,'rgba(4,2,10,.75)'],[.45,'rgba(4,2,10,.5)'],[.72,'rgba(4,2,10,.12)'],[1,'rgba(4,2,10,0)']]),transparent:true,depthWrite:false}));shade.scale.setScalar(3.4);shade.position.z=-1.6;shade.renderOrder=-1;scene.add(shade);
+const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex([[0,'rgba(200,180,255,.32)'],[.25,'rgba(150,125,235,.16)'],[.55,'rgba(110,90,200,.05)'],[1,'rgba(60,40,120,0)']]),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));halo.scale.setScalar(EMBED?6:7.5);halo.renderOrder=0;scene.add(halo);const shade=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex([[0,'rgba(4,2,10,.75)'],[.45,'rgba(4,2,10,.5)'],[.72,'rgba(4,2,10,.12)'],[1,'rgba(4,2,10,0)']]),transparent:true,depthWrite:false}));shade.scale.setScalar(3.4);shade.position.z=-1.6;shade.renderOrder=-1;scene.add(shade);
 const ring=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex([[0,'rgba(0,0,0,0)'],[.7,'rgba(0,0,0,0)'],[.86,'rgba(205,190,255,.5)'],[.93,'rgba(160,140,240,.15)'],[1,'rgba(0,0,0,0)']]),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:0}));scene.add(ring);
 
 /* ---------- floating sigils ---------- */
-const GAPS=[];CELLS.forEach(c=>{if(GAPS.length<SIGILS.length&&GAPS.every(g=>g.distanceTo(c)>.55))GAPS.push(c)});
+const EVEN=[CELLS[0]];while(EVEN.length<14){let best=null,bd=-1;CELLS.forEach(c=>{const d=Math.min(...EVEN.map(e=>e.distanceTo(c)));if(d>bd){bd=d;best=c}});EVEN.push(best)}const GAPS=EVEN.slice(0,7);
 const SIGHALO=glowTex([[0,'rgba(226,214,255,.55)'],[.35,'rgba(170,150,255,.18)'],[1,'rgba(120,100,220,0)']]);
 const sig=SIGILS.map((s,i)=>{const m=new THREE.SpriteMaterial({map:sigilTexture(s[3]),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.75});const sp=new THREE.Sprite(m);
  const o={sp,id:s[0],name:s[1],mean:s[2],dir:GAPS[i],size:.3+(i%3)*.03,flash:0};sp.userData=o;art.add(sp);o.h=new THREE.Sprite(new THREE.SpriteMaterial({map:SIGHALO,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.2}));art.add(o.h);return o});
-const FDIR=CELLS.filter(c=>GAPS.every(g=>g.distanceTo(c)>.3)).filter((c,i,A)=>A.slice(0,i).every(q=>q.distanceTo(c)>.5)).slice(0,SIGILS.length);while(FDIR.length<SIGILS.length)FDIR.push(new THREE.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize());
+const FDIR=EVEN.slice(7,14);
 const FRONT=SIGILS.map((s,i)=>{const m=new THREE.SpriteMaterial({map:sig[i].sp.material.map,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.6});const sp=new THREE.Sprite(m);sp.renderOrder=5;
  const o={sp,id:s[0],name:s[1],mean:s[2],dir:FDIR[i],size:.24+(i%3)*.03,flash:0};sp.userData=o;art.add(sp);
  o.h=new THREE.Sprite(new THREE.SpriteMaterial({map:SIGHALO,transparent:true,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending,opacity:.15}));o.h.renderOrder=4;art.add(o.h);return o});
@@ -225,11 +225,11 @@ function frame(now){if(!running)return;const dt=Math.min(.05,(now-prev)/1000);pr
  const sc=.95*(1+.035*Math.max(0,E.v-.22));art.scale.setScalar(sc);
  coreMat.uniforms.uT.value=T;coreMat.uniforms.uE.value=En;coreMat.uniforms.uJ.value.set((Math.random()-.5)*.035*(.4+En),(Math.random()-.5)*.035*(.4+En));core.scale.setScalar(1+.45*En+.04*Math.sin(T*23.)*En);
  halo.material.opacity=.05+.14*En;halo.position.y=art.position.y;shade.position.y=art.position.y;
- const wr=E.waveR;ring.material.opacity=wr<4?Math.pow(Math.max(0,1-wr/4),1.6)*.5*En:0;ring.scale.setScalar(1+wr*(EMBED?.7:2.2));ring.position.y=art.position.y;
+ const wr=E.waveR;ring.material.opacity=wr<4?Math.pow(Math.max(0,1-wr/4),1.3)*(EMBED?.75:.5)*En:0;ring.scale.setScalar(1+wr*(EMBED?1.5:2.2));ring.position.y=art.position.y;
  // sigils: suspended, drifting, passing behind and before the core
  sig.forEach((o,i)=>{const lift=1.13+.05*Math.sin(T*.9+i*1.7)+.1*Math.max(0,E.v-.22);o.sp.position.copy(o.dir).multiplyScalar(lift);o.sp.material.rotation=.12*Math.sin(T*.6+i*2.3);const wr=E.waveR;const dist=Math.abs(1-wr*.35);if(dist<.15&&wr<3)o.flash=Math.max(o.flash,.6*En+.2);o.flash=Math.max(0,o.flash-dt*.8);
   const fl=.85+.15*Math.sin(T*(2.1+i*.37)+i)*Math.sin(T*1.3+i*2.1);o.sp.material.opacity=Math.min(1,(.55+.3*En+o.flash)*fl);o.sp.scale.setScalar(o.size*1.25*(1+o.flash*.25));o.h.position.copy(o.sp.position);o.h.material.opacity=(.12+.18*En+o.flash*.4)*fl;o.h.scale.setScalar(o.size*2.2*(1+o.flash*.4))});
- FRONT.forEach((o,i)=>{const a=o.a+T*.035+Math.sin(T*.3+i)*.08,y=Math.sin(a)*o.rad*.95+Math.sin(T*.5+i*1.3)*.05;o.sp.position.copy(o.dir).multiplyScalar(1.34+.05*Math.sin(T*.7+i*1.9));o.sp.material.rotation=.1*Math.sin(T*.5+i*2.1);
+ FRONT.forEach((o,i)=>{const a=o.a+T*.035+Math.sin(T*.3+i)*.08,y=Math.sin(a)*o.rad*.95+Math.sin(T*.5+i*1.3)*.05;o.sp.position.copy(o.dir).multiplyScalar(1.13+.04*Math.sin(T*.7+i*1.9));o.sp.material.rotation=.1*Math.sin(T*.5+i*2.1);
   o.flash=Math.max(0,o.flash-dt*.8);const fl=.85+.15*Math.sin(T*(1.7+i*.31)+i);o.sp.material.opacity=Math.min(1,(.45+.3*En+o.flash)*fl);o.sp.scale.setScalar(o.size*(1+o.flash*.25));o.h.position.copy(o.sp.position);o.h.material.opacity=(.08+.14*En+o.flash*.35)*fl;o.h.scale.setScalar(o.size*2.2)});
  // particles drift, drawn in when energy rises, released when it falls
  const pa=pg.attributes.position.array;for(let i=0;i<PN;i++){const x=pa[i*3],y=pa[i*3+1],z=pa[i*3+2],r=Math.hypot(x,y,z),pull=(En-.35)*.12*dt;pa[i*3]=x-x/r*pull+Math.sin(T*.3+pv[i]*9)*.0015;pa[i*3+1]=y-y/r*pull+.0008*Math.sin(T+pv[i]*20);pa[i*3+2]=z-z/r*pull;
