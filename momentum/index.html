@@ -2655,7 +2655,7 @@ async function poll(){if(!hasPC())return setTimeout(poll,20000);try{const j=awai
 setTimeout(poll,4000);
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.)/.test(location.hostname)))navigator.serviceWorker.register(STATIC?'./sw.js':'/sw.js').catch(()=>{});
 // stay up to date: when a newer Momentum is published, switch to it by itself at a quiet moment (never mid-call or mid-typing)
-const BUILD='20261201012845';let UPD=false;
+const BUILD='20261201111831';let UPD=false;
 async function updCheck(){if(!STATIC||BUILD.startsWith('__')||!navigator.onLine)return;try{const t=await (await fetch('sw.js?'+Date.now(),{cache:'no-store'})).text();const m=t.match(/momentum-(\d+)/);if(m&&m[1]!==BUILD)UPD=true}catch(e){}updApply()}
 function updApply(){if(!UPD)return;const busy=(typeof LV!=='undefined'&&LV.on)||talking||($('ask')&&$('ask').value)||document.querySelector('.sheet.on')||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName));
  if(busy){setTimeout(updApply,15000);return}UPD=false;try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})}catch(e){}setTimeout(()=>location.reload(),400)}
@@ -3495,6 +3495,30 @@ render();sync();gFloatInit();
 .hb-lens.on .hb-aura{animation:none;opacity:0}.hb-lens.on .hb-auragold{opacity:.75}.hb-lens.on .gold{opacity:1}
 .hb-lens .cell{transition:filter .6s}
 #hbhit{cursor:zoom-in}
+
+#bok nav{position:absolute;z-index:20}
+#bok .bkin{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)!important}
+
+#bok nav::before{display:none!important}
+#bok nav .nvpill{background:rgba(24,20,16,.32)!important;border:1px solid rgba(226,196,132,.2)!important;box-shadow:0 8px 26px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,240,210,.06)!important;-webkit-backdrop-filter:blur(16px) saturate(1.3)!important;backdrop-filter:blur(16px) saturate(1.3)!important}
+#bok nav button{background:none!important;color:rgba(222,204,166,.62)!important;transition:color .35s}
+#bok nav button svg{transition:filter .35s,color .35s}
+#bok nav button.bkon,#bok nav button.bkglow{color:#ebc97a!important}
+#bok nav button.bkon svg,#bok nav button.bkglow svg{filter:drop-shadow(0 0 5px rgba(235,201,122,.75))}
+#bok nav button:not(.on) svg.dg{color:inherit!important}
+.bkback{display:flex!important;align-items:center;gap:8px;transition:color .3s}
+.bkret{flex:none;width:26px;height:26px;transition:filter .3s,color .3s}
+.bkback.bkglow,.bkx.bkglow{color:#ebc97a!important;opacity:1!important}
+.bkback.bkglow .bkret,.bkx.bkglow .bkret{filter:drop-shadow(0 0 5px rgba(235,201,122,.8))}
+.bkx{width:auto!important;height:auto!important;display:flex!important;align-items:center}.bkx .bkret{width:30px;height:30px}
+
+#bok nav>button{background:rgba(24,20,16,.32)!important;border:1px solid rgba(226,196,132,.2)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 8px 26px rgba(0,0,0,.35)!important}
+
+#bok nav button.bkon,#bok nav button.bkglow{color:#d9c8ff!important}
+#bok nav button.bkon svg,#bok nav button.bkglow svg{filter:drop-shadow(0 0 4px rgba(190,170,255,.7)) drop-shadow(0 0 9px rgba(140,230,220,.35));animation:bkiri 4.5s linear infinite}
+@keyframes bkiri{0%{color:#d9c8ff}25%{color:#bfeee6}50%{color:#f3dca2}75%{color:#f2c4dd}100%{color:#d9c8ff}}
+nav button[data-t="gary"] svg.bkspin{animation:bkrspin .9s cubic-bezier(.3,.7,.2,1)}
+@keyframes bkrspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 </style>
 <div id="bok" aria-label="The Grimoire">
  <div class="bkv" id="bkhall"></div>
@@ -3552,6 +3576,7 @@ const BK_SIG=[
  ['morning','Morning','language','The arc rising from the line of the horizon.',['line','arc'],'<path d="M-10 4H10M-8 4A5 5 0 0 1 2 4"/>'],
  ['afternoon','Afternoon','language','The point at its height above the horizon.',['line','point'],'<path d="M-10 6H10"/>'+BK_D(0,-5,2.2)],
  ['evening','Evening','language','The arc sinking below the line of the horizon.',['line','arc'],'<path d="M-10 -3H10M-2 -3A5 5 0 0 0 8 -3"/>'],
+ ['return','Return','language','Transition, direction and the previous state: going back the way you came.',['arc','arc','line','circle'],'<path d="M3.6 -11C4 -7.2 2.2 -5.6 -1 -4L-9.5 0L-1 4C2.2 5.6 4 7.2 3.6 11"/><path d="M-9.5 0H-3.6M0.6 0H9.5"/><circle cx="-1.5" r="2.1"/>'],
  ['verdant','The Verdant Seal','verdant','The seal of the Herbarium: a living line rising through a whole, branching as it grows.',['circle','line','branch'],'<circle r="9.5"/><path d="M0 -12V12M0 -1L-5.5 -6.5M0 -1L5.5 -6.5M0 5L-4.5 0.5M0 5L4.5 0.5"/>'],
  ['growth','Growth','verdant','What reaches upward: herbs, trees, shrubs, grasses and leaves.',['line','branch'],'<path d="M0 10V-10M0 -1L-7 -9M0 -1L7 -9"/>'],
  ['origin','Origin','verdant','Where life begins: flowers, seeds, fruits and spores.',['circle','point'],'<circle r="9"/><circle r="2.6"/>'],
@@ -3562,6 +3587,7 @@ const BK_RUNE={terrestrial:['Terrestrial','realm','M50 15V95M50 45L27 69V35M50 4
  mammals:['Mammals','class','M50 15V125M50 50L25 28V15M25 28L12 19M50 50L75 28V15M75 28L88 19M50 100L30 125M50 100L70 125'],birds:['Birds','class','M50 15V125M15 28L50 53L85 28M25 53L50 71L75 53M50 100L35 125M50 100L65 125'],fish:['Fish','class','M50 15V125M50 15L32 55L50 95L68 55L50 15M50 95L32 125M50 95L68 125'],reptiles:['Reptiles','class','M50 15V125M25 35L50 50L75 35M25 85L50 70L75 85M25 35V50M75 35V50M25 85V100M75 85V100'],amphibians:['Amphibians','class','M50 15V95M25 35L50 50L75 35M25 35V50M75 35V50M25 110L50 95L75 110M25 110V125M75 110V125'],invertebrates:['Invertebrates','class','M50 15V125M30 45L50 70L70 45M50 70L30 95L50 120L70 95L50 70M30 45L15 30M70 45L85 30M30 95L15 110M70 95L85 110']};
 const BK_SIGM=Object.fromEntries(BK_SIG.map(s=>[s.id,s]));
 const BK_FAM={foundations:'The Foundations',seven:'The Seven',language:'The Language of Momentum',verdant:'Verdant sigils · Herbarium',runic:'Runic Systems · Therion'};
+function bkRet(){return '<svg class="bkret" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+BK_SIGM['return'].art+'</svg>'}
 function bkSigArt(id,px,sw){const s=BK_SIGM[id];if(s)return '<svg class="bksgart" viewBox="-12 -12 24 24" width="'+px+'" height="'+px+'" fill="none" stroke="currentColor" stroke-width="'+(sw||1.3)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+s.art+'</svg>';
  const r=BK_RUNE[id];if(r)return '<svg class="bksgart" viewBox="5 5 90 130" width="'+px*.7+'" height="'+px+'" fill="none" stroke="currentColor" stroke-width="'+((sw||1.3)*4.4)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+r[2]+'"/></svg>';return ''}
 const BK_LAWS=['Meaning before appearance. A sigil has a purpose before it has a design.','Every stroke has significance. Decoration stays distinguishable from construction.','Complexity emerges naturally, from meaningful combinations of simpler forms.','Simplicity is strength. A sigil stays recognisable at a small size.','Monochrome first. Colour, light and texture may enhance it but never define it.','Geometry stays consistent: proportion, weight, spacing and curvature are intentional.','Form follows meaning. Freedom holds an opening; growth branches; connection crosses.','Empty space has meaning. An opening can matter as much as a line.','Identity survives interpretation, in stone, obsidian, gold or ink.','Symbols belong to one language. No generic icons where a sigil exists.','Meaning can evolve. Earlier meanings and their history are kept.','Nothing is universal without definition. These sigils are Momentum’s own, not borrowed from ancient cultures.'];
@@ -3684,7 +3710,7 @@ function bkTitleOrn(){return '<svg viewBox="0 0 330 110" fill="none" stroke="#b8
 
 /* --- hall --- */
 function bkHall(){const h=bk$('bkhall');
- h.innerHTML=bkArch()+'<button class="bkx" id="bkclose" aria-label="Leave the Grimoire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M15 5L8 12L15 19"/></svg></button>'
+ h.innerHTML=bkArch()+'<button class="bkx" id="bkclose" aria-label="Return: leave the Grimoire">'+bkRet()+'</button>'
  +'<div class="bkin"><div class="bkmom" style="margin-top:88px;color:#d4c3a0">Momentum</div>'
  +'<div class="bktitle">'+bkTitleOrn()+'<h2>THE GRIMOIRE</h2></div>'
  +'<div class="bkins" id="bkins"><span id="bkqt"></span><button class="bkeye" id="bkeye" aria-label="The Insight: search the Grimoire">'+bkEye()+'</button><input id="bkq" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Search the Grimoire" maxlength="28"></div>'
@@ -3934,7 +3960,7 @@ function bkWire(id,el){const read=el.querySelector('.bkread'),v=BK_VOLS.find(x=>
 /* --- volume opening page --- */
 function bkOpenVol(id){const v=BK_VOLS.find(x=>x.id===id),el=bk$('bkvol');BKS.v=id;BKS.ch=null;
  el.className='bkv bkvol v-'+id;
- el.innerHTML='<button class="bkback" id="bkback">‹ The Grimoire</button>'
+ el.innerHTML='<button class="bkback" id="bkback" aria-label="Return to the Grimoire">'+bkRet()+'</button>'
  +'<div class="bkin"><div class="bkcor t">'+bkCorner(id)+'</div><div class="bkcor b">'+bkCorner(id)+'</div><div class="bkmarg l">'+bkMargin(id)+'</div><div class="bkmarg r">'+bkMargin(id)+'</div><div class="bkmom" style="color:var(--ink)">Momentum</div><h3>'+v.name+'</h3><div class="bkinst">'+v.inst+'</div>'
  +'<div class="bkstage">'+BK_INST[id]()+'</div><div class="bkmotto">'+v.motto+'</div><div class="bkread">'+BK_READ[id]+'</div>'
  +'<div class="bkcont">CONTENTS</div><div class="bktoc">'+v.ch.map((c,i)=>'<button data-i="'+i+'" style="--d:'+i+'"><em>'+BK_ROM(i+1)+'.</em><b>'+bkE(c[0])+'</b><i></i><span>'+c[1]+'</span></button>').join('')+'</div>'
@@ -3952,13 +3978,13 @@ function bkOpenCh(id,i){const v=BK_VOLS.find(x=>x.id===id),c=v.ch[i],ln=c[2]||{}
  if(ln.loc){const L=BK_LOC[ln.loc];body=(L.intro?'<p class="bknote" style="margin-top:22px">'+bkE(L.intro)+'</p>':'')+'<div class="bkents">'+L.sigs.map(sid=>{const s=BK_SIGM[sid],r=BK_RUNE[sid];return '<button class="bksg" data-s="'+sid+'">'+bkSigArt(sid,34)+'<span><b>'+bkE(s?s.name:r[0])+'</b><small>'+bkE(s?s.mean:(r[1]==='realm'?'Realm rune':'Creature class rune'))+'</small></span></button>'}).join('')+'</div>'+(L.after==='laws'?'<div class="bklaws"><h5>The Laws</h5><ol>'+BK_LAWS.map(l=>'<li>'+bkE(l)+'</li>').join('')+'</ol></div>':'')}
  else if(ln.spv)body='<p class="bknote">These dates live in your calendar, beside the days the Almanac already knows.</p><button class="bkgo" id="bkgo">'+bkE(ln.go||'Open')+'</button>';
  else body='<p class="bknote">This chapter has not been written yet.</p>';
- el.innerHTML='<button class="bkback" id="bkback">‹ '+v.name+'</button>'
+ el.innerHTML='<button class="bkback" id="bkback">'+bkRet()+'<span>'+v.name+'</span></button>'
  +'<div class="bkin bkch"><div class="bkcor t">'+bkCorner(id)+'</div><div class="bkcor b">'+bkCorner(id)+'</div><div class="bkmarg l">'+bkMargin(id)+'</div><div class="bkmarg r">'+bkMargin(id)+'</div><div class="bkmom" style="color:var(--ink)">'+v.name+'</div><h4>'+bkE(c[0])+'</h4><div class="bkinst">Chapter '+BK_ROM(i+1)+'</div>'+body+'<div class="bkfol" style="margin-top:44px">— '+c[1]+' —</div></div>';
  bk$('bkback').onclick=()=>bkOpenVol(id);if(bk$('bkgo'))bk$('bkgo').onclick=()=>spOpen(ln.spv);el.querySelectorAll('.bksg').forEach(b=>b.onclick=()=>{bkBuzz(6);bkOpenSig(b.dataset.s,id,i)});
  bkFlip(el)}
-function bkOpenSig(sid,vid,ci){const s=BK_SIGM[sid],r=BK_RUNE[sid],v=BK_VOLS.find(x=>x.id===vid),el=bk$('bkvol');const name=s?s.name:r[0],fam=s?BK_FAM[s.fam]:BK_FAM.runic,mean=s?s.mean:(r[1]==='realm'?'A realm rune: the downward V at the top marks the realm a creature belongs to.':'A creature class rune: the spine is the body; its branches show limbs, wings or fins.');
+function bkOpenSig(sid,vid,ci){const s=BK_SIGM[sid],r=BK_RUNE[sid],v=BK_VOLS.find(x=>x.id===vid),el=bk$('bkvol');BKS.v=vid;el.className='bkv bkvol v-'+vid;const name=s?s.name:r[0],fam=s?BK_FAM[s.fam]:BK_FAM.runic,mean=s?s.mean:(r[1]==='realm'?'A realm rune: the downward V at the top marks the realm a creature belongs to.':'A creature class rune: the spine is the body; its branches show limbs, wings or fins.');
  const rel=s?BK_SIG.filter(o=>o.id!==s.id&&o.forms.includes(s.id)).map(o=>o.id):[];
- el.innerHTML='<button class="bkback" id="bkback">‹ '+bkE(v.ch[ci][0])+'</button><div class="bkin bkch bksigp"><div class="bkcor t">'+bkCorner(vid)+'</div><div class="bkmarg l">'+bkMargin(vid)+'</div><div class="bkmarg r">'+bkMargin(vid)+'</div><div class="bkmom" style="color:var(--ink)">'+bkE(fam)+'</div>'+bkSigArt(sid,120,s?1:1)+'<h4>'+bkE(name)+'</h4>'
+ el.innerHTML='<button class="bkback" id="bkback">'+bkRet()+'<span>'+bkE(v.ch[ci][0])+'</span></button><div class="bkin bkch bksigp"><div class="bkcor t">'+bkCorner(vid)+'</div><div class="bkmarg l">'+bkMargin(vid)+'</div><div class="bkmarg r">'+bkMargin(vid)+'</div><div class="bkmom" style="color:var(--ink)">'+bkE(fam)+'</div>'+bkSigArt(sid,120,s?1:1)+'<h4>'+bkE(name)+'</h4>'
   +'<dl><dt>Meaning</dt><dd>'+bkE(mean)+'</dd>'+(s&&s.forms.length?'<dt>Constructed from</dt><dd><div class="bkchips">'+[...new Set(s.forms)].map(f=>'<button data-s="'+f+'">'+bkSigArt(f,16)+bkE(BK_SIGM[f].name)+'</button>').join('')+'</div></dd>':'')+(rel.length?'<dt>Sigils built from it</dt><dd><div class="bkchips">'+rel.map(f=>'<button data-s="'+f+'">'+bkSigArt(f,16)+bkE(BK_SIGM[f].name)+'</button>').join('')+'</div></dd>':'')+'<dt>Personal associations</dt><dd style="color:var(--dim)">None yet.</dd><dt>Registered</dt><dd>'+(s?s.made:'Approved Therion rune')+'</dd></dl></div>';
  bk$('bkback').onclick=()=>bkOpenCh(vid,ci);el.querySelectorAll('.bkchips button').forEach(b=>b.onclick=()=>{bkBuzz(4);bkOpenSig(b.dataset.s,vid,ci)});bkFlip(el)}
 
@@ -3979,9 +4005,28 @@ function bkPaper(){if(bkPaper.d)return bkPaper.d;try{const c=document.createElem
  x.strokeStyle='rgba(225,225,225,.22)';x.lineWidth=.6;for(let i=0;i<70;i++){const a=Math.random()*300,b=Math.random()*300,r=Math.random()*6.28;x.beginPath();x.moveTo(a,b);x.quadraticCurveTo(a+Math.cos(r)*8+Math.random()*6,b+Math.sin(r)*8,a+Math.cos(r)*16,b+Math.sin(r)*16);x.stroke()}
  bkPaper.d='url('+c.toDataURL('image/png')+')'}catch(e){bkPaper.d='none'}return bkPaper.d}
 function bkPaint(){let s='';for(let i=0;i<3;i++)s+='<path d="M'+(16+i*7)+' 0C'+(10+i*9)+' 200 '+(22+i*5)+' 420 '+(14+i*8)+' 620S'+(20+i*6)+' 800 '+(16+i*7)+' 844" stroke-width="'+(9-i*3)+'" opacity="'+(.05+i*.03)+'"/>';return s}
-function grOpen(){const b=bk$('bok');b.style.setProperty('--paper',bkPaper());if(!bk$('bkshelf')){bkHall();setTimeout(bkDust,60)}b.classList.add('on');document.body.classList.add('bokon');bkBuzz(8)}
-function grClose(){const q=bk$('bkq');if(q){q.value='';bk$('bkqt').textContent='';bk$('bkins').classList.remove('has');bkSeek('');bkInsightOff()}bkHallShow();bk$('bok').classList.remove('on');document.body.classList.remove('bokon')}
+function grOpen(){const b=bk$('bok');bkDock(true);document.querySelectorAll('nav button[data-g]').forEach(x=>x.classList.add('bkon'));b.style.setProperty('--paper',bkPaper());if(!bk$('bkshelf')){bkHall();setTimeout(bkDust,60)}b.classList.add('on');document.body.classList.add('bokon');bkBuzz(8)}
+function grClose(){const q=bk$('bkq');if(q){q.value='';bk$('bkqt').textContent='';bk$('bkins').classList.remove('has');bkSeek('');bkInsightOff()}bkHallShow();bk$('bok').classList.remove('on');document.body.classList.remove('bokon');document.querySelectorAll('nav button.bkon').forEach(x=>x.classList.remove('bkon'));bkDock(false)}
 document.querySelectorAll('nav button[data-g]').forEach(b=>b.onclick=()=>{bkBuzz(6);grOpen()});
+
+/* keep the dock while in the Grimoire; swipe right to go back */
+function bkDock(on){const n=document.querySelector('nav');if(!n)return;if(on){if(n.parentNode!==bk$('bok')){bkDock.home=[n.parentNode,n.nextSibling];bk$('bok').appendChild(n)}}else if(bkDock.home&&n.parentNode===bk$('bok')){bkDock.home[0].insertBefore(n,bkDock.home[1]);bkDock.home=null}}
+document.querySelector('nav')&&document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!bk$('bok').classList.contains('on'))return;b.classList.add('bkglow');setTimeout(()=>b.classList.remove('bkglow'),700);if(b.hasAttribute('data-g')){e.stopImmediatePropagation();bkHallShow();return}grClose()},true);
+(function(){const B=bk$('bok');let sx=0,sy=0,lock=0,dx=0,v=null,t0=0;
+ const cur=()=>bk$('bkhall').classList.contains('off')?bk$('bkvol'):bk$('bkhall');
+ B.addEventListener('click',e=>{const r=e.target.closest('.bkback,.bkx');if(r){r.classList.add('bkglow')}},true);
+ B.addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('.bkstage svg,#bkq,nav'))return v=null;const p=e.touches[0];sx=p.clientX;sy=p.clientY;lock=0;dx=0;v=cur();t0=Date.now()},{passive:true});
+ B.addEventListener('touchmove',e=>{if(!v)return;const p=e.touches[0],x=p.clientX-sx,y=p.clientY-sy;if(!lock){if(Math.abs(x)<10&&Math.abs(y)<10)return;lock=Math.abs(x)>Math.abs(y)*1.2&&x>0?1:2}
+  if(lock!==1)return;e.preventDefault();dx=Math.max(0,x);const rb=v.querySelector('.bkback,.bkx');if(rb){rb.classList.toggle('bkglow',dx>innerWidth*.12)}v.style.transition='none';v.style.transform='translateX('+dx+'px)';v.style.opacity=String(1-Math.min(.5,dx/innerWidth*.7))},{passive:false});
+ B.addEventListener('touchend',()=>{if(!v||lock!==1){v=null;return}const el=v,fast=dx>40&&Date.now()-t0<260;v=null;
+  {const rb=el.querySelector('.bkback,.bkx');if(rb)setTimeout(()=>rb.classList.remove('bkglow'),300)}if(dx>innerWidth*.28||fast){el.style.transition='transform .22s ease-out,opacity .22s';el.style.transform='translateX('+innerWidth+'px)';el.style.opacity='0';bkBuzz(6);
+   setTimeout(()=>{el.style.transition='none';el.style.transform='';el.style.opacity='';if(el.id==='bkhall')grClose();else{const b=bk$('bkback');b?b.click():bkHallShow()}},200)}
+  else{el.style.transition='transform .25s cubic-bezier(.2,.8,.2,1),opacity .25s';el.style.transform='';el.style.opacity=''}},{passive:true})})();
+
+/* Rodger's symbol spins when you arrive at his page (tap or swipe) */
+(function(){const b=document.querySelector('nav button[data-t="gary"]');if(!b)return;const spin=()=>{const s=b.querySelector('svg');if(!s||matchMedia('(prefers-reduced-motion: reduce)').matches)return;s.classList.remove('bkspin');void s.getBoundingClientRect();s.classList.add('bkspin')};
+ let was=b.classList.contains('on');new MutationObserver(()=>{const on=b.classList.contains('on');if(on&&!was)spin();was=on}).observe(b,{attributes:true,attributeFilter:['class']});
+ b.addEventListener('click',()=>{if(b.classList.contains('on'))spin()})})();
 </script>
 
 </body></html>
