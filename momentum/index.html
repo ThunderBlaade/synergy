@@ -1032,7 +1032,7 @@ function renderToday(){const t=today(),d=parseISO(cur);$('hdate').textContent=DA
  if(items.length)h+='<p class="hint">Hold and drag to reorder or move between parts of the day.</p>';
  $('tlist').innerHTML=h;bindRows($('tlist'),cur);dragify($('tlist'),'part')}
 let sx=null;$('p-today').addEventListener('touchstart',e=>{sx=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});
-$('p-today').addEventListener('touchend',e=>{if(!sx)return;const dx=e.changedTouches[0].clientX-sx[0],dy=e.changedTouches[0].clientY-sx[1];sx=null;if(Math.abs(dx)>70&&Math.abs(dy)<50){cur=addDays(cur,dx<0?1:-1);buzz(5);renderToday()}},{passive:true});
+/* swiping on Today now moves between pages (page strip below), not through days */
 function bindRows(box,day){box.querySelectorAll('.row').forEach(r=>{const it=S.items[r.dataset.id];
  r.querySelector('.ck').onclick=e=>{e.stopPropagation();toggle(it,day||today(),r)};r.onclick=()=>{if(dragged)return;openEd(it)}})}
 // ---------- hold and drag: the list makes room as you go (headers stay put), and the row glides into its new place
@@ -2655,7 +2655,7 @@ async function poll(){if(!hasPC())return setTimeout(poll,20000);try{const j=awai
 setTimeout(poll,4000);
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.)/.test(location.hostname)))navigator.serviceWorker.register(STATIC?'./sw.js':'/sw.js').catch(()=>{});
 // stay up to date: when a newer Momentum is published, switch to it by itself at a quiet moment (never mid-call or mid-typing)
-const BUILD='20261201111831';let UPD=false;
+const BUILD='20261201112715';let UPD=false;
 async function updCheck(){if(!STATIC||BUILD.startsWith('__')||!navigator.onLine)return;try{const t=await (await fetch('sw.js?'+Date.now(),{cache:'no-store'})).text();const m=t.match(/momentum-(\d+)/);if(m&&m[1]!==BUILD)UPD=true}catch(e){}updApply()}
 function updApply(){if(!UPD)return;const busy=(typeof LV!=='undefined'&&LV.on)||talking||($('ask')&&$('ask').value)||document.querySelector('.sheet.on')||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName));
  if(busy){setTimeout(updApply,15000);return}UPD=false;try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})}catch(e){}setTimeout(()=>location.reload(),400)}
@@ -3517,8 +3517,15 @@ render();sync();gFloatInit();
 #bok nav button.bkon,#bok nav button.bkglow{color:#d9c8ff!important}
 #bok nav button.bkon svg,#bok nav button.bkglow svg{filter:drop-shadow(0 0 4px rgba(190,170,255,.7)) drop-shadow(0 0 9px rgba(140,230,220,.35));animation:bkiri 4.5s linear infinite}
 @keyframes bkiri{0%{color:#d9c8ff}25%{color:#bfeee6}50%{color:#f3dca2}75%{color:#f2c4dd}100%{color:#d9c8ff}}
-nav button[data-t="gary"] svg.bkspin{animation:bkrspin .9s cubic-bezier(.3,.7,.2,1)}
 @keyframes bkrspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+nav button[data-t="gary"] svg.bkspin{animation:rpower 2s cubic-bezier(.35,.1,.2,1);transform-box:fill-box;transform-origin:center}
+nav button[data-t="gary"] svg.bkspin ellipse{transform-box:view-box;transform-origin:24px 24px;animation:rosc .28s ease-in-out 6 alternate}
+nav button[data-t="gary"] svg.bkspin ellipse+ellipse{animation-delay:.14s}
+@keyframes rpower{0%{transform:rotate(0) scale(1);filter:none}25%{transform:rotate(270deg) scale(1.14);filter:drop-shadow(0 0 5px #cdbcff) drop-shadow(0 0 11px #8fe3da)}55%{transform:rotate(560deg) scale(1.08);filter:drop-shadow(0 0 7px #f3dca2) drop-shadow(0 0 14px #cdbcff)}100%{transform:rotate(720deg) scale(1);filter:none}}
+@keyframes rosc{from{transform:scale(1,1)}to{transform:scale(.82,1.08)}}
+
+body.bokon #gfloat,body.bokpeek #gfloat{z-index:136}
 </style>
 <div id="bok" aria-label="The Grimoire">
  <div class="bkv" id="bkhall"></div>
@@ -4005,17 +4012,18 @@ function bkPaper(){if(bkPaper.d)return bkPaper.d;try{const c=document.createElem
  x.strokeStyle='rgba(225,225,225,.22)';x.lineWidth=.6;for(let i=0;i<70;i++){const a=Math.random()*300,b=Math.random()*300,r=Math.random()*6.28;x.beginPath();x.moveTo(a,b);x.quadraticCurveTo(a+Math.cos(r)*8+Math.random()*6,b+Math.sin(r)*8,a+Math.cos(r)*16,b+Math.sin(r)*16);x.stroke()}
  bkPaper.d='url('+c.toDataURL('image/png')+')'}catch(e){bkPaper.d='none'}return bkPaper.d}
 function bkPaint(){let s='';for(let i=0;i<3;i++)s+='<path d="M'+(16+i*7)+' 0C'+(10+i*9)+' 200 '+(22+i*5)+' 420 '+(14+i*8)+' 620S'+(20+i*6)+' 800 '+(16+i*7)+' 844" stroke-width="'+(9-i*3)+'" opacity="'+(.05+i*.03)+'"/>';return s}
-function grOpen(){const b=bk$('bok');bkDock(true);document.querySelectorAll('nav button[data-g]').forEach(x=>x.classList.add('bkon'));b.style.setProperty('--paper',bkPaper());if(!bk$('bkshelf')){bkHall();setTimeout(bkDust,60)}b.classList.add('on');document.body.classList.add('bokon');bkBuzz(8)}
-function grClose(){const q=bk$('bkq');if(q){q.value='';bk$('bkqt').textContent='';bk$('bkins').classList.remove('has');bkSeek('');bkInsightOff()}bkHallShow();bk$('bok').classList.remove('on');document.body.classList.remove('bokon');document.querySelectorAll('nav button.bkon').forEach(x=>x.classList.remove('bkon'));bkDock(false)}
+function grOpen(){const b=bk$('bok');bkDock(true);document.body.classList.add('bokon');bkFloat(true);document.querySelectorAll('nav button[data-g]').forEach(x=>x.classList.add('bkon'));b.style.setProperty('--paper',bkPaper());if(!bk$('bkshelf')){bkHall();setTimeout(bkDust,60)}b.classList.add('on');document.body.classList.add('bokon');bkBuzz(8)}
+function grClose(){const q=bk$('bkq');if(q){q.value='';bk$('bkqt').textContent='';bk$('bkins').classList.remove('has');bkSeek('');bkInsightOff()}bkHallShow();bk$('bok').classList.remove('on');document.body.classList.remove('bokon');document.querySelectorAll('nav button.bkon').forEach(x=>x.classList.remove('bkon'));bkDock(false);bkFloat(false)}
 document.querySelectorAll('nav button[data-g]').forEach(b=>b.onclick=()=>{bkBuzz(6);grOpen()});
 
 /* keep the dock while in the Grimoire; swipe right to go back */
+function bkFloat(on){const f=document.getElementById('gfloat');if(!f)return;if(on){if(f.parentNode!==document.body){bkFloat.home=[f.parentNode,f.nextSibling];document.body.appendChild(f)}}else if(bkFloat.home&&f.parentNode===document.body&&!document.body.classList.contains('bokon')&&!document.body.classList.contains('bokpeek')){bkFloat.home[0].insertBefore(f,bkFloat.home[1]);bkFloat.home=null}}
 function bkDock(on){const n=document.querySelector('nav');if(!n)return;if(on){if(n.parentNode!==bk$('bok')){bkDock.home=[n.parentNode,n.nextSibling];bk$('bok').appendChild(n)}}else if(bkDock.home&&n.parentNode===bk$('bok')){bkDock.home[0].insertBefore(n,bkDock.home[1]);bkDock.home=null}}
 document.querySelector('nav')&&document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!bk$('bok').classList.contains('on'))return;b.classList.add('bkglow');setTimeout(()=>b.classList.remove('bkglow'),700);if(b.hasAttribute('data-g')){e.stopImmediatePropagation();bkHallShow();return}grClose()},true);
 (function(){const B=bk$('bok');let sx=0,sy=0,lock=0,dx=0,v=null,t0=0;
  const cur=()=>bk$('bkhall').classList.contains('off')?bk$('bkvol'):bk$('bkhall');
  B.addEventListener('click',e=>{const r=e.target.closest('.bkback,.bkx');if(r){r.classList.add('bkglow')}},true);
- B.addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('.bkstage svg,#bkq,nav'))return v=null;const p=e.touches[0];sx=p.clientX;sy=p.clientY;lock=0;dx=0;v=cur();t0=Date.now()},{passive:true});
+ B.addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('.bkstage svg,#bkq,nav')||!bk$('bkhall').classList.contains('off'))return v=null;const p=e.touches[0];sx=p.clientX;sy=p.clientY;lock=0;dx=0;v=cur();t0=Date.now()},{passive:true});
  B.addEventListener('touchmove',e=>{if(!v)return;const p=e.touches[0],x=p.clientX-sx,y=p.clientY-sy;if(!lock){if(Math.abs(x)<10&&Math.abs(y)<10)return;lock=Math.abs(x)>Math.abs(y)*1.2&&x>0?1:2}
   if(lock!==1)return;e.preventDefault();dx=Math.max(0,x);const rb=v.querySelector('.bkback,.bkx');if(rb){rb.classList.toggle('bkglow',dx>innerWidth*.12)}v.style.transition='none';v.style.transform='translateX('+dx+'px)';v.style.opacity=String(1-Math.min(.5,dx/innerWidth*.7))},{passive:false});
  B.addEventListener('touchend',()=>{if(!v||lock!==1){v=null;return}const el=v,fast=dx>40&&Date.now()-t0<260;v=null;
@@ -4027,6 +4035,35 @@ document.querySelector('nav')&&document.querySelector('nav').addEventListener('c
 (function(){const b=document.querySelector('nav button[data-t="gary"]');if(!b)return;const spin=()=>{const s=b.querySelector('svg');if(!s||matchMedia('(prefers-reduced-motion: reduce)').matches)return;s.classList.remove('bkspin');void s.getBoundingClientRect();s.classList.add('bkspin')};
  let was=b.classList.contains('on');new MutationObserver(()=>{const on=b.classList.contains('on');if(on&&!was)spin();was=on}).observe(b,{attributes:true,attributeFilter:['class']});
  b.addEventListener('click',()=>{if(b.classList.contains('on'))spin()})})();
+
+/* ===== Page swipe (as in Synergy): the dock destinations move as one strip ===== */
+(function(){const ORDER=['timeline','you','grim','today','focus','creation','gary'];const B=bk$('bok');
+ const curK=()=>B.classList.contains('on')?'grim':(tab==='todo'?'today':tab);
+ const paneOf=k=>k==='grim'?bk$('bkhall'):$('p-'+k);
+ let S0=null;
+ const blocked=e=>e.touches.length!==1||innerWidth>=1000||e.target.closest('input,textarea,select,[contenteditable],.sheet.on,#sp.on,.bkstage svg,nav,[data-noswipe],canvas')||document.querySelector('.sheet.on')||(B.classList.contains('on')&&bk$('bkhall').classList.contains('off'));
+ const peekGrim=on=>{document.body.classList.toggle('bokpeek',on);bkFloat(on);if(on){if(!bk$('bkshelf'))bkHall();B.style.transition='none';B.style.background='transparent';B.classList.add('on');bkDock(true)}else{B.classList.remove('on');B.style.background='';B.style.transition='';bkDock(false)}};
+ const place=(el,x,vis)=>{if(!el)return;el.style.transition='none';el.style.transform='translateX('+x+'px)';if(vis){el.style.opacity='1'}};
+ const clean=els=>els.forEach(el=>{if(!el)return;el.style.transition='none';el.style.transform='';el.style.opacity='';el.style.pointerEvents='';requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.transition=''}))});
+ document.addEventListener('touchstart',e=>{S0=null;if(blocked(e))return;const p=e.touches[0];const k=curK();S0={x:p.clientX,y:p.clientY,t:Date.now(),k,i:ORDER.indexOf(k),lock:0,dx:0,n:null,under:null}},{passive:true});
+ document.addEventListener('touchmove',e=>{const s=S0;if(!s)return;const p=e.touches[0],x=p.clientX-s.x,y=p.clientY-s.y;
+  if(!s.lock){if(Math.abs(x)<12&&Math.abs(y)<12)return;s.lock=Math.abs(x)>Math.abs(y)*1.3?1:2;if(s.lock!==1){S0=null;return}}
+  e.preventDefault();const W=innerWidth,dir=x<0?1:-1,ni=s.i+dir,nk=ORDER[ni];
+  if(s.nk!==nk){if(s.nk){const o=paneOf(s.nk);if(s.nk==='grim')peekGrim(false);else clean([o])}s.nk=nk;
+   if(nk==='grim')peekGrim(true);
+   if(s.k==='grim'){const u=$('p-'+(tab==='todo'?'today':tab));if(u&&u!==paneOf(nk)){s.under=u;u.style.transition='none';u.style.opacity='0'}}}
+  const cur=paneOf(s.k),nx=nk?paneOf(nk):null,dx=nk?x:x*.28;s.dx=dx;
+  place(cur,dx,true);if(s.k==='grim')B.style.background='transparent';
+  if(nx)place(nx,dx+(dir>0?W:-W),true)},{passive:false});
+ document.addEventListener('touchend',()=>{const s=S0;S0=null;if(!s||s.lock!==1)return;const W=innerWidth,cur=paneOf(s.k),nk=s.nk,nx=nk?paneOf(nk):null,v=Math.abs(s.dx)/Math.max(1,Date.now()-s.t);
+  const go2=nk&&(Math.abs(s.dx)>W*.3||(v>.45&&Math.abs(s.dx)>40));const ease='transform .3s cubic-bezier(.2,.8,.2,1)';
+  if(go2){const dir=s.dx<0?-1:1;cur.style.transition=ease;cur.style.transform='translateX('+(dir*W)+'px)';if(nx){nx.style.transition=ease;nx.style.transform='translateX(0)'}buzz(6);
+   setTimeout(()=>{if(s.k==='grim'){grClose();B.style.background='';}
+    if(nk==='grim'){B.style.background='';document.body.classList.remove('bokpeek');grOpen();clean([cur,nx,s.under])}
+    else{const els=[cur,nx,s.under];els.forEach(el=>el&&(el.style.transition='none'));go(nk);clean(els)}},300)}
+  else{cur.style.transition=ease;cur.style.transform='';if(nx){nx.style.transition=ease;nx.style.transform='translateX('+(s.dx<0?W:-W)+'px)'}
+   setTimeout(()=>{if(nk==='grim')peekGrim(false);if(s.k==='grim')B.style.background='';clean([cur,nx,s.under])},300)}},{passive:true});
+})();
 </script>
 
 </body></html>
