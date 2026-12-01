@@ -2656,7 +2656,7 @@ async function poll(){if(!hasPC())return setTimeout(poll,20000);try{const j=awai
 setTimeout(poll,4000);
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.)/.test(location.hostname)))navigator.serviceWorker.register(STATIC?'./sw.js':'/sw.js').catch(()=>{});
 // stay up to date: when a newer Momentum is published, switch to it by itself at a quiet moment (never mid-call or mid-typing)
-const BUILD='20261201120613';let UPD=false;
+const BUILD='20261201121141';let UPD=false;
 async function updCheck(){if(!STATIC||BUILD.startsWith('__')||!navigator.onLine)return;try{const t=await (await fetch('sw.js?'+Date.now(),{cache:'no-store'})).text();const m=t.match(/momentum-(\d+)/);if(m&&m[1]!==BUILD)UPD=true}catch(e){}updApply()}
 function updApply(){if(!UPD)return;const busy=(typeof LV!=='undefined'&&LV.on)||talking||($('ask')&&$('ask').value)||document.querySelector('.sheet.on')||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName));
  if(busy){setTimeout(updApply,15000);return}UPD=false;try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})}catch(e){}setTimeout(()=>location.reload(),400)}
@@ -3518,9 +3518,9 @@ render();sync();gFloatInit();
 body.bokon #gfloat,body.bokpeek #gfloat{z-index:136}
 
 /* dock: every symbol glows iridescent */
-nav button svg.dg,nav button svg{color:#ece7f8!important;animation:none;filter:drop-shadow(0 0 2px rgba(232,224,255,.55)) drop-shadow(-1.5px -.5px 4px rgba(196,176,255,.32)) drop-shadow(1.5px .5px 4px rgba(158,228,220,.26));opacity:.8;transition:opacity .3s}
-nav button.on svg,nav button.bkon svg{opacity:1}
-nav button{transition:filter .5s ease-out}nav button.bkglow{filter:brightness(1.8)}
+nav button svg.dg,nav button svg{color:#ece7f8!important;animation:none;filter:none;opacity:.8;transition:filter .45s ease-out,opacity .3s}
+nav button.on svg,nav button.bkon svg{opacity:1;filter:drop-shadow(0 0 3px rgba(222,210,255,.65))}
+nav button.bkglow svg{opacity:1;filter:drop-shadow(0 0 5px rgba(228,216,255,.9))}
 @keyframes navIri{0%{filter:drop-shadow(0 0 3px rgba(226,216,255,.5)) drop-shadow(0 0 7px rgba(200,190,240,.22)) hue-rotate(0deg)}100%{filter:drop-shadow(0 0 3px rgba(226,216,255,.5)) drop-shadow(0 0 7px rgba(200,190,240,.22)) hue-rotate(360deg)}}
 @keyframes navIriOn{0%{filter:drop-shadow(0 0 4px rgba(215,200,255,.9)) drop-shadow(0 0 10px rgba(150,230,220,.45)) hue-rotate(0deg)}100%{filter:drop-shadow(0 0 4px rgba(215,200,255,.9)) drop-shadow(0 0 10px rgba(150,230,220,.45)) hue-rotate(360deg)}}
 @keyframes navIriTap{0%{filter:drop-shadow(0 0 9px rgba(235,220,255,1)) drop-shadow(0 0 16px rgba(150,230,220,.7)) hue-rotate(0deg)}100%{filter:drop-shadow(0 0 3px rgba(205,188,255,.55)) hue-rotate(120deg)}}
