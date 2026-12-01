@@ -2656,7 +2656,7 @@ async function poll(){if(!hasPC())return setTimeout(poll,20000);try{const j=awai
 setTimeout(poll,4000);
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.)/.test(location.hostname)))navigator.serviceWorker.register(STATIC?'./sw.js':'/sw.js').catch(()=>{});
 // stay up to date: when a newer Momentum is published, switch to it by itself at a quiet moment (never mid-call or mid-typing)
-const BUILD='20261201175743';let UPD=false;
+const BUILD='20261201194945';let UPD=false;
 async function updCheck(){if(!STATIC||BUILD.startsWith('__')||!navigator.onLine)return;try{const t=await (await fetch('sw.js?'+Date.now(),{cache:'no-store'})).text();const m=t.match(/momentum-(\d+)/);if(m&&m[1]!==BUILD)UPD=true}catch(e){}updApply()}
 function updApply(){if(!UPD)return;const busy=(typeof LV!=='undefined'&&LV.on)||talking||($('ask')&&$('ask').value)||document.querySelector('.sheet.on')||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName));
  if(busy){setTimeout(updApply,15000);return}UPD=false;try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})}catch(e){}setTimeout(()=>location.reload(),400)}
@@ -3589,6 +3589,11 @@ nav button.on svg,nav button.bkon svg{opacity:1;animation:navPulse 2.8s ease-in-
 .bkeye{width:78px!important;height:42px!important}
 .bkeye .ful{filter:drop-shadow(0 0 3px rgba(232,224,255,.35)) drop-shadow(-1px 0 4px rgba(196,176,255,.22)) drop-shadow(1px 0 4px rgba(150,228,218,.18))!important}
 .bkeye .ib{left:46.15%!important;top:25.45%!important;width:7.93%!important;height:40.77%!important;object-fit:fill}
+
+.ar-frame{-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
+
+.bktoc b{font-size:18.5px!important}
+.bkcont{font-size:11px!important;letter-spacing:.46em!important;margin:30px 0 10px!important}
 </style>
 <div id="bok" aria-label="The Grimoire">
  <div class="bkv" id="bkhall"></div>
