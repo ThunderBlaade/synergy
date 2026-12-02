@@ -838,6 +838,10 @@ body.spon #gfloat{display:none!important}
 .wobf input{width:100%;box-sizing:border-box;background:#141414;border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:8px;font:400 16px var(--sans);margin-top:4px}
 .wobf button{color:var(--dim);font-size:22px;padding:6px 8px}
 .wosum{text-align:center;padding-top:30px}
+
+/* Library hall (2 Dec): smaller eye, eye and Index a little lower */
+#bkins{position:relative;top:16px}.bkidx{position:relative;top:14px}
+.bkeye{width:46px!important;height:23px!important}
 </style></head><body><script>if(/^1$/.test('__LAB__'))document.write('<div id="labtag">LAB · TEST DATA</div>')</script>
 <div id="app">
 <header><span class="lab" style="color:var(--fg);letter-spacing:.42em">Momentum<button id="brain" aria-label="What R.O.D.G.E.R. is running on"><i id="bwifi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 15.9a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19.2" r="1.3" fill="currentColor" stroke="none"/></svg></i><i id="bgo"></i><i id="bgq"></i><i id="bpc"></i><i id="bsrc"></i></button><button id="hmem" aria-label="Memory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button><button id="hfid" aria-label="Use Face ID"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9.5v1M15 9.5v1M12 9.5v3.5h-1M9.5 15.5a3.5 3.5 0 0 0 5 0"/></svg></button><i id="sync"></i></span><span class="lab" id="hdate"></span></header>
@@ -1253,6 +1257,19 @@ setInterval(()=>{if(tab==='focus'||F.run)renderFocus()},1000);
  R.addEventListener('pointermove',e=>{if(on)set(e)});const end=()=>{if(!on)return;on=false;F.left=F.total;fsave();renderFocus()};R.addEventListener('pointerup',end);R.addEventListener('pointercancel',end)})();
 
 
+
+/* ===== Drafts: unfinished typing survives leaving, closing or reopening the app =====
+   A sheet's draft is kept until you Save or deliberately Close/Cancel it. Tapping outside the sheet keeps it. */
+const DR_SKIP=new Set(['lblq','wobq','lbimp']);let drNext=null;
+function drAll(){try{return JSON.parse(store('drafts')||'{}')}catch(e){return {}}}
+function drPut(a){try{store('drafts',JSON.stringify(a))}catch(e){}}
+function drClear(k){if(!k)return;const a=drAll();if(a[k]){delete a[k];drPut(a)}}
+function drBind(root,key){if(!root||!key)return;const d=drAll()[key];let back=0;
+ if(d)for(const id in d.f){const el=root.querySelector('#'+id);if(el&&d.f[id]&&el.value!==d.f[id]){el.value=d.f[id];back=1}}
+ if(back)setTimeout(()=>(typeof bkToast==='function'&&document.body.contains(bk$('bok'))&&bk$('lbsheet')&&bk$('lbsheet').classList.contains('on')?bkToast:toast)('Draft restored'),250);
+ root.addEventListener('input',e=>{const el=e.target;if(!el.id||DR_SKIP.has(el.id)||!/^(INPUT|TEXTAREA)$/.test(el.tagName)||el.type==='file')return;clearTimeout(drBind.t);
+  drBind.t=setTimeout(()=>{const a=drAll();a[key]=a[key]||{f:{}};a[key].f[el.id]=el.value;a[key].ts=Date.now();
+   for(const k in a)if(Date.now()-(a[k].ts||0)>30*864e5)delete a[k];drPut(a)},250)})}
 /* ===== 05 Genesis: one relationship layer over the records Momentum already keeps ===== */
 /* Nothing is copied: records are read fresh from their sources (Today, moods, workouts, Library, Rodger's memories) every time,
    so edits and deletions flow through at once. Genesis stores only Sam's corrections, his own notes and Rodger's last reflection. */
@@ -1363,12 +1380,12 @@ function mirWire(){const el=$('mir');
   if(t.dataset.tl){mirClose();go('timeline');return}
   if(t.dataset.wo){woOpen(t.dataset.wo);return}});
  let x0=null;el.addEventListener('touchstart',e=>{x0=e.touches[0].clientX<30?e.touches[0].clientX:null},{passive:true});el.addEventListener('touchend',e=>{if(x0!=null&&e.changedTouches[0].clientX-x0>80)mirClose();x0=null})}
-function mirSheet(h,wire){let s=$('mirsh');if(!s){s=document.createElement('div');s.id='mirsh';document.body.appendChild(s)}if(!h){s.classList.remove('on');return}s.innerHTML='<div class="mirshb">'+h+'</div>';s.classList.add('on');s.onclick=e=>{if(e.target===s)mirSheet()};wire(s);const i=s.querySelector('input,textarea');if(i)setTimeout(()=>i.focus(),250)}
-function mirNote(p,t){mirSheet('<b>'+(t==='fix'?'What’s actually true?':'Note a development')+'</b><p class="mirun">'+(t==='fix'?'Rodger will use this instead next time. It’s kept as your correction, apart from what was recorded.':'Rest, a change of direction or something you’ve come to understand all count.')+'</p><textarea id="mirtx" rows="3"></textarea><div class="mirdo"><button data-x>Cancel</button><button data-ok class="pri">Save</button></div>',
+function mirSheet(h,wire,keep){let s=$('mirsh');if(!s){s=document.createElement('div');s.id='mirsh';document.body.appendChild(s)}if(!h){s.classList.remove('on');if(!keep)drClear(mirSheet.k);mirSheet.k=null;return}mirSheet.k=drNext;drNext=null;s.innerHTML='<div class="mirshb">'+h+'</div>';s.classList.add('on');s.onclick=e=>{if(e.target===s)mirSheet(null,null,1)};wire(s);drBind(s.querySelector('.mirshb'),mirSheet.k);const i=s.querySelector('input,textarea');if(i)setTimeout(()=>i.focus(),250)}
+function mirNote(p,t){drNext='mir:'+t+':'+p;mirSheet('<b>'+(t==='fix'?'What’s actually true?':'Note a development')+'</b><p class="mirun">'+(t==='fix'?'Rodger will use this instead next time. It’s kept as your correction, apart from what was recorded.':'Rest, a change of direction or something you’ve come to understand all count.')+'</p><textarea id="mirtx" rows="3"></textarea><div class="mirdo"><button data-x>Cancel</button><button data-ok class="pri">Save</button></div>',
  s=>s.querySelector('.mirdo').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-ok')){const v=$('mirtx').value.trim();if(!v)return;const G=genLoad(),n={id:Date.now().toString(36),p,text:v.slice(0,400),day:today(),t};G.notes.push(n);if(t==='fix'){G.fix.push({p,text:v.slice(0,400),ts:Date.now()});delete G.rod[p]}genSave();toast('Saved')}mirSheet();mirDraw(1)})}
 function mirFix(p){mirNote(p,'fix')}
 /* direction never acts without confirmation: Sam sees the task before it is added to Today */
-function mirToday(p,t){mirSheet('<b>Add to Today</b><input id="mirtt" value="'+esc(t||'')+'" placeholder="What would you like to do?"><div class="mirdo"><button data-d="'+today()+'" class="on">Today</button><button data-d="'+addDays(today(),1)+'">Tomorrow</button></div><div class="mirdo"><button data-x>Cancel</button><button data-ok class="pri">Add</button></div>',
+function mirToday(p,t){drNext='today:'+p;mirSheet('<b>Add to Today</b><input id="mirtt" value="'+esc(t||'')+'" placeholder="What would you like to do?"><div class="mirdo"><button data-d="'+today()+'" class="on">Today</button><button data-d="'+addDays(today(),1)+'">Tomorrow</button></div><div class="mirdo"><button data-x>Cancel</button><button data-ok class="pri">Add</button></div>',
  s=>{let day=today();s.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{day=b.dataset.d;s.querySelectorAll('[data-d]').forEach(x=>x.classList.toggle('on',x===b))});
   s.querySelectorAll('.mirdo')[1].onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-ok')){const v=$('mirtt').value.trim();if(!v)return;const id='m'+Date.now().toString(36);
    S.items[id]={id,title:v.slice(0,140),date:day,time:'',dur:15,prio:'none',repeat:'none',notes:'',created:Date.now(),updated:Date.now(),done:{}};S.dirty.items[id]=1;save();scheduleSync();toast('Added to '+(day===today()?'Today':'tomorrow'))}mirSheet();mirDraw(1)}})}
@@ -1447,19 +1464,19 @@ function woHist(){const d=woLoad(),P=woPRs();woShow();clearInterval(woDraw.t);$(
   +'<p class="mirun" style="margin-top:22px">Apple Watch: a web app can’t read heart rate, calories or Watch workouts, or send alerts to the Watch, so none are shown. That needs a native iPhone app.</p></div>';
  }
 /* builder: pick exercises, set sets, reps, rest. Weight defaults to the last one you used. */
-function woBuild(){const d=woLoad(),B={name:'',ex:[]};woShow();clearInterval(woDraw.t);const el=$('wo');el.dataset.v='build';let q='';
+function woBuild(){const d=woLoad(),B=(()=>{try{const x=JSON.parse(store('woDraft')||'null');if(x&&x.ex&&x.ex.length){setTimeout(()=>toast('Unsaved workout restored'),300);return x}}catch(e){}return {name:'',ex:[]}})();woShow();clearInterval(woDraw.t);const el=$('wo');el.dataset.v='build';let q='';
  const draw=()=>{const L=WO_EX.filter(x=>!q||(x.n+' '+x.mu+' '+x.eq).toLowerCase().includes(q));
   el.innerHTML='<div class="mirbar"><button data-a="close" aria-label="Back">'+bkRet()+'</button><span></span><button data-a="save" class="wofin">Save</button></div><div class="woin"><h2>New workout</h2>'
    +'<input id="wobn" class="woinp" placeholder="Name, e.g. Push day" value="'+esc(B.name)+'">'
    +(B.ex.length?'<div class="lab">In this workout</div>'+B.ex.map((e,i)=>'<div class="wobx"><b>'+(i+1)+'. '+esc(WO_EXM[e.id].n)+'</b><div class="wobf">'+[['sets','sets',1,10],['reps',WO_EXM[e.id].m==='t'?'sec':'reps',1,300],['rest','rest s',0,600]].map(([k,l])=>'<label>'+l+'<input type="number" inputmode="numeric" data-i="'+i+'" data-k="'+k+'" value="'+e[k]+'"></label>').join('')+'<button data-rm="'+i+'" aria-label="Remove">×</button></div></div>').join(''):'')
    +'<div class="lab" style="margin-top:18px">Add exercises</div><input id="wobq" class="woinp" placeholder="Search" value="'+esc(q)+'">'
    +L.map(x=>'<button class="woex" data-add="'+x.id+'"><span>'+esc(x.n)+'</span><small>'+esc(x.mu+' · '+x.eq)+'</small></button>').join('')+'</div>';
-  $('wobn').oninput=e=>B.name=e.target.value;$('wobq').oninput=e=>{q=e.target.value.toLowerCase();const p=e.target.selectionStart;draw();const i=$('wobq');i.focus();i.setSelectionRange(p,p)};
-  el.querySelectorAll('[data-k]').forEach(i=>i.onchange=()=>{B.ex[+i.dataset.i][i.dataset.k]=Math.max(0,parseInt(i.value)||0)})};
+  const keepB=()=>store('woDraft',B.ex.length||B.name?JSON.stringify(B):'');keepB();$('wobn').oninput=e=>{B.name=e.target.value;keepB()};$('wobq').oninput=e=>{q=e.target.value.toLowerCase();const p=e.target.selectionStart;draw();const i=$('wobq');i.focus();i.setSelectionRange(p,p)};
+  el.querySelectorAll('[data-k]').forEach(i=>i.oninput=i.onchange=()=>{B.ex[+i.dataset.i][i.dataset.k]=Math.max(0,parseInt(i.value)||0);keepB()})};
  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='close'){el.onclick=null;return}
   if(b.dataset.add){const x=WO_EXM[b.dataset.add];B.ex.push({id:x.id,n:x.n,sets:3,reps:x.m==='t'?30:10,rest:90,w:d.last[x.id]!=null?d.last[x.id]:''});buzz(5);draw();return}
   if(b.dataset.rm!=null){B.ex.splice(+b.dataset.rm,1);draw();return}
-  if(b.dataset.a==='save'){if(!B.ex.length){toast('Add at least one exercise');return}d.plans.push({id:'p'+Date.now().toString(36),name:B.name.trim()||'Workout',ex:B.ex});woSave();el.onclick=null;woHide();toast('Saved')}};
+  if(b.dataset.a==='save'){if(!B.ex.length){toast('Add at least one exercise');return}d.plans.push({id:'p'+Date.now().toString(36),name:B.name.trim()||'Workout',ex:B.ex});woSave();store('woDraft','');el.onclick=null;woHide();toast('Saved')}};
  draw()}
 
 // ---------- YOU
@@ -1468,6 +1485,7 @@ const MOODS=[['rough','#6b5b95'],['low','#7d84b2'],['okay','#9aa0a6'],['good','#
 function localStats(){const days={};let total=0;Object.values(S.items).forEach(it=>Object.keys(it.done||{}).forEach(d=>{days[d]=days[d]||[0,0];days[d][0]++;days[d][1]+=+it.dur||15;total++}));
  let st=0,d=today();if(!days[d])d=addDays(d,-1);while(days[d]){st++;d=addDays(d,-1)}const week=[];for(let i=6;i>=0;i--){const ds=addDays(today(),-i);week.push({date:ds,n:(days[ds]||[0])[0],mins:(days[ds]||[0,0])[1]})}
  return{streak:st,total,week}}
+(function(){const a=$('ask');if(!a)return;const v=store('askDraft');if(v&&!a.value){a.value=v;try{grow()}catch(e){}}a.addEventListener('input',()=>{clearTimeout(a._dt);a._dt=setTimeout(()=>store('askDraft',a.value),300)})})();
 function renderYou(){if(!renderYou.w){renderYou.w=1;$('ybody').addEventListener('click',e=>{const b=e.target.closest('[data-mir]');if(b)mirOpen(b.dataset.mir)})}youPart('prog',$('ybody'));youPart('mood',$('ymood'));if($('ysh').classList.contains('on'))youPart('set',$('ysetb'))}
 function youPart(ysub,b){if(!b)return;
  if(ysub==='prog'){const s=localStats(),wk=s.week.reduce((a,x)=>a+x.n,0),wm=s.week.reduce((a,x)=>a+x.mins,0),mx=Math.max(1,...s.week.map(x=>x.n));
@@ -1485,7 +1503,7 @@ function youPart(ysub,b){if(!b)return;
   '<div class="sec" style="margin-top:26px"><span class="lab">This week</span></div><div class="moodrow">'+row+'</div>';
   const put=()=>{const cur_=S.moods[t]||{};S.moods[t]=Object.assign(cur_,{updated:Date.now()});S.dirty.moods[t]=1;save();scheduleSync()};
   b.querySelectorAll('#mpick .chip').forEach(c=>c.onclick=()=>{S.moods[t]=Object.assign(S.moods[t]||{},{v:+c.dataset.v});put();buzz(8);renderYou()});
-  $('mdnote').onchange=()=>{S.moods[t]=Object.assign(S.moods[t]||{},{note:$('mdnote').value});put();toast('Saved')}}
+  $('mdnote').onchange=()=>{S.moods[t]=Object.assign(S.moods[t]||{},{note:$('mdnote').value});put();toast('Saved')};$('mdnote').oninput=()=>{clearTimeout(put.t);put.t=setTimeout(()=>{S.moods[t]=Object.assign(S.moods[t]||{},{note:$('mdnote').value});put()},600)}}
  else{const st=S.settings,P=S.push||{},perm=('Notification' in window)?Notification.permission:'unsupported';
   const nstat=perm==='granted'&&P.phones?'On for '+P.phones+' device'+(P.phones>1?'s':''):!('PushManager' in window)?(/iPhone|iPad/.test(navigator.userAgent)?'Add Momentum to your Home Screen first (Share → Add to Home Screen), then open it from there':'This browser can\'t get notifications'):P.ready===false?'Needs a one-off setup on the PC':'Off';
   b.innerHTML='<div class="lab glab">Reminders</div><div class="grp"><div class="set"><div>Notifications<small>'+nstat+'</small></div><button class="btn ghost" id="pushOn">'+(perm==='granted'&&P.phones?'Test':'Turn on')+'</button></div>'+
@@ -2902,7 +2920,7 @@ if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{};
 const grow=()=>{const t=$('ask');t.style.height='';if(!t.value){askPH();return}t.style.paddingTop=t.style.paddingBottom='';t.classList.toggle('ovf',t.scrollHeight>t.clientHeight+2);t.scrollTop=t.scrollHeight};
 $('ask').addEventListener('input',grow);
 $('ask').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();const v=$('ask').value;$('ask').value='';grow();askAny(v)}});
-$('asksend').onclick=()=>{const v=$('ask').value,keep=Date.now()-(window.__askFocusAt||0)<1500||document.activeElement===$('ask');$('ask').value='';grow();if(keep)$('ask').focus({preventScroll:true});askAny(v)};
+$('asksend').onclick=()=>{const v=$('ask').value,keep=Date.now()-(window.__askFocusAt||0)<1500||document.activeElement===$('ask');$('ask').value='';store('askDraft','');grow();if(keep)$('ask').focus({preventScroll:true});askAny(v)};
 // sending keeps the keyboard up (the tap on send doesn't steal focus from the box); tapping anywhere else puts it away
 $('asksend').addEventListener('pointerdown',e=>{if(document.activeElement===$('ask')){window.__askFocusAt=Date.now();e.preventDefault()}});$('asksend').addEventListener('mousedown',e=>{if(document.activeElement===$('ask'))e.preventDefault()});
 document.addEventListener('pointerdown',e=>{const t=$('ask');if(document.activeElement===t&&!e.target.closest('#askbar'))t.blur()},true);
@@ -2929,7 +2947,7 @@ async function poll(){if(!hasPC())return setTimeout(poll,20000);try{const j=awai
 setTimeout(poll,4000);
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.)/.test(location.hostname)))navigator.serviceWorker.register(STATIC?'./sw.js':'/sw.js').catch(()=>{});
 // stay up to date: when a newer Momentum is published, switch to it by itself at a quiet moment (never mid-call or mid-typing)
-const BUILD='20261202012743';let UPD=false;
+const BUILD='20261202021333';let UPD=false;
 async function updCheck(){if(!STATIC||BUILD.startsWith('__')||!navigator.onLine)return;try{const t=await (await fetch('sw.js?'+Date.now(),{cache:'no-store'})).text();const m=t.match(/momentum-(\d+)/);if(m&&m[1]!==BUILD)UPD=true}catch(e){}updApply()}
 function updApply(){if(!UPD)return;const busy=(typeof LV!=='undefined'&&LV.on)||talking||($('ask')&&$('ask').value)||document.querySelector('.sheet.on')||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName));
  if(busy){setTimeout(updApply,15000);return}UPD=false;try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})}catch(e){}setTimeout(()=>location.reload(),400)}
@@ -4220,8 +4238,8 @@ function bkHall(){const h=bk$('bkhall');
  h.querySelectorAll('.bknames span').forEach(s=>s.onclick=()=>bkOpenVol(s.dataset.vol));
  const q=bk$('bkq');q.oninput=()=>{bk$('bkqt').textContent=q.value;bk$('bkins').classList.toggle('has',!!q.value);try{q.setSelectionRange(q.value.length,q.value.length)}catch(e){}bkSeek(q.value)};q.onblur=()=>{if(!q.value.trim())bkInsightOff()};q.onkeydown=e=>{if(e.key==='Escape'){q.value='';bk$('bkqt').textContent='';bk$('bkins').classList.remove('has');bkSeek('');q.blur()}if(e.key==='Enter')q.blur()}}
 function bkLedge(){return '<svg class="ledge" viewBox="0 0 386 60" preserveAspectRatio="none" aria-hidden="true" style="color:#e2c47f"><defs><linearGradient id="bkshg" x1="0" x2="1"><stop offset="0" stop-color="#d8bb7a" stop-opacity=".2"/><stop offset=".15" stop-color="#e6cb88"/><stop offset=".5" stop-color="#f6e2a8"/><stop offset=".85" stop-color="#e6cb88"/><stop offset="1" stop-color="#d8bb7a" stop-opacity=".2"/></linearGradient><radialGradient id="bkshglow" cx=".5" cy=".2" r=".55"><stop offset="0" stop-color="#ecd08e" stop-opacity=".22"/><stop offset="1" stop-color="#ecd08e" stop-opacity="0"/></radialGradient></defs>'
- +'<ellipse cx="193" cy="10" rx="190" ry="30" fill="url(#bkshglow)"/>'
- +'<g fill="none" stroke="url(#bkshg)" stroke-linecap="round"><path d="M14 4H372" stroke-width="1.3"/><path d="M22 9H364" stroke-width=".6"/><path d="M30 13H356" stroke-width=".5" stroke-dasharray="1 3.5"/>'+'<path d="M40 17H346" stroke-width=".35"/><path d="M70 21H316" stroke-width=".3" stroke-opacity=".8"/><path d="M110 25H276" stroke-width=".3" stroke-opacity=".6"/><path d="M150 29H236" stroke-width=".25" stroke-opacity=".5"/>'
+ +''
+ +'<g fill="none" stroke="url(#bkshg)" stroke-linecap="round"><path d="M22 9H364" stroke-width=".6"/><path d="M30 13H356" stroke-width=".5" stroke-dasharray="1 3.5"/>'+'<path d="M40 17H346" stroke-width=".35"/><path d="M70 21H316" stroke-width=".3" stroke-opacity=".8"/><path d="M110 25H276" stroke-width=".3" stroke-opacity=".6"/><path d="M150 29H236" stroke-width=".25" stroke-opacity=".5"/>'
  +'<path d="M14 4C50 14 130 20 193 30C256 20 336 14 372 4" stroke-width=".7"/><path d="M70 10C120 16 165 21 193 25C221 21 266 16 316 10" stroke-width=".45"/></g>'
  +'<g fill="none" stroke="currentColor" stroke-width=".8"><circle cx="9" cy="4" r="5"/><circle cx="377" cy="4" r="5"/><circle cx="193" cy="31" r="4.2"/><circle cx="193" cy="31" r="1.8"/></g><g fill="currentColor"><circle cx="9" cy="4" r="1.6"/><circle cx="377" cy="4" r="1.6"/><circle cx="120" cy="16" r="1.1"/><circle cx="266" cy="16" r="1.1"/></g></svg>'}
 function bkInsight(){const w=bk$('bkins'),q=bk$('bkq');q.focus();if(w.classList.contains('on'))return;bkBuzz(6);clearTimeout(bkInsight.t);w.classList.add('on');bkInsight.t=setTimeout(()=>w.classList.add('typ'),bkRM()?0:520)}
@@ -4572,15 +4590,15 @@ function libIndexSheet(book){const d=libLoad(),chs=libChapters(book),bms=d.bm.ma
  if(bms.length)h+='<div class="lbsh-g">Bookmarks</div>'+bms.map(x=>{const t=(libIndex().find(z=>z.id===x.id)||{}).t||x.id;return '<button class="lbsh-e" data-j="'+bkE(x.id)+'">★ '+bkE(t)+'</button>'}).join('');
  chs.forEach((c,i)=>{h+='<button class="lbsh-c" data-jc="'+bkE(c.id)+'"><em>'+BK_ROM(i+1)+'.</em>'+bkE(c.title)+'</button>'+libEntries(c).map(e=>'<button class="lbsh-e" data-j="'+bkE(e.id)+'">'+bkE(e.title)+(e.kind==='note'?' <small>Personal</small>':'')+'</button>').join('')});
  libSheet(h,s=>{s.onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.hasAttribute('data-x')){libSheet();return}libSheet();if(t.dataset.j)bkReader(book,{entry:t.dataset.j});else if(t.dataset.jc)bkReader(book,{ch:t.dataset.jc})}})}
-function libSheet(html,wire){let s=bk$('lbsheet');if(!html){if(s)s.classList.remove('on');return}if(!s){s=document.createElement('div');s.id='lbsheet';bk$('bok').appendChild(s)}s.className='v-'+(LIB.book||'');s.innerHTML='<div class="lbsh">'+html+'</div>';requestAnimationFrame(()=>s.classList.add('on'));s.onclick=null;wire&&wire(s.querySelector('.lbsh'));s.addEventListener('click',e=>{if(e.target===s)libSheet()},{once:true})}
+function libSheet(html,wire,keep){let s=bk$('lbsheet');if(!html){if(s)s.classList.remove('on');if(!keep)drClear(libSheet.k);libSheet.k=null;return}libSheet.k=drNext;drNext=null;if(!s){s=document.createElement('div');s.id='lbsheet';bk$('bok').appendChild(s)}s.className='v-'+(LIB.book||'');s.innerHTML='<div class="lbsh">'+html+'</div>';requestAnimationFrame(()=>s.classList.add('on'));s.onclick=null;wire&&wire(s.querySelector('.lbsh'));drBind(s.querySelector('.lbsh'),libSheet.k);s.addEventListener('click',e=>{if(e.target===s)libSheet(null,null,1)},{once:true})}
 /* ---------- personal note on a reference entry ---------- */
-function libNoteSheet(id,done){const d=libLoad();libSheet('<div class="lbsh-h"><b>My note</b><button data-x>Close</button></div><p class="lbhelp">Kept separate from the reference text.</p><textarea id="lbnote" rows="6">'+bkE(d.notes[id]||'')+'</textarea><div class="lbrow"><button class="lbpri" data-s>Save</button>'+(d.notes[id]?'<button data-del>Remove note</button>':'')+'</div>',
+function libNoteSheet(id,done){const d=libLoad();drNext='note:'+id;libSheet('<div class="lbsh-h"><b>My note</b><button data-x>Close</button></div><p class="lbhelp">Kept separate from the reference text.</p><textarea id="lbnote" rows="6">'+bkE(d.notes[id]||'')+'</textarea><div class="lbrow"><button class="lbpri" data-s>Save</button>'+(d.notes[id]?'<button data-del>Remove note</button>':'')+'</div>',
  s=>{s.onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.hasAttribute('data-x'))return libSheet();if(t.hasAttribute('data-del'))delete d.notes[id];else{const v=bk$('lbnote').value.trim();v?d.notes[id]=v:delete d.notes[id]}if(libSave()){libSheet();done?done():libRefresh(id)}}})}
 /* ---------- entry editor: text, image, sigil, fields, sources, links ---------- */
 function libEditor(book,chid,id,done){const d=libLoad(),u=id?Object.assign({},d.ent[id]):{id:libUid('e'),book,ch:chid,title:'',kind:'note',text:'',fields:[],src:[],links:[]};let img=u.img||'',links=(u.links||[]).slice();
  const sig='<option value="">None</option>'+BK_SIG.map(s=>'<option value="'+s.id+'"'+(u.sigil===s.id?' selected':'')+'>'+bkE(s.name)+'</option>').join('');
  const chs=libChapters(book).map(c=>'<option value="'+bkE(c.id)+'"'+(c.id===u.ch?' selected':'')+'>'+bkE(c.title)+'</option>').join('');
- libSheet('<div class="lbsh-h"><b>'+(id?'Edit entry':'New entry')+'</b><button data-x>Close</button></div>'
+ drNext='ed:'+(id||book+':'+chid);libSheet('<div class="lbsh-h"><b>'+(id?'Edit entry':'New entry')+'</b><button data-x>Close</button></div>'
   +'<label>Title<input id="lbt" value="'+bkE(u.title)+'"></label>'
   +'<div class="lbseg"><button data-k="note" class="'+(u.kind!=='ref'?'on':'')+'">Personal</button><button data-k="ref" class="'+(u.kind==='ref'?'on':'')+'">Reference</button></div>'
   +'<label>Chapter<select id="lbch">'+chs+'</select></label>'
@@ -4670,7 +4688,7 @@ function bkSubject(id,o){o=o||{};const s=libSubj(id);if(!s){bkToast('That subjec
  if(o.keep){const y=el.scrollTop;requestAnimationFrame(()=>el.scrollTop=y)}else{el.scrollTop=o.y||0;bkFlip(el)}}
 function libBackNav(){const h=LIB.hist.pop();if(h){bkSubject(h.id,{p:h.p,push:false,y:h.y});return}LIB.cur=null;(LIB.home||bkHallShow)()}
 function libOpenSubject(id,home){LIB.hist=[];LIB.cur=null;LIB.home=home;bkSubject(id)}
-function libAddRow(id,p,done){libSheet('<div class="lbsh-h"><b>Add to '+bkE(p)+'</b><button data-x>Close</button></div><p class="lbhelp">Saved as personal information, kept apart from the reference.</p><label>Name<input id="lbrk" placeholder="e.g. Height"></label><label>Value<input id="lbrv" placeholder="e.g. 60 cm"></label><div class="lbrow"><button class="lbpri" data-s>Add</button></div>',
+function libAddRow(id,p,done){drNext='row:'+id+':'+p;libSheet('<div class="lbsh-h"><b>Add to '+bkE(p)+'</b><button data-x>Close</button></div><p class="lbhelp">Saved as personal information, kept apart from the reference.</p><label>Name<input id="lbrk" placeholder="e.g. Height"></label><label>Value<input id="lbrv" placeholder="e.g. 60 cm"></label><div class="lbrow"><button class="lbpri" data-s>Add</button></div>',
  s=>{s.onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.hasAttribute('data-x'))return libSheet();const k=bk$('lbrk').value.trim(),v=bk$('lbrv').value.trim();if(!k||!v)return;const d=libLoad();d.subj=d.subj||{};d.subj[id]=d.subj[id]||{};(d.subj[id][p]=d.subj[id][p]||[]).push([k,v]);if(libSave()){libSheet();done()}}})}
 /* ---------- 03: illustrated index with named categories ---------- */
 function libTile(e){const art=LIB_ART[e.id],r=e.ref,u=e.user;let a;
