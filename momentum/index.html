@@ -845,9 +845,59 @@ body.spon #gfloat{display:none!important}
 
 
 .bkbook>svg{overflow:visible}
+/* ===== 08 Quick Access (Synergy-inspired widgets) ===== */
+#qabtn{width:30px;height:30px;display:flex;align-items:center;justify-content:center;color:var(--dim);margin-left:8px;border-radius:8px}
+#qa{position:fixed;inset:0;z-index:170;background:rgba(0,0,0,0);pointer-events:none;transition:background .3s}
+#qa.on{background:rgba(0,0,0,.55);pointer-events:auto}
+#qa .qasheet{position:absolute;left:0;right:0;top:0;max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 12px) 16px 26px;border-bottom:1px solid rgba(255,255,255,.1);border-radius:0 0 18px 18px;
+ background-color:#0e0e0e;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+ transform:translateY(-104%);transition:transform .38s cubic-bezier(.2,.8,.2,1);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#qa.on .qasheet{transform:translateY(var(--qy,0px))}
+#qa.peek .qasheet{transform:translateY(calc(-100% + 260px + var(--qy,-260px)));transition:none}
+html.qaon,html.qaon body{overflow:hidden}
+.qatop{display:flex;align-items:center;justify-content:space-between;margin:0 2px 14px}
+.qatitle{font:500 10px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:#cfcfcf}
+.qatools{display:flex;gap:6px;align-items:center}.qatools button,.qaaddb .qatop button{color:#bdbdbd;min-width:34px;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.12);border-radius:8px;font:500 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:0 10px}
+.qagrid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:84px;grid-auto-flow:dense;gap:10px}
+.qaw{position:relative;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:rgba(255,255,255,.035);padding:11px 12px;overflow:hidden;color:#e6e6e6;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.qaw:active{background:rgba(255,255,255,.06)}
+.qa-live::before{content:"";position:absolute;left:12px;right:12px;top:0;height:1px;background:linear-gradient(90deg,rgba(150,200,255,0),rgba(170,150,255,.55),rgba(150,230,210,.55),rgba(255,200,170,.45),rgba(150,200,255,0));opacity:.7}
+.qalab{font:500 8.5px/1.2 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#8d8d8d;display:flex;align-items:center;gap:6px}
+.qadot{width:5px;height:5px;border-radius:50%;background:#c9c3ff;box-shadow:0 0 6px #b9b0ff;animation:qap 2.4s ease-in-out infinite}
+@keyframes qap{0%,100%{opacity:.4}50%{opacity:1}}
+.qaic{color:#d8d8d8;display:flex}.qa-s .qaic{flex:1;align-items:center}
+.qabig{font:300 26px/1 var(--sans);font-variant-numeric:tabular-nums;color:#f0f0f0}.qabig span{font-size:15px;color:#8d8d8d}
+.qaname{font:400 17px/1.15 var(--serif);color:#f0f0f0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qasub{font:400 12px/1.3 var(--sans);color:#a9a9a9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qamute{font:400 12px/1.3 var(--sans);color:#6f6f6f}
+.qabar{display:block;height:2px;background:rgba(255,255,255,.1);border-radius:1px}.qabar i{display:block;height:100%;background:#d8d8d8}
+.qamoods{display:flex;justify-content:space-between}.qamoods button{width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(255,255,255,.1)}
+.qamoods i{width:10px;height:10px;border-radius:50%;opacity:.75}.qamoods .on{border-color:#e8e8e8}.qamoods .on i{opacity:1}
+.qachips{display:flex;gap:6px}.qachips button{font:500 9px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#cfcfcf;border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:5px 8px}
+.qarow{display:block;width:100%;text-align:left;padding:4px 0;color:#e6e6e6;border-top:1px solid rgba(255,255,255,.06)}.qarow:first-of-type{border-top:0}
+.qarow b{display:block;font:400 14px/1.2 var(--serif);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qarow small{display:block;font:400 11px var(--sans);color:#8d8d8d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qamore{font:400 10px var(--sans);color:#7d7d7d}
+.qaedc{display:none;position:absolute;top:5px;right:5px;gap:4px}
+#qa.edit .qaedc{display:flex}#qa.edit .qaw{border-style:dashed;cursor:grab;animation:qaw 1.6s ease-in-out infinite}
+@keyframes qaw{0%,100%{border-color:rgba(255,255,255,.14)}50%{border-color:rgba(190,180,255,.45)}}
+.qaw.drag{z-index:5;opacity:.9;box-shadow:0 10px 30px rgba(0,0,0,.6);animation:none}
+.qarm,.qasz{min-width:22px;height:22px;border-radius:6px;background:#1c1c1c;border:1px solid rgba(255,255,255,.2);color:#dcdcdc;display:flex;align-items:center;justify-content:center;font:600 8px var(--sans);letter-spacing:.1em}
+.qasug{margin-top:18px}.qasugl{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.qasugl button{display:flex;align-items:center;gap:10px;color:#cfcfcf;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:9px 11px;text-align:left}
+.qasugl span{flex:1;font:400 13px var(--sans)}.qasugl b{font:500 9px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#a9a3e8}
+.qahandle{width:38px;height:4px;border-radius:2px;margin:18px auto 0;background:linear-gradient(90deg,#8fb8ff,#b9a4ff,#9ee8d6);opacity:.45}
+.qapick,.qaaddsh{position:absolute;inset:0;z-index:3;background:rgba(0,0,0,.6);display:none;align-items:flex-end}
+.qapick.on,.qaaddsh.on{display:flex}
+.qapickb,.qaaddb{width:100%;max-height:84vh;overflow-y:auto;background:#121212;border-top:1px solid rgba(255,255,255,.12);border-radius:16px 16px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+.qapickb button{display:block;width:100%;text-align:left;padding:13px 4px;border-bottom:1px solid rgba(255,255,255,.07);color:#e6e6e6;font:400 16px var(--serif)}.qapickb .qacan{color:#8d8d8d;border:0;font:500 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;text-align:center}
+.qaaddb .qalab{margin:16px 0 8px}.qacat,#qafound{display:flex;flex-direction:column;gap:6px}
+.qacat button,#qafound button{display:flex;gap:12px;align-items:center;text-align:left;color:#d8d8d8;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:10px 12px}
+.qacat b,#qafound b{display:block;font:400 15px var(--serif)}.qacat small,#qafound small{display:block;font:400 11.5px var(--sans);color:#8d8d8d;margin-top:2px}
+#qafind{width:100%;box-sizing:border-box;background:#0b0b0b;border:1px solid rgba(255,255,255,.12);border-radius:8px;color:#e6e6e6;padding:11px 12px;font:400 16px var(--sans);margin-bottom:8px}
+@media (prefers-reduced-motion:reduce){#qa .qasheet{transition:none}.qadot,#qa.edit .qaw{animation:none}}
 </style></head><body><script>if(/^1$/.test('__LAB__'))document.write('<div id="labtag">LAB · TEST DATA</div>')</script>
 <div id="app">
-<header><span class="lab" style="color:var(--fg);letter-spacing:.42em">Momentum<button id="brain" aria-label="What R.O.D.G.E.R. is running on"><i id="bwifi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 15.9a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19.2" r="1.3" fill="currentColor" stroke="none"/></svg></i><i id="bgo"></i><i id="bgq"></i><i id="bpc"></i><i id="bsrc"></i></button><button id="hmem" aria-label="Memory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button><button id="hfid" aria-label="Use Face ID"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9.5v1M15 9.5v1M12 9.5v3.5h-1M9.5 15.5a3.5 3.5 0 0 0 5 0"/></svg></button><i id="sync"></i></span><span class="lab" id="hdate"></span></header>
+<header><span class="lab" style="color:var(--fg);letter-spacing:.42em">Momentum<button id="brain" aria-label="What R.O.D.G.E.R. is running on"><i id="bwifi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 15.9a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19.2" r="1.3" fill="currentColor" stroke="none"/></svg></i><i id="bgo"></i><i id="bgq"></i><i id="bpc"></i><i id="bsrc"></i></button><button id="hmem" aria-label="Memory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button><button id="hfid" aria-label="Use Face ID"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9.5v1M15 9.5v1M12 9.5v3.5h-1M9.5 15.5a3.5 3.5 0 0 0 5 0"/></svg></button><i id="sync"></i></span><span class="lab" id="hdate"></span><button id="qabtn" aria-label="Quick Access" onclick="qaOpen()"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg></button></header>
 
 <section class="pane on" id="p-today">
  <div class="ptools" data-p="today"><button class="pt ptodo" id="totodo" aria-label="To-do">To-do</button><button class="pt pmore" data-p="today" aria-label="Options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r=".6"/><circle cx="12" cy="12" r=".6"/><circle cx="18" cy="12" r=".6"/></svg></button><button class="pt padd" aria-label="Add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
@@ -1481,6 +1531,160 @@ function woBuild(){const d=woLoad(),B=(()=>{try{const x=JSON.parse(store('woDraf
   if(b.dataset.rm!=null){B.ex.splice(+b.dataset.rm,1);draw();return}
   if(b.dataset.a==='save'){if(!B.ex.length){toast('Add at least one exercise');return}d.plans.push({id:'p'+Date.now().toString(36),name:B.name.trim()||'Workout',ex:B.ex});woSave();store('woDraft','');el.onclick=null;woHide();toast('Saved')}};
  draw()}
+
+
+/* ===== 08 Universal Quick Access: one global widget system =====
+   Opens with a downward swipe that starts on Momentum's own top bar (upper-right, below the status bar, so iOS Control Center is untouched),
+   or the button in the header. Closing only hides the panel, so whatever was open underneath is exactly as it was.
+   Layout persists in localStorage 'qa' = {w:[{id,k,s,ref}]}. Widget kinds: shortcut, action, live. Records can be pinned. */
+const QA_SZ={s:[1,1],m:[2,1],l:[2,2],w:[4,1]};
+const QA_IC={grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/>',
+ today:'<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>',list:'<path d="M8 7h11M8 12h11M8 17h11"/><circle cx="4.5" cy="7" r=".9"/><circle cx="4.5" cy="12" r=".9"/><circle cx="4.5" cy="17" r=".9"/>',
+ line:'<path d="M4 12h16"/><circle cx="7" cy="12" r="1.6"/><circle cx="13" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/>',
+ book:'<path d="M5 5h11a2 2 0 0 1 2 2v12H7a2 2 0 0 1-2-2z"/><path d="M5 17a2 2 0 0 1 2-2h11"/>',plus:'<path d="M12 6v12M6 12h12"/>',
+ note:'<path d="M6 4h9l3 3v13H6z"/><path d="M9 10h6M9 14h6"/>',timer:'<circle cx="12" cy="13" r="7"/><path d="M12 13V9.5M10 3h4"/>',
+ card:'<rect x="6.5" y="3.5" width="11" height="17" rx="1.5"/><path d="M12 8.5l1.6 3.5L12 15.5 10.4 12z"/>',wo:'<path d="M3 12h3M18 12h3M6 8v8M18 8v8M8.5 10v4M15.5 10v4M8.5 12h7"/>',
+ rodger:'<circle cx="12" cy="12" r="8"/><path d="M8.5 12h7M12 8.5v7"/>',resume:'<path d="M8 5.5v13l10-6.5z"/>',pin:'<path d="M9 4h6l-1 5 3 3H7l3-3zM12 12v8"/>',
+ mood:'<circle cx="12" cy="12" r="8"/><path d="M9 14.2c1.6 1.4 4.4 1.4 6 0"/><circle cx="9.3" cy="10" r=".8"/><circle cx="14.7" cy="10" r=".8"/>'};
+function qaIc(k,px){return '<svg viewBox="0 0 24 24" width="'+(px||18)+'" height="'+(px||18)+'" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(QA_IC[k]||QA_IC.grid)+'</svg>'}
+function qaSig(html){return '<span class="qasig">'+html+'</span>'}
+const QAV=()=>BK_VOLS.map(v=>v.id);
+function qaLoad(){if(qaLoad.d)return qaLoad.d;let d=null;try{d=JSON.parse(store('qa')||'null')}catch(e){}
+ if(!d||!Array.isArray(d.w))d={w:[{k:'resume',s:'w'},{k:'today',s:'m'},{k:'mood',s:'m'},{k:'library',s:'s'},{k:'rodger',s:'s'},{k:'note',s:'s'},{k:'timer',s:'s'},{k:'tarot',s:'m'},{k:'wo',s:'m'}].map((x,i)=>Object.assign({id:'q'+i},x))};
+ return qaLoad.d=d}
+function qaSave(){try{store('qa',JSON.stringify(qaLoad()))}catch(e){toast('Couldn’t save on this phone')}}
+function qaState(){let o={};try{o=JSON.parse(store('qaState')||'{}')}catch(e){}return o}
+function qaSetState(o){try{store('qaState',JSON.stringify(Object.assign(qaState(),o)))}catch(e){}}
+/* ---- what is unfinished, from the real saved state ---- */
+function qaUnfinished(){const o=[],D=drAll();let L=null;try{L=libLoad()}catch(e){}
+ try{const c=woLoad().cur;if(c)o.push({t:'Workout: '+c.name,go:()=>{woOpen('cur')}})}catch(e){}
+ if(store('woDraft'))o.push({t:'Unsaved workout',go:()=>woBuild()});
+ for(const k in D){const f=D[k].f||{},txt=Object.values(f).find(v=>v&&v.trim());if(!txt)continue;const p=k.split(':');let t='',go=null;
+  if(p[0]==='note'){const s=libSubj(k.slice(5));t='Note on '+(s?s.title:'an entry');go=()=>{grOpen();libOpenSubject(k.slice(5),()=>bkHallShow());libNoteSheet(k.slice(5),()=>libOpenSubject(k.slice(5),()=>bkHallShow()))}}
+  else if(p[0]==='row'){const id=p.slice(1,-1).join(':'),s=libSubj(id);t='Detail for '+(s?s.title:'an entry');go=()=>{grOpen();libOpenSubject(id,()=>bkHallShow());libAddRow(id,p[p.length-1],()=>libOpenSubject(id,()=>bkHallShow()))}}
+  else if(p[0]==='ed'){const u=L&&L.ent[p[1]];t=u?'Editing '+u.title:'New Library entry';go=()=>{grOpen();if(u)libEditor(u.book,u.ch,u.id,()=>bkReader(u.book));else{bkReader(p[1]);libEditor(p[1],p.slice(2).join(':'),null,()=>bkReader(p[1]))}}}
+  else if(p[0]==='mir'){t=MIRM[p[2]][1]+' note';go=()=>{mirOpen(p[2]);mirNote(p[2],p[1])}}
+  else if(p[0]==='today'){t='Adding to Today';go=()=>{mirOpen(p[1]);mirToday(p[1],'')}}
+  else continue;o.push({t,sub:txt.trim().slice(0,40),go})}
+ if((store('askDraft')||'').trim())o.push({t:'Message to Rodger',sub:store('askDraft').trim().slice(0,40),go:()=>go('gary')});
+ return o}
+/* ---- widget catalogue ---- */
+function qaTodayItems(){const T=today();return Object.values(S.items||{}).filter(it=>it&&it.title&&occurs(it,T))}
+function qaTimerLeft(){const s=qaState().timer;if(!s)return null;return Math.max(0,Math.ceil(((s.pause||Date.now())-s.end)/-1000))}
+function qaFmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+const QA_W={
+ resume:{t:'live',n:'Unfinished',sz:['w','m','l'],ic:'resume',d:'Pick up anything left half-done',
+  r:(s)=>{const U=qaUnfinished();if(!U.length)return '<div class="qalab">Unfinished</div><div class="qamute">Nothing left half-done.</div>';const n=s==='l'?4:s==='w'?2:1;
+   return '<div class="qalab">Unfinished<span class="qadot"></span></div>'+U.slice(0,n).map((u,i)=>'<button class="qarow" data-res="'+i+'"><b>'+esc(u.t)+'</b>'+(u.sub&&s!=='m'?'<small>'+esc(u.sub)+'</small>':'')+'</button>').join('')+(U.length>n?'<small class="qamore">+'+(U.length-n)+' more</small>':'')},
+  tap:(e)=>{const b=e.target.closest('[data-res]'),U=qaUnfinished(),u=U[b?+b.dataset.res:0];if(u){qaClose();setTimeout(u.go,60)}}},
+ today:{t:'live',n:'Today',sz:['m','s','l'],ic:'today',d:'How today is going, and what’s next',
+  r:(s)=>{const T=today(),I=qaTodayItems(),dn=I.filter(i=>i.done&&i.done[T]).length,nx=I.filter(i=>!(i.done&&i.done[T])).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'))[0];
+   return '<div class="qalab">Today</div><div class="qabig">'+dn+'<span>/'+I.length+'</span></div>'+(s!=='s'?'<div class="qasub">'+(nx?esc((nx.time?nx.time+' · ':'')+nx.title):I.length?'All done':'Nothing planned')+'</div>':'')+'<i class="qabar"><i style="width:'+(I.length?dn/I.length*100:0)+'%"></i></i>'},
+  tap:()=>{qaClose();go('today')}},
+ mood:{t:'action',n:'Mood',sz:['m','w'],ic:'mood',d:'Log how you feel today in one tap',
+  r:()=>{const m=(S.moods||{})[today()];return '<div class="qalab">Mood'+(m&&m.v!=null?' · '+MOODS[m.v][0]:'')+'</div><div class="qamoods">'+MOODS.map((x,i)=>'<button data-mood="'+i+'" class="'+(m&&m.v===i?'on':'')+'" aria-label="'+x[0]+'"><i style="background:'+x[1]+'"></i></button>').join('')+'</div>'},
+  tap:(e)=>{const b=e.target.closest('[data-mood]');if(!b){qaClose();go('you');return}const t=today();S.moods[t]=Object.assign(S.moods[t]||{},{v:+b.dataset.mood});put();buzz(6);toast('Mood: '+MOODS[+b.dataset.mood][0]);qaDraw()}},
+ library:{t:'shortcut',n:'Library',sz:['s','m'],ic:'book',d:'Open the Library',r:(s)=>'<div class="qaic">'+qaIc('book',22)+'</div><div class="qalab">Library</div>',tap:()=>{qaClose();grOpen()}},
+ reading:{t:'live',n:'Continue reading',sz:['m','w'],ic:'book',d:'Back to the last book you read',
+  r:()=>{const b=store('libLast'),v=b&&BK_VOLS.find(x=>x.id===b);return '<div class="qalab">Continue reading</div><div class="qasub">'+(v?esc(v.name):'No book opened yet')+'</div>'},
+  tap:()=>{const b=store('libLast');qaClose();grOpen();if(b)setTimeout(()=>bkReader(b),60)}},
+ rodger:{t:'shortcut',n:'Rodger',sz:['s','m'],ic:'rodger',d:'Talk to Rodger',r:()=>'<div class="qaic">'+qaIc('rodger',22)+'</div><div class="qalab">Rodger</div>',tap:()=>{qaClose();go('gary')}},
+ note:{t:'action',n:'Quick note',sz:['s','m'],ic:'note',d:'Write a note, kept in your Self Mirror',r:()=>'<div class="qaic">'+qaIc('note',22)+'</div><div class="qalab">Note</div>',tap:()=>{qaClose();mirOpen('self');mirNote('self','dev')}},
+ task:{t:'action',n:'New task',sz:['s','m'],ic:'plus',d:'Add something to Today',r:()=>'<div class="qaic">'+qaIc('plus',22)+'</div><div class="qalab">New task</div>',tap:()=>{qaClose();go('today');setTimeout(()=>openEd(null),80)}},
+ timer:{t:'action',n:'Timer',sz:['s','m'],ic:'timer',d:'A countdown that stays right when the phone is locked',
+  r:(s)=>{const L=qaTimerLeft(),st=qaState().timer;if(L==null)return '<div class="qaic">'+qaIc('timer',22)+'</div><div class="qalab">Timer</div>'+(s==='m'?'<div class="qachips">'+[5,10,25].map(m=>'<button data-min="'+m+'">'+m+'m</button>').join('')+'</div>':'');
+   return '<div class="qalab">Timer'+(st.pause?' · paused':'')+'</div><div class="qabig" data-live="timer">'+qaFmt(L)+'</div>'+(s==='m'?'<div class="qachips"><button data-tp>'+(st.pause?'Resume':'Pause')+'</button><button data-tx>Stop</button></div>':'')},
+  tap:(e)=>{const st=qaState().timer,b=e.target.closest('button');
+   if(!st){if(b&&b.dataset.min){qaSetState({timer:{end:Date.now()+b.dataset.min*60000}});try{woBeep.a=woBeep.a||new (window.AudioContext||window.webkitAudioContext)()}catch(x){}qaDraw();return}qaPick('Timer',[1,5,10,15,25,45].map(m=>[m+' min',()=>{qaSetState({timer:{end:Date.now()+m*60000}});try{woBeep.a=woBeep.a||new (window.AudioContext||window.webkitAudioContext)()}catch(x){}qaDraw()}]));return}
+   if(b&&b.hasAttribute('data-tx')){qaSetState({timer:null});qaDraw();return}
+   if(st.pause){st.end+=Date.now()-st.pause;st.pause=0}else st.pause=Date.now();qaSetState({timer:st});qaDraw()}},
+ tarot:{t:'action',n:'Draw a card',sz:['m','s','l'],ic:'card',d:'Draw a tarot card from the Library',
+  r:(s)=>{const d=qaState().card,R=(()=>{try{return spRef()}catch(e){return {}}})(),c=d&&R[d.id];
+   if(!c)return '<div class="qaic">'+qaIc('card',22)+'</div><div class="qalab">Draw a card</div>';
+   return '<div class="qalab">'+(d.day===today()?'Today’s draw':'Last draw')+'</div><div class="qaname">'+esc(c.name)+'</div>'+(s!=='s'&&c.sub?'<div class="qasub">'+esc(c.sub)+'</div>':'')+(s!=='s'?'<div class="qachips"><button data-draw>Draw again</button><button data-read>Read</button></div>':'')},
+  tap:(e)=>{const b=e.target.closest('button'),d=qaState().card;if(d&&!(b&&b.hasAttribute('data-draw'))){qaClose();grOpen();libOpenSubject(d.id,()=>bkHallShow());return}
+   const R=(()=>{try{return spRef()}catch(x){return {}}})(),T=Object.values(R).filter(x=>x.type==='tarot'&&!/^\d|numbers/i.test(x.name));if(!T.length)return;const c=T[Math.floor(Math.random()*T.length)];qaSetState({card:{id:c.id,day:today()}});buzz(10);qaDraw()}},
+ wo:{t:'action',n:'Workout',sz:['m','s','w'],ic:'wo',d:'Start or continue a workout',
+  r:()=>{const d=woLoad(),c=d.cur;if(c){const r=c.rest&&!c.rest.pause?Math.max(0,Math.ceil((c.rest.end-Date.now())/1000)):null,e=c.ex[c.i];return '<div class="qalab">Workout<span class="qadot"></span></div><div class="qaname">'+esc(WO_EXM[e.id]?WO_EXM[e.id].n:e.n)+'</div><div class="qasub" data-live="rest">'+(r!=null?'Rest '+qaFmt(r):'Set '+c.set+' of '+e.sets)+'</div>'}
+   return '<div class="qalab">Workout</div><div class="qasub">'+(d.plans.length?esc(d.plans[d.plans.length-1].name):'Build your first workout')+'</div>'},
+  tap:()=>{const d=woLoad();qaClose();if(d.cur)return woOpen('cur');if(!d.plans.length)return woBuild();if(d.plans.length===1)return woOpen(d.plans[0].id);qaPick('Start a workout',d.plans.map(p=>[p.name,()=>woOpen(p.id)]),1)}},
+ mirror:{t:'shortcut',n:'A Mirror',sz:['s','m'],ic:'grid',d:'Open one of the Seven Mirrors',ref:1,
+  r:(s,w)=>{const m=MIRM[w.ref]||MIR[0];return '<div class="qaic">'+mirSig(m[0],24)+'</div><div class="qalab">'+m[1]+'</div>'},tap:(e,w)=>{qaClose();mirOpen(w.ref||'life')}},
+ book:{t:'shortcut',n:'A book',sz:['s','m'],ic:'book',d:'Open one book in the Library',ref:1,
+  r:(s,w)=>{const v=BK_VOLS.find(x=>x.id===w.ref)||BK_VOLS[0];return '<div class="qaic">'+qaIc('book',22)+'</div><div class="qalab">'+esc(v.name)+'</div>'},tap:(e,w)=>{qaClose();grOpen();setTimeout(()=>bkOpenVol(w.ref),60)}},
+ page:{t:'shortcut',n:'A page',sz:['s','m'],ic:'line',d:'Jump to a page of Momentum',ref:1,
+  r:(s,w)=>{const P=QA_PAGES[w.ref]||['Today','today'];return '<div class="qaic">'+qaIc(P[1],22)+'</div><div class="qalab">'+P[0]+'</div>'},tap:(e,w)=>{qaClose();go(w.ref)}},
+ pin:{t:'shortcut',n:'Pinned record',sz:['s','m','w'],ic:'pin',ref:1,
+  r:(s,w)=>{const r=w.ref||{};return '<div class="qalab">'+esc(r.kind||'Pinned')+'</div><div class="qaname">'+esc(r.t||'')+'</div>'},
+  tap:(e,w)=>{const r=w.ref||{};qaClose();if(r.lib){grOpen();libOpenSubject(r.lib,()=>bkHallShow())}else if(r.wo){woOpen(r.wo)}else if(r.mir){mirOpen(r.mir)}}}};
+const QA_PAGES={today:['Today','today'],todo:['To-do','list'],timeline:['Timeline','line'],you:['Mirror','mood'],gary:['Rodger','rodger']};
+/* ---- panel ---- */
+const QA={open:false,edit:false,from:null};
+function qaEl(){let el=$('qa');if(el)return el;el=document.createElement('div');el.id='qa';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Quick Access');
+ el.innerHTML='<div class="qasheet"><div class="qatop"><span class="qatitle">Quick access</span><span class="qatools"><button id="qaedit">Edit</button><button id="qaadd" aria-label="Add a widget">'+qaIc('plus',18)+'</button><button id="qax" aria-label="Close Quick Access">'+qaIc('plus',18).replace('<path d="M12 6v12M6 12h12"/>','<path d="M7 7l10 10M17 7L7 17"/>')+'</button></span></div><div class="qagrid" id="qagrid"></div><div class="qasug" id="qasug"></div><div class="qahandle" aria-hidden="true"></div></div>';
+ document.body.appendChild(el);qaWire(el);return el}
+function qaOpen(){const el=qaEl();QA.open=true;QA.from=document.activeElement;qaDraw();el.classList.add('on');el.style.removeProperty('--qy');document.documentElement.classList.add('qaon');clearInterval(qaOpen.t);qaOpen.t=setInterval(qaTick,500);setTimeout(()=>{const x=$('qax');x&&x.focus({preventScroll:true})},300)}
+function qaClose(){const el=$('qa');if(!el||!QA.open)return;QA.open=false;QA.edit=false;el.classList.remove('on','edit');el.style.removeProperty('--qy');document.documentElement.classList.remove('qaon');clearInterval(qaOpen.t);try{QA.from&&QA.from.focus&&QA.from.focus({preventScroll:true})}catch(e){}}
+function qaTick(){const t=$('qa')&&$('qa').querySelector('[data-live=timer]');const L=qaTimerLeft();if(t&&L!=null)t.textContent=qaFmt(L);
+ const st=qaState().timer;if(st&&!st.pause&&L===0&&!st.rang){st.rang=1;qaSetState({timer:st});woBeep();toast('Timer finished')}
+ const r=$('qa')&&$('qa').querySelector('[data-live=rest]');if(r){try{const c=woLoad().cur;if(c&&c.rest&&!c.rest.pause)r.textContent='Rest '+qaFmt(Math.max(0,Math.ceil((c.rest.end-Date.now())/1000)))}catch(e){}}}
+function qaDraw(){const el=qaEl(),G=$('qagrid'),d=qaLoad();el.classList.toggle('edit',QA.edit);$('qaedit').textContent=QA.edit?'Done':'Edit';
+ G.innerHTML=d.w.map((w,i)=>{const W=QA_W[w.k];if(!W)return '';const z=QA_SZ[w.s]||QA_SZ.s;let body='';try{body=W.r(w.s,w)}catch(e){body='<div class="qamute">Unavailable</div>'}
+  return '<div class="qaw qa-'+w.s+' qa-'+W.t+'" style="grid-column:span '+z[0]+';grid-row:span '+z[1]+'" data-i="'+i+'" role="button" tabindex="0" aria-label="'+esc(W.n)+'">'+body
+   +'<span class="qaedc"><button class="qarm" data-rm="'+i+'" aria-label="Remove">'+'<svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2" fill="none"><path d="M6 12h12"/></svg></button>'+(W.sz.length>1?'<button class="qasz" data-sz="'+i+'" aria-label="Change size">'+w.s.toUpperCase()+'</button>':'')+'</span></div>'}).join('');
+ const sug=qaSuggest();$('qasug').innerHTML=sug.length&&!QA.edit?'<div class="qalab">Suggested for you</div><div class="qasugl">'+sug.map((s,i)=>'<button data-sug="'+i+'">'+qaIc(QA_W[s.k].ic,14)+'<span>'+esc(s.why)+'</span><b>Add</b></button>').join('')+'</div>':''}
+/* Genesis-style suggestions from real use; never added without a tap */
+function qaSuggest(){const d=qaLoad(),key=r=>r&&typeof r==='object'?(r.lib||r.wo||r.mir||''):r,has=(k,ref)=>d.w.some(w=>w.k===k&&(ref==null||key(w.ref)===key(ref))),o=[],dis=qaState().nosug||{};
+ try{const W=woLoad();if(W.plans.length&&!has('wo'))o.push({k:'wo',s:'m',why:'You have workouts saved'});const last=W.log[W.log.length-1];if(last&&last.plan&&!has('pin',{wo:last.plan,kind:'Workout',t:last.name}))o.push({k:'pin',s:'m',ref:{wo:last.plan,kind:'Workout',t:last.name},why:'Pin '+last.name})}catch(e){}
+ try{const seen=libLoad().seen||{},top=Object.entries(seen).sort((a,b)=>b[1]-a[1])[0];if(top){const s=libSubj(top[0]);if(s&&!has('pin',{lib:top[0],kind:'Library',t:s.title}))o.push({k:'pin',s:'m',ref:{lib:top[0],kind:'Library',t:s.title},why:'Pin '+s.title+', read recently'})}}catch(e){}
+ if(store('libLast')&&!has('reading'))o.push({k:'reading',s:'m',why:'Continue reading where you left off'});
+ try{let best=null,n=0;MIR.forEach(m=>{const c=genFor(m[0]).length;if(c>n){n=c;best=m[0]}});if(best&&n>4&&!has('mirror',best))o.push({k:'mirror',s:'s',ref:best,why:'Your '+MIRM[best][1]+' Mirror is the busiest'})}catch(e){}
+ return o.filter(x=>!dis[x.k+JSON.stringify(x.ref||'')]).slice(0,3)}
+function qaAdd(x){const d=qaLoad();d.w.push({id:'q'+Date.now().toString(36),k:x.k,s:x.s||QA_W[x.k].sz[0],ref:x.ref});qaSave();buzz(6);qaDraw()}
+function qaPin(ref){const d=qaLoad(),key=r=>r&&(r.lib||r.wo||r.mir);if(d.w.some(w=>w.k==='pin'&&key(w.ref)===key(ref))){toast('Already in Quick Access');return}d.w.push({id:'q'+Date.now().toString(36),k:'pin',s:'m',ref});qaSave();toast('Pinned to Quick Access')}
+/* a small chooser sheet inside the panel */
+function qaPick(title,opts,closeFirst){const el=qaEl();let s=el.querySelector('.qapick');if(!s){s=document.createElement('div');s.className='qapick';el.appendChild(s)}
+ s.innerHTML='<div class="qapickb"><div class="qalab">'+esc(title)+'</div>'+opts.map((o,i)=>'<button data-o="'+i+'">'+esc(o[0])+'</button>').join('')+'<button data-o="x" class="qacan">Cancel</button></div>';s.classList.add('on');
+ s.onclick=e=>{const b=e.target.closest('[data-o]');if(e.target===s||b){s.classList.remove('on');if(b&&b.dataset.o!=='x'){const f=opts[+b.dataset.o][1];if(closeFirst)qaClose();f()}}}}
+function qaAddSheet(){const el=qaEl();let s=el.querySelector('.qaaddsh');if(!s){s=document.createElement('div');s.className='qaaddsh';el.appendChild(s)}
+ const cats=[['live','Live'],['action','Actions'],['shortcut','Shortcuts']],refPick={mirror:MIR.map(m=>[m[1],m[0]]),book:BK_VOLS.map(v=>[v.name,v.id]),page:Object.entries(QA_PAGES).map(([k,v])=>[v[0],k])};
+ s.innerHTML='<div class="qaaddb"><div class="qatop"><span class="qatitle">Add a widget</span><button data-c aria-label="Close">'+qaIc('plus',18).replace('<path d="M12 6v12M6 12h12"/>','<path d="M7 7l10 10M17 7L7 17"/>')+'</button></div>'
+  +cats.map(([t,n])=>'<div class="qalab">'+n+'</div><div class="qacat">'+Object.entries(QA_W).filter(([k,W])=>W.t===t&&k!=='pin').map(([k,W])=>'<button data-k="'+k+'">'+qaIc(W.ic,16)+'<span><b>'+esc(W.n)+'</b><small>'+esc(W.d||'')+'</small></span></button>').join('')+'</div>').join('')
+  +'<div class="qalab">Pin a record</div><input id="qafind" placeholder="Search the Library, workouts, Mirrors" autocomplete="off"><div id="qafound"></div></div>';s.classList.add('on');
+ const find=()=>{const q=$('qafind').value.trim().toLowerCase(),o=[];if(q.length>1){try{libIndex().filter(x=>x.id&&x.t.toLowerCase().includes(q)).slice(0,8).forEach(x=>o.push({kind:'Library',t:x.t,lib:x.id}))}catch(e){}
+  try{woLoad().plans.filter(p=>p.name.toLowerCase().includes(q)).forEach(p=>o.push({kind:'Workout',t:p.name,wo:p.id}))}catch(e){}MIR.filter(m=>m[1].toLowerCase().includes(q)).forEach(m=>o.push({kind:'Mirror',t:m[1],mir:m[0]}))}
+  $('qafound').innerHTML=o.map((r,i)=>'<button data-pin="'+i+'">'+qaIc('pin',14)+'<span><b>'+esc(r.t)+'</b><small>'+r.kind+'</small></span></button>').join('');$('qafound').onclick=e=>{const b=e.target.closest('[data-pin]');if(b){const r=o[+b.dataset.pin];qaPin(r);s.classList.remove('on');qaDraw()}}};
+ $('qafind').oninput=find;
+ s.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-c')){s.classList.remove('on');return}const k=b.dataset.k;if(!k)return;
+  if(refPick[k]){qaPick('Choose',refPick[k].map(([n,v])=>[n,()=>{qaAdd({k,ref:v});s.classList.remove('on')}]));return}qaAdd({k});s.classList.remove('on')}}
+function qaWire(el){
+ el.addEventListener('click',e=>{const t=e.target;if(t===el)return qaClose();
+  if(t.closest('#qax'))return qaClose();if(t.closest('#qaedit')){QA.edit=!QA.edit;qaDraw();return}if(t.closest('#qaadd'))return qaAddSheet();
+  const sg=t.closest('[data-sug]');if(sg){qaAdd(qaSuggest()[+sg.dataset.sug]);return}
+  const rm=t.closest('[data-rm]');if(rm){const d=qaLoad();if(d.w.length<=1){toast('Keep at least one widget');return}d.w.splice(+rm.dataset.rm,1);qaSave();qaDraw();return}
+  const sz=t.closest('[data-sz]');if(sz){const w=qaLoad().w[+sz.dataset.sz],L=QA_W[w.k].sz;w.s=L[(L.indexOf(w.s)+1)%L.length];qaSave();qaDraw();return}
+  const wd=t.closest('.qaw');if(wd&&!QA.edit&&!QA.drag){const w=qaLoad().w[+wd.dataset.i];try{QA_W[w.k].tap(e,w)}catch(x){console.log(x)}}});
+ el.addEventListener('keydown',e=>{if(e.key==='Escape')qaClose();if(e.key==='Enter'&&e.target.classList.contains('qaw'))e.target.click()});
+ // hold a widget to edit; while editing, drag to rearrange
+ let hold=null,drag=null;
+ el.addEventListener('pointerdown',e=>{const w=e.target.closest('.qaw');if(!w||e.target.closest('button[data-rm],button[data-sz]'))return;
+  if(!QA.edit){hold=setTimeout(()=>{QA.edit=true;buzz(10);qaDraw()},520);return}
+  drag={i:+w.dataset.i,x:e.clientX,y:e.clientY,el:w,moved:false};w.setPointerCapture&&w.setPointerCapture(e.pointerId)});
+ el.addEventListener('pointermove',e=>{if(hold&&(Math.abs(e.movementX)>3||Math.abs(e.movementY)>3)){clearTimeout(hold);hold=null}
+  if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<6)return;drag.moved=true;QA.drag=true;drag.el.style.transform='translate('+dx+'px,'+dy+'px)';drag.el.classList.add('drag');
+  drag.el.style.pointerEvents='none';const over=document.elementFromPoint(e.clientX,e.clientY);drag.el.style.pointerEvents='';const o=over&&over.closest('.qaw');
+  if(o&&o!==drag.el){const j=+o.dataset.i,d=qaLoad(),[m]=d.w.splice(drag.i,1);d.w.splice(j,0,m);qaSave();qaDraw();const n=$('qagrid').querySelector('[data-i="'+j+'"]');drag.i=j;drag.el=n;drag.x=e.clientX;drag.y=e.clientY;n.classList.add('drag')}});
+ const up=()=>{clearTimeout(hold);hold=null;if(drag){drag.el.style.transform='';drag.el.classList.remove('drag');drag=null;setTimeout(()=>QA.drag=false,50)}};
+ el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+ // swipe the panel back up to close
+ let sy=null;el.addEventListener('touchstart',e=>{if(QA.edit||e.target.closest('.qaaddsh,.qapick,input'))return;const sh=el.querySelector('.qasheet');sy=sh.scrollTop<=0||e.target.closest('.qahandle,.qatop')?e.touches[0].clientY:null},{passive:true});
+ el.addEventListener('touchmove',e=>{if(sy==null)return;const d=e.touches[0].clientY-sy;if(d<0)el.style.setProperty('--qy',d+'px')},{passive:true});
+ el.addEventListener('touchend',e=>{if(sy==null)return;const d=e.changedTouches[0].clientY-sy;sy=null;el.style.removeProperty('--qy');if(d<-70)qaClose()})}
+/* the opening gesture: a pull down that starts on Momentum's top bar, right half, below the status bar */
+(function(){let st=null;const top=()=>{const v=getComputedStyle(document.documentElement).getPropertyValue('--safeT');const n=parseFloat(v)||0;return n};
+ document.addEventListener('touchstart',e=>{if(QA.open||e.touches.length>1)return;const t=e.touches[0],T=top();if(t.clientX<innerWidth*.5||t.clientY<T+2||t.clientY>T+58)return;st={x:t.clientX,y:t.clientY,ok:false}},{passive:true,capture:true});
+ document.addEventListener('touchmove',e=>{if(!st)return;const t=e.touches[0],dy=t.clientY-st.y,dx=Math.abs(t.clientX-st.x);if(dx>dy&&dx>12){st=null;return}if(dy>2&&dy>=dx&&e.cancelable)e.preventDefault();if(dy>14){st.ok=true;const el=qaEl();if(!el.classList.contains('peek')){qaDraw();el.classList.add('peek')}el.style.setProperty('--qy',(Math.min(dy,260)-260)+'px')}},{passive:false,capture:true});
+ document.addEventListener('touchend',e=>{if(!st)return;const ok=st.ok,dy=e.changedTouches[0].clientY-st.y;st=null;const el=$('qa');if(el){el.classList.remove('peek');el.style.removeProperty('--qy')}if(ok&&dy>70)qaOpen()},{capture:true})})();
 
 // ---------- YOU
 $('yset').onclick=()=>{buzz(5);sheet('ysh',true);youPart('set',$('ysetb'))};$('yshx').onclick=()=>sheet('ysh',false);new MutationObserver(()=>{if(!$('ysh').classList.contains('on')&&GVP.v)gvStop()}).observe($('ysh'),{attributes:true,attributeFilter:['class']});
@@ -2950,7 +3154,7 @@ async function poll(){if(!hasPC())return setTimeout(poll,20000);try{const j=awai
 setTimeout(poll,4000);
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.)/.test(location.hostname)))navigator.serviceWorker.register(STATIC?'./sw.js':'/sw.js').catch(()=>{});
 // stay up to date: when a newer Momentum is published, switch to it by itself at a quiet moment (never mid-call or mid-typing)
-const BUILD='20261202024721';let UPD=false;
+const BUILD='20261202111834';let UPD=false;
 async function updCheck(){if(!STATIC||BUILD.startsWith('__')||!navigator.onLine)return;try{const t=await (await fetch('sw.js?'+Date.now(),{cache:'no-store'})).text();const m=t.match(/momentum-(\d+)/);if(m&&m[1]!==BUILD)UPD=true}catch(e){}updApply()}
 function updApply(){if(!UPD)return;const busy=(typeof LV!=='undefined'&&LV.on)||talking||($('ask')&&$('ask').value)||document.querySelector('.sheet.on')||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName));
  if(busy){setTimeout(updApply,15000);return}UPD=false;try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})}catch(e){}setTimeout(()=>location.reload(),400)}
@@ -4633,7 +4837,7 @@ function libUserBody(u){let h='';if(u.img)h+='<img class="lbimg" src="'+u.img+'"
  if((u.links||[]).length)h+='<div class="lblinks"><div class="lbln"><span>Linked</span>'+u.links.map(id=>{const x=libIndex().find(z=>z.id===id);return x?'<button data-go="'+bkE(id)+'">'+bkE(x.t)+'</button>':''}).join('')+'</div></div>';
  if((u.src||[]).length)h+='<div class="lbsrc"><span>Sources</span>'+u.src.map(s=>/^https?:\/\//.test(s)?'<a href="'+bkE(s)+'" target="_blank" rel="noopener">'+bkE(s)+'</a>':'<div>'+bkE(s)+'</div>').join('')+'</div>';return h}
 /* ---------- the reader: one continuous scroll through every chapter ---------- */
-function bkReader(book,to){const v=BK_VOLS.find(x=>x.id===book),el=bk$('bkvol'),d=libLoad();LIB.book=book;BKS.v=book;el.className='bkv bkvol bkrdr v-'+book;LIB.cur=null;
+function bkReader(book,to){try{store('libLast',book)}catch(e){}const v=BK_VOLS.find(x=>x.id===book),el=bk$('bkvol'),d=libLoad();LIB.book=book;BKS.v=book;el.className='bkv bkvol bkrdr v-'+book;LIB.cur=null;
  d.view=d.view||{};d.cat=d.cat||{};if(to&&(to.entry||to.ch))d.cat[book]='all';const mode=d.view[book]||'gallery',cat=d.cat[book]||'all',cats=libCats(book);
  const chs=libChapters(book).filter(c=>cat==='all'||cat==='mine'||cat==='bm'||c.id===cat);const keep=e=>cat==='mine'?e.kind==='note':cat==='bm'?d.bm.includes(e.id):true;let h='<div class="lbbar"><button class="bkback" id="bkback" aria-label="Return to the book cover">'+bkRet()+'</button><b>'+bkE(v.name)+'</b><button class="lbbtn" id="lbmode">'+(mode==='gallery'?'Read':'Gallery')+'</button><button class="lbbtn" id="lbidx">Index</button><button class="lbbtn'+(LIB.edit?' on':'')+'" id="lbedit">'+(LIB.edit?'Done':'Edit')+'</button></div><div class="lbcats">'+cats.map(c=>'<button data-cat="'+bkE(c[0])+'" class="'+(c[0]===cat?'on':'')+'">'+bkE(c[1])+'</button>').join('')+'</div><div class="bkin lbin">';
  chs.forEach((c)=>{const ci=libChapters(book).findIndex(x=>x.id===c.id);const E=libEntries(c).filter(keep);if(!E.length&&(cat==='mine'||cat==='bm'))return;h+='<section class="lbch" id="lb-'+bkE(c.id)+'" data-ch="'+bkE(c.id)+'"><div class="lbchh"><em>'+BK_ROM(ci+1)+'</em>'+(LIB.edit?'<input class="lbct" value="'+bkE(c.title)+'" data-ch="'+bkE(c.id)+'"><span class="lbtools"><button data-cmv="-1">↑</button><button data-cmv="1">↓</button>'+(c.base?'':'<button data-cdel>Delete</button>')+'</span>':'<h4>'+bkE(c.title)+'</h4>')+'</div>';
@@ -4767,12 +4971,13 @@ function bkSubject(id,o){o=o||{};const s=libSubj(id);if(!s){bkToast('That subjec
   +(d.notes[id]?'<div class="lbnote"><span>My note</span>'+bkE(d.notes[id]).replace(/\n/g,'<br>')+'</div>':'')
   +(s.user&&(s.user.text||s.user.src&&s.user.src.length)?'<div class="lbbody">'+libUserBody(Object.assign({},s.user,{img:'',sigil:'',fields:[]}))+'</div>':'')
   +(Object.keys(rel).length?'<div class="sjrel"><div class="sjkind">Related</div>'+Object.entries(rel).map(([g,L])=>'<details class="sjcol"><summary>'+bkE(g)+'<span>'+L.length+'</span></summary>'+L.map(x=>'<button data-go="'+bkE(x.id)+'">'+bkE(x.t)+'</button>').join('')+'</details>').join('')+'</div>':'')
-  +'<div class="sjfoot">'+(s.ref?'<button data-full="'+bkE(id)+'">Open the original record</button>':'')+(s.user?'<button id="sjed">Edit entry</button>':'<button id="sjnote">'+(d.notes[id]?'Edit my note':'Add a note')+'</button>')+'</div></div>';
+  +'<div class="sjfoot"><button data-qpin="1">Pin</button>'+(s.ref?'<button data-full="'+bkE(id)+'">Open the original record</button>':'')+(s.user?'<button id="sjed">Edit entry</button>':'<button id="sjnote">'+(d.notes[id]?'Edit my note':'Add a note')+'</button>')+'</div></div>';
  el.onscroll=null;el.onclick=e=>{const t=e.target.closest('button');if(!t)return;
   if(t.id==='bkback'){return libBackNav()}
   if(t.dataset.p){LIB.cur.p=t.dataset.p;bkSubject(id,{p:t.dataset.p,push:false,keep:1});return}
   if(t.dataset.go){bkBuzz(5);bkSubject(t.dataset.go);return}
   if(t.dataset.full){spOpen({v:'entry',id:t.dataset.full});return}
+  if(t.dataset.qpin){qaPin({kind:'Library',t:s.title,lib:id});return}
   if(t.id==='sjbm'){const i=d.bm.indexOf(id);i<0?d.bm.push(id):d.bm.splice(i,1);libSave();t.classList.toggle('on',i<0);t.textContent=i<0?'★':'☆';return}
   if(t.id==='sjnote'){libNoteSheet(id,()=>bkSubject(id,{p,push:false,keep:1}));return}
   if(t.id==='sjed'){LIB.book=s.book;libEditor(s.book,s.user.ch,id,()=>bkSubject(id,{p,push:false,keep:1}));return}
