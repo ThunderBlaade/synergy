@@ -1489,7 +1489,7 @@ function mirDraw(keep){const p=MIRV.p,m=MIRM[p],el=$('mir'),y=el.scrollTop,R=gen
  if(!rd&&R.length&&!MIRV.busy&&navigator.onLine)mirAsk(p)}
 async function mirAsk(p){if(gGuest()||!CS)return;MIRV.busy=true;const s=$('mirrs');if(s)s.textContent='Rodger is reflecting…';
  const R=genFor(p),O=genObserve(p,R),G=genLoad();let j=null;
- try{const r=await garyFetch({mode:'mirror',pillar:MIRM[p][1],evidence:R.slice(0,40).map(r=>({id:r.id,kind:r.kind,date:r.date,src:r.src,text:r.text})),observed:O.map(o=>o.kind+': '+o.t),corrections:G.fix.filter(f=>f.p===p).map(f=>f.text)});if(r.ok)j=await r.json()}catch(e){}
+ try{const r=await garyFetch({mode:'mirror',text:'(mirror reflection)',pillar:MIRM[p][1],evidence:R.slice(0,40).map(r=>({id:r.id,kind:r.kind,date:r.date,src:r.src,text:r.text})),observed:O.map(o=>o.kind+': '+o.t),corrections:G.fix.filter(f=>f.p===p).map(f=>f.text)});if(r.ok)j=await r.json()}catch(e){}
  MIRV.busy=false;if(j&&j.say){G.rod[p]=Object.assign(j,{ts:Date.now()});genSave()}
  if(MIRV.p===p)mirDraw(1);if(!(j&&j.say)){const s=$('mirrs');if(s)s.textContent='Rodger can’t reflect just now. The patterns above are counted from your records.'}}
 function mirWire(){const el=$('mir');
@@ -1938,7 +1938,7 @@ async function tarFetch(s){const k=tarKey(s);if(k!==tarKey())return;const S=TAR_
  const cards=S.pos.map((p,i)=>{const x=s.c[i];if(!x)return null;const c=TARM[x[0]],m=tarMeaning(c,x[1]);return {pos:p,posMeans:TAR_POS[p],name:c.n,rev:x[1],kw:c.k,meaning:m.what+' '+m.sym+(m.orient?' '+m.orient:'')}}).filter(Boolean);
  const idx=S.pos.map((p,i)=>s.c[i]?i:null).filter(x=>x!=null);
  const past=tarLoad().saved.slice(-4).reverse().map(r=>new Date(r.ts).toLocaleDateString('en-GB')+': “'+(r.int||'no intention')+'” - '+r.c.filter(Boolean).map(x=>TARM[x[0]].n+(x[1]?' (reversed)':'')).join(', ')+(r.threads?'. Threads: '+r.threads.slice(0,160):''));
- let j=null;try{const r=await garyFetch({mode:'tarot',spread:S.n,intention:s.int,cards,past,genesis:genBrief()});if(r.ok)j=await r.json()}catch(e){}
+ let j=null;try{const r=await garyFetch({mode:'tarot',text:'(tarot reading)',spread:S.n,intention:s.int,cards,past,genesis:genBrief()});if(r.ok)j=await r.json()}catch(e){}
  if(seq!==tarFetch.n||k!==tarKey())return;   // the reading changed while Rodger was thinking: discard
  if(!j||j.error||!Array.isArray(j.cards)){TS.ai='err';return tarAIpaint()}
  const out={cards:{},threads:j.threads||''};j.cards.forEach(c=>{const real=idx[c.i];if(real!=null&&c.text)out.cards[real]=c.text});tarCachePut(k,out);TS.ai='ok';tarAIpaint()}
@@ -3411,7 +3411,7 @@ async function poll(){if(!hasPC())return setTimeout(poll,20000);try{const j=awai
 setTimeout(poll,4000);
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.)/.test(location.hostname)))navigator.serviceWorker.register(STATIC?'./sw.js':'/sw.js').catch(()=>{});
 // stay up to date: when a newer Momentum is published, switch to it by itself at a quiet moment (never mid-call or mid-typing)
-const BUILD='20261202141712';let UPD=false;
+const BUILD='20261202181308';let UPD=false;
 async function updCheck(){if(!STATIC||BUILD.startsWith('__')||!navigator.onLine)return;try{const t=await (await fetch('sw.js?'+Date.now(),{cache:'no-store'})).text();const m=t.match(/momentum-(\d+)/);if(m&&m[1]!==BUILD)UPD=true}catch(e){}updApply()}
 function updApply(){if(!UPD)return;const busy=(typeof LV!=='undefined'&&LV.on)||talking||($('ask')&&$('ask').value)||document.querySelector('.sheet.on')||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName));
  if(busy){setTimeout(updApply,15000);return}UPD=false;try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})}catch(e){}setTimeout(()=>location.reload(),400)}
