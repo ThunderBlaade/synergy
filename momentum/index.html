@@ -2656,7 +2656,7 @@ async function poll(){if(!hasPC())return setTimeout(poll,20000);try{const j=awai
 setTimeout(poll,4000);
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.)/.test(location.hostname)))navigator.serviceWorker.register(STATIC?'./sw.js':'/sw.js').catch(()=>{});
 // stay up to date: when a newer Momentum is published, switch to it by itself at a quiet moment (never mid-call or mid-typing)
-const BUILD='20261201195332';let UPD=false;
+const BUILD='20261202004706';let UPD=false;
 async function updCheck(){if(!STATIC||BUILD.startsWith('__')||!navigator.onLine)return;try{const t=await (await fetch('sw.js?'+Date.now(),{cache:'no-store'})).text();const m=t.match(/momentum-(\d+)/);if(m&&m[1]!==BUILD)UPD=true}catch(e){}updApply()}
 function updApply(){if(!UPD)return;const busy=(typeof LV!=='undefined'&&LV.on)||talking||($('ask')&&$('ask').value)||document.querySelector('.sheet.on')||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName));
  if(busy){setTimeout(updApply,15000);return}UPD=false;try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})}catch(e){}setTimeout(()=>location.reload(),400)}
@@ -3596,6 +3596,64 @@ nav button.on svg,nav button.bkon svg{opacity:1;animation:navPulse 2.8s ease-in-
 .bkcont{font-size:11px!important;letter-spacing:.46em!important;margin:30px 0 10px!important}
 
 .ar-frame{top:-45%!important;height:190%!important;pointer-events:auto}
+
+/* ---- reader ---- */
+.bkrdr .lbbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 12px) 18px 10px 18px;background:linear-gradient(var(--bg2,rgba(10,8,14,.92)),rgba(10,8,14,.0));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.bkrdr{--bg2:rgba(12,10,16,.82)}.v-lexicon.bkrdr{--bg2:rgba(196,193,182,.9)}
+.bkrdr .lbbar .bkback{position:static!important;display:flex;opacity:.9}
+.bkrdr .lbbar b{flex:1;font:400 15px/1 "BkText",Georgia,serif;letter-spacing:.32em;text-transform:uppercase;color:var(--ink);text-align:center}
+.lbbtn{font:400 12px/1 "BkText",Georgia,serif!important;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)!important;padding:8px 10px!important;border:1px solid var(--line)!important;border-radius:14px}
+.lbbtn.on{background:var(--line)!important}
+#bok .bkrdr .lbin{padding-top:8px!important;text-align:left}
+.lbch{margin:6px 0 34px}
+.lbchh{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:6px}
+.lbchh em{font-style:normal;font-size:12px;color:var(--dim);min-width:22px}
+.lbchh h4{margin:0;font:400 23px/1.2 var(--tf),"BkDisplay",Georgia,serif;color:var(--ink)}
+.lbct{flex:1;font:400 19px "BkText",Georgia,serif;background:transparent;border:0;border-bottom:1px dashed var(--line);color:var(--ink);padding:4px 0}
+.lbtools{display:flex;gap:4px}.lbtools button,.lbacts button{font:400 12px "BkText",Georgia,serif!important;color:var(--acc)!important;padding:6px 8px!important;border:1px solid var(--line)!important;border-radius:12px}
+.lbe{padding:14px 0 12px;border-bottom:1px solid var(--line);transition:background 1s}
+.lbe.lbhi{background:rgba(255,240,200,.08)}
+.lbeh{display:flex;align-items:baseline;gap:10px}
+.lbe h5{flex:1;margin:0;font:400 19px/1.25 "BkText",Georgia,serif;color:var(--ink)}.lbe h5 i{font-style:normal;margin-right:8px;opacity:.75}
+.lbtag{font:700 8.5px/1 "BkText",Georgia,serif;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.lbe.mine .lbtag{color:var(--acc)}
+.lbbm{font-size:17px!important;color:var(--dim)!important;padding:2px 4px!important}.lbbm.on{color:var(--acc)!important}
+.lbbody{font:400 15.5px/1.55 "BkText",Georgia,serif;color:var(--ink);opacity:.92;min-height:6px}
+.lbbody p{margin:8px 0}.lbsub{color:var(--dim);font-style:italic}
+.lbf{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0;font-size:14px}.lbf dt{color:var(--dim);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding-top:3px}.lbf dd{margin:0}
+.lbsteps{margin:8px 0;padding-left:20px;font-size:14.5px}.lbsteps li{margin:3px 0}
+.lblinks{margin:10px 0 4px}.lbln{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}.lbln span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-right:4px}
+.lbln button,.lbchips button{font:400 13px "BkText",Georgia,serif!important;color:var(--ink)!important;padding:4px 10px!important;border:1px solid var(--line)!important;border-radius:12px}
+.lbfull{margin-top:8px;font:400 12px "BkText",Georgia,serif!important;color:var(--acc)!important;text-decoration:underline;text-underline-offset:3px}
+.lbsig{display:flex!important;align-items:center;gap:12px;text-align:left;color:var(--ink)!important;font:400 14px/1.4 "BkText",Georgia,serif!important;margin-top:6px}
+.lbsigil{display:flex;align-items:center;gap:10px;margin:8px 0;color:var(--ink)}
+.lbimg{display:block;max-width:100%;border-radius:4px;margin:10px 0}
+.lbnote{margin:10px 0 4px;padding:10px 12px;border-left:2px solid var(--acc);font:italic 400 14.5px/1.5 "BkText",Georgia,serif;color:var(--ink)}.lbnote span{display:block;font:700 9px "BkText",serif;font-style:normal;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
+.lbsrc{margin-top:10px;font-size:13px;color:var(--dim)}.lbsrc span{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:3px}.lbsrc a{color:var(--acc);word-break:break-all}
+.lbacts{display:flex;gap:6px;margin-top:6px;justify-content:flex-end}.lbacts button{font-size:11px!important;padding:4px 8px!important;opacity:.75}
+.lbempty{color:var(--dim);font-style:italic;font-size:14.5px;margin:12px 0}
+.lbadd{display:block;margin:12px auto 0;font:400 13px "BkText",Georgia,serif!important;color:var(--acc)!important;padding:8px 16px!important;border:1px dashed var(--line)!important;border-radius:16px}
+.lbaddch{margin-top:20px}
+.lbend{text-align:center;color:var(--dim);margin:30px 0 10px;letter-spacing:.2em;font-size:12px}
+.lbcont{display:block;margin:18px auto 0;font:400 12px "BkText",Georgia,serif!important;letter-spacing:.2em;text-transform:uppercase;color:var(--acc)!important;padding:9px 18px!important;border:1px solid var(--line)!important;border-radius:18px}
+/* ---- sheets ---- */
+#lbsheet{position:absolute;inset:0;z-index:30;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s}
+#lbsheet.on{opacity:1;pointer-events:auto}
+.lbsh{position:absolute;left:0;right:0;bottom:0;max-height:86%;overflow:auto;-webkit-overflow-scrolling:touch;padding:16px 20px calc(env(safe-area-inset-bottom) + 24px);background:#16131c;color:#ece6f2;border-radius:18px 18px 0 0;border-top:1px solid rgba(255,255,255,.12);transform:translateY(30px);transition:transform .35s cubic-bezier(.2,.8,.2,1);font-family:"BkText",Georgia,serif;text-align:left}
+#lbsheet.on .lbsh{transform:none}
+.lbsh-h{display:flex;align-items:center;margin-bottom:10px}.lbsh-h b{flex:1;font-weight:400;font-size:19px;letter-spacing:.2em;text-transform:uppercase}.lbsh-h button{color:#c9b8e8!important;font-size:14px!important}
+.lbsh-g{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#a99cc0;margin:12px 0 4px}
+.lbsh-c{display:flex!important;gap:10px;width:100%;text-align:left;font-size:17px!important;padding:12px 0 6px!important;border-top:1px solid rgba(255,255,255,.1)!important;color:#f3eefa!important}.lbsh-c em{font-style:normal;font-size:12px;color:#a99cc0;min-width:24px}
+.lbsh-e{display:block;width:100%;text-align:left;font-size:15px!important;padding:6px 0 6px 34px!important;color:#d6cde6!important}.lbsh-e small{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#c9b8e8;margin-left:6px}
+.lbsh label{display:block;margin:12px 0 0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a99cc0}.lbsh label small{text-transform:none;letter-spacing:0;font-size:12px;opacity:.8}
+.lbsh input:not([type=file]),.lbsh textarea,.lbsh select{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px 12px;font:400 16px "BkText",Georgia,serif;color:#f3eefa;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:10px}
+.lbsh input[type=file]{display:block;margin-top:6px;color:#d6cde6;font-size:14px}
+#lbimp img{max-width:120px;border-radius:6px;margin:8px 0;display:block}#lbimp button{color:#c9b8e8!important;font-size:13px!important}
+.lbseg{display:flex;gap:6px;margin-top:12px}.lbseg button{flex:1;padding:9px!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:10px;color:#d6cde6!important;font-size:14px!important}.lbseg button.on{background:rgba(200,184,232,.2)!important;color:#fff!important}
+.lbchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.lbchips button{color:#f3eefa!important;border-color:rgba(255,255,255,.18)!important}.lbchips small{opacity:.6;font-size:11px}
+.lbrow{display:flex;gap:10px;margin-top:18px}.lbrow button{flex:1;padding:12px!important;border-radius:12px;border:1px solid rgba(255,255,255,.18)!important;color:#ece6f2!important;font-size:15px!important}.lbrow .lbpri{background:#c9b8e8!important;color:#16131c!important;border:0!important}
+.lbhelp{margin:0 0 8px;font-size:13.5px;color:#a99cc0}
+#bktoast{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 100px);transform:translateX(-50%);z-index:40;background:#2a2433;color:#f3eefa;padding:10px 16px;border-radius:14px;font:400 14px "BkText",Georgia,serif;opacity:0;transition:opacity .3s;pointer-events:none}#bktoast.on{opacity:1}
 </style>
 <div id="bok" aria-label="The Grimoire">
  <div class="bkv" id="bkhall"></div>
@@ -3850,12 +3908,11 @@ function bkInsightOff(){const w=bk$('bkins');clearTimeout(bkInsight.t);w.classLi
 /* --- Insight: search titles, chapters, entries and the existing grimoire text --- */
 function bkSeek(raw){const q=raw.trim().toLowerCase(),res=bk$('bkres'),books=[...document.querySelectorAll('#bkshelf .bkbook')],names=[...document.querySelectorAll('#bkshelf .bknames span')],th=bk$('bkthreads');
  if(!q){books.forEach(b=>b.classList.remove('lit','dim'));names.forEach(n=>n.classList.remove('dim'));th.innerHTML='';res.innerHTML='';return}
- const hits=[];const lit=new Set();
- BK_VOLS.forEach(v=>{if((v.name+' '+v.inst+' '+v.motto+' '+v.verb).toLowerCase().includes(q)){lit.add(v.id);hits.push({t:v.name,s:v.inst,go:()=>bkOpenVol(v.id)})}
-  v.ch.forEach((c,i)=>{const L=c[2]&&c[2].loc?BK_LOC[c[2].loc].sigs.map(id=>{const s=BK_SIGM[id],r=BK_RUNE[id];return {n:s?s.name:r[0],d:s?s.mean:''}}):[];if(c[0].toLowerCase().includes(q)){lit.add(v.id);hits.push({t:c[0],s:v.name,go:()=>bkOpenCh(v.id,i)})}
-   L.forEach(e=>{if(e.n&&(e.n+' '+e.d).toLowerCase().includes(q)){lit.add(v.id);hits.push({t:e.n,s:v.name+' › '+c[0],go:()=>bkOpenCh(v.id,i)})}})})});
- try{const R=spRef();spSearchIx().filter(x=>x.t.includes(q)).slice(0,40).forEach(x=>{const e=R[x.id];if(!e)return;const vol=BK_TYPEVOL[e.type];if(vol)lit.add(vol);
-  const sec=(SP_SECTIONS.find(s=>s[0]===e.type)||[])[1]||'';hits.push({t:e.name,s:(vol?BK_VOLS.find(v=>v.id===vol).name+' › ':'')+sec,go:()=>spOpen({v:'entry',id:e.id}),rank:e.name.toLowerCase().startsWith(q)?0:1})})}catch(e){}
+ const hits=[];const lit=new Set();const got=new Set();
+ libIndex().forEach(x=>{if(!(x.t.toLowerCase().includes(q)||(x.txt||'').includes(q)))return;lit.add(x.book);if(x.id)got.add(x.id);const rank=x.t.toLowerCase().startsWith(q)?0:x.t.toLowerCase().includes(q)?1:2;
+  hits.push({t:x.t,s:x.s,rank,go:()=>x.kind==='book'?bkOpenVol(x.book):x.id?bkReader(x.book,{entry:x.id}):bkReader(x.book,{ch:x.ch})})});
+ try{const R=spRef();spSearchIx().filter(x=>x.t.includes(q)).slice(0,40).forEach(x=>{const e=R[x.id];if(!e||got.has(e.id))return;const vol=BK_TYPEVOL[e.type];if(vol)lit.add(vol);
+  const sec=(SP_SECTIONS.find(s=>s[0]===e.type)||[])[1]||'';hits.push({t:e.name,s:(vol?BK_VOLS.find(v=>v.id===vol).name+' · ':'')+sec,go:()=>spOpen({v:'entry',id:e.id}),rank:e.name.toLowerCase().startsWith(q)?0:1})})}catch(e){}
  hits.sort((a,b)=>(a.rank||0)-(b.rank||0));
  books.forEach(b=>{const on=lit.has(b.dataset.vol);b.classList.toggle('lit',on);b.classList.toggle('dim',!on)});names.forEach(n=>n.classList.toggle('dim',!lit.has(n.dataset.vol)));
  const sh=bk$('bkshelf').getBoundingClientRect(),eye=bk$(bk$('bkins').classList.contains('has')?'bkqt':'bkeye').getBoundingClientRect();th.setAttribute('viewBox','0 0 '+sh.width+' '+sh.height);
@@ -4068,28 +4125,18 @@ function bkOpenVol(id){const v=BK_VOLS.find(x=>x.id===id),el=bk$('bkvol');BKS.v=
  el.innerHTML='<button class="bkback" id="bkback" aria-label="Return to the Grimoire">'+bkRet()+'</button>'
  +'<div class="bkin"><div class="bkcor t">'+bkCorner(id)+'</div><div class="bkcor b">'+bkCorner(id)+'</div><div class="bkmarg l">'+bkMargin(id)+'</div><div class="bkmarg r">'+bkMargin(id)+'</div><div class="bkmom" style="color:var(--ink)">Momentum</div><h3>'+v.name+'</h3><div class="bkinst">'+v.inst+'</div>'
  +'<div class="bkstage">'+BK_INST[id]()+'</div><div class="bkmotto">'+v.motto+'</div><div class="bkread">'+BK_READ[id]+'</div>'
- +'<div class="bkcont">CONTENTS</div><div class="bktoc">'+v.ch.map((c,i)=>'<button data-i="'+i+'" style="--d:'+i+'"><em>'+BK_ROM(i+1)+'.</em><b>'+bkE(c[0])+'</b><i></i><span>'+c[1]+'</span></button>').join('')+'</div>'
+ +'<div class="bkcont">CONTENTS</div><div class="bktoc">'+libChapters(id).map((c,i)=>{const f=v.ch.find(x=>x[0]===c.title);return '<button data-i="'+i+'" style="--d:'+i+'"><em>'+BK_ROM(i+1)+'.</em><b>'+bkE(c.title)+'</b><i></i><span>'+(f?f[1]:'')+'</span></button>'}).join('')+'</div>'+(libLoad().pos[id]?'<button class="lbcont" id="lbcont">Continue reading</button>':'')
  +'<div class="bkfol">— i —</div></div>';
- bk$('bkback').onclick=bkHallShow;el.querySelectorAll('.bktoc button').forEach(b=>b.onclick=()=>{bkBuzz(6);bkOpenCh(id,+b.dataset.i)});
+ bk$('bkback').onclick=bkHallShow;el.querySelectorAll('.bktoc button').forEach(b=>b.onclick=()=>{bkBuzz(6);bkOpenCh(id,+b.dataset.i)});if(bk$('lbcont'))bk$('lbcont').onclick=()=>{bkBuzz(6);bkReader(id)};
  bkWire(id,el);bkFlip(el)}
 function bkFlip(el){bk$('bkhall').classList.add('off');el.classList.remove('off');el.scrollTop=0;if(!bkRM()&&el.animate)el.animate([{opacity:0,transform:'scale(.97)'},{opacity:1,transform:'none'}],{duration:520,easing:'cubic-bezier(.2,.8,.2,1)'})}
 function bkHallShow(){bk$('bkvol').classList.add('off');bk$('bkhall').classList.remove('off');BKS.v=null}
 
 /* --- chapter page --- */
-function bkOpenCh(id,i){const v=BK_VOLS.find(x=>x.id===id),c=v.ch[i],ln=c[2]||{};
- if(ln.sp){spOpen({v:'section',s:ln.sp});return}
- const el=bk$('bkvol');if(BKS.v!==id){BKS.v=id;el.className='bkv bkvol v-'+id}BKS.ch=i;
- let body='';
- if(ln.loc){const L=BK_LOC[ln.loc];body=(L.intro?'<p class="bknote" style="margin-top:22px">'+bkE(L.intro)+'</p>':'')+'<div class="bkents">'+L.sigs.map(sid=>{const s=BK_SIGM[sid],r=BK_RUNE[sid];return '<button class="bksg" data-s="'+sid+'">'+bkSigArt(sid,34)+'<span><b>'+bkE(s?s.name:r[0])+'</b><small>'+bkE(s?s.mean:(r[1]==='realm'?'Realm rune':'Creature class rune'))+'</small></span></button>'}).join('')+'</div>'+(L.after==='laws'?'<div class="bklaws"><h5>The Laws</h5><ol>'+BK_LAWS.map(l=>'<li>'+bkE(l)+'</li>').join('')+'</ol></div>':'')}
- else if(ln.spv)body='<p class="bknote">These dates live in your calendar, beside the days the Almanac already knows.</p><button class="bkgo" id="bkgo">'+bkE(ln.go||'Open')+'</button>';
- else body='<p class="bknote">This chapter has not been written yet.</p>';
- el.innerHTML='<button class="bkback" id="bkback">'+bkRet()+'<span>'+v.name+'</span></button>'
- +'<div class="bkin bkch"><div class="bkcor t">'+bkCorner(id)+'</div><div class="bkcor b">'+bkCorner(id)+'</div><div class="bkmarg l">'+bkMargin(id)+'</div><div class="bkmarg r">'+bkMargin(id)+'</div><div class="bkmom" style="color:var(--ink)">'+v.name+'</div><h4>'+bkE(c[0])+'</h4><div class="bkinst">Chapter '+BK_ROM(i+1)+'</div>'+body+'<div class="bkfol" style="margin-top:44px">— '+c[1]+' —</div></div>';
- bk$('bkback').onclick=()=>bkOpenVol(id);if(bk$('bkgo'))bk$('bkgo').onclick=()=>spOpen(ln.spv);el.querySelectorAll('.bksg').forEach(b=>b.onclick=()=>{bkBuzz(6);bkOpenSig(b.dataset.s,id,i)});
- bkFlip(el)}
+function bkOpenCh(id,i){const c=i>=0?libChapters(id)[i]:null;bkReader(id,c?{ch:c.id}:null)}
 function bkOpenSig(sid,vid,ci){const s=BK_SIGM[sid],r=BK_RUNE[sid],v=BK_VOLS.find(x=>x.id===vid),el=bk$('bkvol');BKS.v=vid;el.className='bkv bkvol v-'+vid;const name=s?s.name:r[0],fam=s?BK_FAM[s.fam]:BK_FAM.runic,mean=s?s.mean:(r[1]==='realm'?'A realm rune: the downward V at the top marks the realm a creature belongs to.':'A creature class rune: the spine is the body; its branches show limbs, wings or fins.');
  const rel=s?BK_SIG.filter(o=>o.id!==s.id&&o.forms.includes(s.id)).map(o=>o.id):[];
- el.innerHTML='<button class="bkback" id="bkback">'+bkRet()+'<span>'+bkE(v.ch[ci][0])+'</span></button><div class="bkin bkch bksigp"><div class="bkcor t">'+bkCorner(vid)+'</div><div class="bkmarg l">'+bkMargin(vid)+'</div><div class="bkmarg r">'+bkMargin(vid)+'</div><div class="bkmom" style="color:var(--ink)">'+bkE(fam)+'</div>'+bkSigArt(sid,120,s?1:1)+'<h4>'+bkE(name)+'</h4>'
+ el.innerHTML='<button class="bkback" id="bkback">'+bkRet()+'<span>'+bkE(ci>=0&&v.ch[ci]?v.ch[ci][0]:v.name)+'</span></button><div class="bkin bkch bksigp"><div class="bkcor t">'+bkCorner(vid)+'</div><div class="bkmarg l">'+bkMargin(vid)+'</div><div class="bkmarg r">'+bkMargin(vid)+'</div><div class="bkmom" style="color:var(--ink)">'+bkE(fam)+'</div>'+bkSigArt(sid,120,s?1:1)+'<h4>'+bkE(name)+'</h4>'
   +'<dl><dt>Meaning</dt><dd>'+bkE(mean)+'</dd>'+(s&&s.forms.length?'<dt>Constructed from</dt><dd><div class="bkchips">'+[...new Set(s.forms)].map(f=>'<button data-s="'+f+'">'+bkSigArt(f,16)+bkE(BK_SIGM[f].name)+'</button>').join('')+'</div></dd>':'')+(rel.length?'<dt>Sigils built from it</dt><dd><div class="bkchips">'+rel.map(f=>'<button data-s="'+f+'">'+bkSigArt(f,16)+bkE(BK_SIGM[f].name)+'</button>').join('')+'</div></dd>':'')+'<dt>Personal associations</dt><dd style="color:var(--dim)">None yet.</dd><dt>Registered</dt><dd>'+(s?s.made:'Approved Therion rune')+'</dd></dl></div>';
  bk$('bkback').onclick=()=>bkOpenCh(vid,ci);el.querySelectorAll('.bkchips button').forEach(b=>b.onclick=()=>{bkBuzz(4);bkOpenSig(b.dataset.s,vid,ci)});bkFlip(el)}
 
@@ -4103,6 +4150,134 @@ function bkDust(){const h=bk$('bkhall');let c=bk$('bkdust');if(!c){c=document.cr
   x.clearRect(0,0,W,H);for(const p of P){p.y-=p.v;p.p+=.01;p.x+=Math.sin(p.p)*.15;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}
    const d=Math.hypot(p.x-W/2,p.y-H*.45)/(W*.9),al=p.a*Math.max(0,1-d);x.fillStyle='rgba(236,206,150,'+al.toFixed(3)+')';x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill()}
   bkDust.f=requestAnimationFrame(step)};step();addEventListener('resize',size)}
+
+/* ===== The Library: universal book mechanics =====
+   One reusable system for every book. Reference entries come from the built-in knowledge (spRef) and the Lexicon registry;
+   personal chapters, entries, notes, bookmarks, order and reading positions are saved in localStorage key 'library'. */
+const LIB={d:null,edit:false,book:null,io:null};
+function libLoad(){if(LIB.d)return LIB.d;let d=null;try{d=JSON.parse(store('library')||'null')}catch(e){}LIB.d=Object.assign({ch:{},ent:{},order:{},hide:{},notes:{},bm:[],pos:{}},d||{});return LIB.d}
+function libSave(){try{store('library',JSON.stringify(LIB.d));return true}catch(e){bkToast('Could not save: storage is full. Try a smaller image.');return false}}
+function bkToast(t){let n=bk$('bktoast');if(!n){n=document.createElement('div');n.id='bktoast';bk$('bok').appendChild(n)}n.textContent=t;n.classList.add('on');clearTimeout(bkToast.t);bkToast.t=setTimeout(()=>n.classList.remove('on'),2600)}
+const libSlug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const libUid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+/* chapters of a book: base chapters from BK_VOLS (with their links), plus personal ones, in the saved order */
+function libChapters(book){const d=libLoad(),v=BK_VOLS.find(x=>x.id===book),base=v.ch.map(c=>({id:book+':'+libSlug(c[0]),title:c[0],base:1,ln:c[2]||{}}));
+ const saved=d.ch[book];if(!saved)return base;
+ return saved.map(s=>{const b=base.find(x=>x.id===s.id);return b?Object.assign({},b,{title:s.title||b.title}):{id:s.id,title:s.title,base:0,ln:{}}}).concat(base.filter(b=>!saved.find(s=>s.id===b.id)))}
+function libSetChapters(book,list){libLoad().ch[book]=list.map(c=>({id:c.id,title:c.title}));libSave()}
+/* entries of a chapter */
+function libRefEntries(ch){const ln=ch.ln||{};if(ln.sp){try{return Object.values(spRef()).filter(e=>e.type===ln.sp).map(e=>({id:e.id,title:e.name,ref:e,kind:'ref'}))}catch(e){return []}}
+ if(ln.loc){const L=BK_LOC[ln.loc];return L.sigs.map(s=>{const g=BK_SIGM[s],r=BK_RUNE[s];return {id:'sig:'+s,title:g?g.name:r[0],sig:s,kind:'ref'}})}return []}
+function libEntries(ch){const d=libLoad();const all=libRefEntries(ch).concat(Object.values(d.ent).filter(e=>e.ch===ch.id).map(e=>({id:e.id,title:e.title,user:e,kind:e.kind||'note'})));
+ const ord=d.order[ch.id]||[];all.sort((a,b)=>{const ia=ord.indexOf(a.id),ib=ord.indexOf(b.id);return (ia<0?1e4+all.indexOf(a):ia)-(ib<0?1e4+all.indexOf(b):ib)});
+ return all.filter(e=>!d.hide[e.id])}
+/* where does a piece of knowledge live? */
+function libLocate(id){const d=libLoad();if(d.ent[id]){const e=d.ent[id];return {book:e.book,ch:e.ch,id}}
+ for(const v of BK_VOLS)for(const c of libChapters(v.id))if(libRefEntries(c).some(e=>e.id===id))return {book:v.id,ch:c.id,id};return null}
+/* the whole Library as one searchable list (Insight, and Rodger through window.MomentumLibrary) */
+function libIndex(){const out=[],d=libLoad();BK_VOLS.forEach(v=>{out.push({t:v.name,s:v.inst,book:v.id,kind:'book'});libChapters(v.id).forEach(c=>{out.push({t:c.title,s:v.name+' · Chapter',book:v.id,ch:c.id,kind:'chapter'});
+ libEntries(c).forEach(e=>{const r=e.ref,u=e.user;const txt=[e.title,r&&(r.sub||r.text||r.myth||r.sym||''),r&&r.uses&&Object.values(r.uses).join(' '),r&&r.mean&&Object.values(r.mean).join(' '),u&&u.text,u&&(u.fields||[]).map(f=>f.join(' ')).join(' '),d.notes[e.id]].filter(Boolean).join(' ');
+  out.push({t:e.title,s:v.name+' · '+c.title,book:v.id,ch:c.id,id:e.id,kind:e.kind,txt:txt.toLowerCase()})})})});return out}
+window.MomentumLibrary={search:q=>{q=String(q||'').toLowerCase().trim();return q?libIndex().filter(x=>x.t.toLowerCase().includes(q)||(x.txt||'').includes(q)):[]},
+ get:id=>{const L=libLocate(id);if(!L)return null;const d=libLoad(),u=d.ent[id];let r=null;try{r=spRef()[id]}catch(e){}return Object.assign({id,book:L.book,chapter:L.ch,note:d.notes[id]||null,bookmarked:d.bm.includes(id)},u?{personal:u}:{reference:r})},
+ books:()=>BK_VOLS.map(v=>({id:v.id,name:v.name,chapters:libChapters(v.id).map(c=>({id:c.id,title:c.title,entries:libEntries(c).map(e=>({id:e.id,title:e.title,kind:e.kind}))}))}))};
+/* one renderer for any reference record */
+const LIB_FIELDS=[['culture','Culture'],['day','Day'],['el','Element'],['metal','Metal'],['colours','Colours'],['dir','Direction'],['chakra','Chakra'],['number','Number'],['sym','Symbols'],['trad','Tradition'],['need','You will need']];
+function libRefBody(e){const r=e.ref;if(e.sig){const s=BK_SIGM[e.sig];return '<button class="lbsig" data-s="'+e.sig+'">'+bkSigArt(e.sig,42)+'<span>'+bkE(s?s.mean:(BK_RUNE[e.sig][1]==='realm'?'Realm rune':'Creature class rune'))+'</span></button>'}
+ if(!r)return '';let h='';if(r.sub&&r.sub!==r.text)h+='<p class="lbsub">'+bkE(r.sub)+'</p>';const txt=r.text||r.myth;if(txt)h+='<p>'+bkE(txt)+'</p>';
+ const f=LIB_FIELDS.filter(([k])=>r[k]&&typeof r[k]!=='object').map(([k,l])=>'<dt>'+l+'</dt><dd>'+bkE(Array.isArray(r[k])?r[k].join(', '):r[k])+'</dd>');
+ ['uses','mean'].forEach(k=>{if(r[k]&&typeof r[k]==='object')Object.entries(r[k]).forEach(([a,b])=>f.push('<dt>'+bkE(a)+'</dt><dd>'+bkE(b)+'</dd>'))});
+ if(f.length)h+='<dl class="lbf">'+f.join('')+'</dl>';
+ if(Array.isArray(r.steps)&&r.steps.length)h+='<ol class="lbsteps">'+r.steps.map(s=>'<li>'+bkE(s)+'</li>').join('')+'</ol>';
+ if(Array.isArray(r.acts)&&r.acts.length)h+='<ul class="lbsteps">'+r.acts.map(s=>'<li>'+bkE(s)+'</li>').join('')+'</ul>';
+ const R=(()=>{try{return spRef()}catch(e){return {}}})(),links=Object.entries(r.links||{}).map(([g,ids])=>'<div class="lbln"><span>'+bkE(g)+'</span>'+ids.slice(0,12).map(id=>R[id]?'<button data-go="'+bkE(id)+'">'+bkE(R[id].name)+'</button>':'').join('')+'</div>').join('');
+ if(links)h+='<div class="lblinks">'+links+'</div>';
+ h+='<button class="lbfull" data-full="'+bkE(r.id)+'">Open the full page</button>';return h}
+function libUserBody(u){let h='';if(u.img)h+='<img class="lbimg" src="'+u.img+'" alt="">';if(u.sigil&&BK_SIGM[u.sigil])h+='<div class="lbsigil">'+bkSigArt(u.sigil,46)+'<span>'+bkE(BK_SIGM[u.sigil].name)+'</span></div>';
+ if(u.text)h+=u.text.split(/\n{2,}/).map(p=>'<p>'+bkE(p).replace(/\n/g,'<br>')+'</p>').join('');
+ if((u.fields||[]).length)h+='<dl class="lbf">'+u.fields.map(([k,v])=>'<dt>'+bkE(k)+'</dt><dd>'+bkE(v)+'</dd>').join('')+'</dl>';
+ if((u.links||[]).length)h+='<div class="lblinks"><div class="lbln"><span>Linked</span>'+u.links.map(id=>{const x=libIndex().find(z=>z.id===id);return x?'<button data-go="'+bkE(id)+'">'+bkE(x.t)+'</button>':''}).join('')+'</div></div>';
+ if((u.src||[]).length)h+='<div class="lbsrc"><span>Sources</span>'+u.src.map(s=>/^https?:\/\//.test(s)?'<a href="'+bkE(s)+'" target="_blank" rel="noopener">'+bkE(s)+'</a>':'<div>'+bkE(s)+'</div>').join('')+'</div>';return h}
+/* ---------- the reader: one continuous scroll through every chapter ---------- */
+function bkReader(book,to){const v=BK_VOLS.find(x=>x.id===book),el=bk$('bkvol'),d=libLoad();LIB.book=book;BKS.v=book;el.className='bkv bkvol bkrdr v-'+book;
+ const chs=libChapters(book);let h='<div class="lbbar"><button class="bkback" id="bkback" aria-label="Return to the book cover">'+bkRet()+'</button><b>'+bkE(v.name)+'</b><button class="lbbtn" id="lbidx">Index</button><button class="lbbtn'+(LIB.edit?' on':'')+'" id="lbedit">'+(LIB.edit?'Done':'Edit')+'</button></div><div class="bkin lbin">';
+ chs.forEach((c,ci)=>{const E=libEntries(c);h+='<section class="lbch" id="lb-'+bkE(c.id)+'" data-ch="'+bkE(c.id)+'"><div class="lbchh"><em>'+BK_ROM(ci+1)+'</em>'+(LIB.edit?'<input class="lbct" value="'+bkE(c.title)+'" data-ch="'+bkE(c.id)+'"><span class="lbtools"><button data-cmv="-1">↑</button><button data-cmv="1">↓</button>'+(c.base?'':'<button data-cdel>Delete</button>')+'</span>':'<h4>'+bkE(c.title)+'</h4>')+'</div>';
+  if(c.ln&&c.ln.spv)h+='<p class="bknote">These dates live in your calendar, beside the days the Almanac already knows.</p><button class="bkgo lbspv" data-spv="'+ci+'">'+bkE(c.ln.go||'Open')+'</button>';
+  if(!E.length&&!(c.ln&&c.ln.spv))h+='<p class="lbempty">Nothing written here yet.</p>';
+  E.forEach(e=>{const bm=d.bm.includes(e.id),note=d.notes[e.id];h+='<article class="lbe'+(e.kind==='note'?' mine':'')+'" id="lbe-'+bkE(e.id)+'" data-e="'+bkE(e.id)+'"><div class="lbeh"><h5>'+(e.ref&&e.ref.glyph?'<i>'+bkE(e.ref.glyph)+'</i>':'')+bkE(e.title)+'</h5><span class="lbtag">'+(e.kind==='note'?'Personal':'Reference')+'</span><button class="lbbm'+(bm?' on':'')+'" data-bm aria-label="Bookmark">'+(bm?'★':'☆')+'</button></div>'
+   +'<div class="lbbody" data-lazy="1"></div>'+(note?'<div class="lbnote"><span>My note</span>'+bkE(note).replace(/\n/g,'<br>')+'</div>':'')
+   +'<div class="lbacts">'+(e.user?'<button data-ed>Edit</button>':'<button data-note>'+(note?'Edit note':'Add note')+'</button>')+(LIB.edit?'<button data-emv="-1">↑</button><button data-emv="1">↓</button><button data-hide>'+(e.user?'Delete':'Remove')+'</button>':'')+'</div></article>'});
+  h+='<button class="lbadd" data-add="'+bkE(c.id)+'">+ Add an entry</button></section>'});
+ const hidden=Object.keys(d.hide).filter(id=>chs.some(c=>libRefEntries(c).some(e=>e.id===id)));
+ if(LIB.edit)h+='<button class="lbadd lbaddch" id="lbaddch">+ Add a chapter</button>'+(hidden.length?'<button class="lbadd" id="lbrest">Restore '+hidden.length+' removed reference '+(hidden.length>1?'entries':'entry')+'</button>':'');
+ el.innerHTML=h+'<div class="lbend">— '+bkE(v.name)+' —</div></div>';
+ libWire(el,book);el.scrollTop=0;bkFlip(el);
+ requestAnimationFrame(()=>{const p=to||d.pos[book];let t=null;if(p&&p.entry)t=bk$('lbe-'+p.entry);if(!t&&p&&p.ch)t=bk$('lb-'+p.ch);
+  if(t){libFill(t.closest('article')||t);el.scrollTop=Math.max(0,t.offsetTop-64+(p&&p.off&&!to?p.off:0));if(to&&to.entry){t.classList.add('lbhi');setTimeout(()=>t.classList.remove('lbhi'),2200)}}})}
+function libFill(a){if(!a||!a.dataset||!a.dataset.e)return;const b=a.querySelector('.lbbody');if(!b||!b.dataset.lazy)return;b.removeAttribute('data-lazy');const d=libLoad(),id=a.dataset.e;
+ if(d.ent[id])b.innerHTML=libUserBody(d.ent[id]);else{const c=libChapters(LIB.book).find(c=>c.id===a.closest('section').dataset.ch),e=c&&libRefEntries(c).find(x=>x.id===id);b.innerHTML=e?libRefBody(e):''}}
+function libWire(el,book){const d=libLoad();
+ bk$('bkback').onclick=()=>{LIB.edit=false;bkOpenVol(book)};bk$('lbidx').onclick=()=>libIndexSheet(book);bk$('lbedit').onclick=()=>{LIB.edit=!LIB.edit;libRefresh()};
+ if(LIB.io)LIB.io.disconnect();LIB.io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)libFill(x.target)}),{root:el,rootMargin:'900px 0px'});el.querySelectorAll('article.lbe').forEach(a=>LIB.io.observe(a));
+ el.onscroll=()=>{clearTimeout(libWire.t);libWire.t=setTimeout(()=>{const top=el.scrollTop+70;let best=null;el.querySelectorAll('article.lbe,section.lbch').forEach(n=>{if(n.offsetTop<=top)best=n});
+  if(best){d.pos[book]=best.dataset.e?{entry:best.dataset.e,off:top-best.offsetTop-6}:{ch:best.dataset.ch,off:top-best.offsetTop-6};libSave()}},250)};
+ el.onclick=e=>{const t=e.target.closest('button,a');if(!t)return;const art=t.closest('article'),sec=t.closest('section'),id=art&&art.dataset.e,chid=sec&&sec.dataset.ch;
+  if(t.dataset.go){const L=libLocate(t.dataset.go);bkBuzz(6);if(L)bkReader(L.book,{entry:t.dataset.go});else spOpen({v:'entry',id:t.dataset.go});return}
+  if(t.dataset.full){spOpen({v:'entry',id:t.dataset.full});return}
+  if(t.classList.contains('lbsig')){bkOpenSig(t.dataset.s,book,-1);return}
+  if(t.dataset.spv!==undefined){const c=libChapters(book)[+t.dataset.spv];spOpen(c.ln.spv);return}
+  if(t.hasAttribute('data-bm')){const i=d.bm.indexOf(id);i<0?d.bm.push(id):d.bm.splice(i,1);libSave();t.classList.toggle('on',i<0);t.textContent=i<0?'★':'☆';bkBuzz(6);return}
+  if(t.hasAttribute('data-note')){libNoteSheet(id);return}
+  if(t.hasAttribute('data-ed')){libEditor(book,chid,id);return}
+  if(t.dataset.add){libEditor(book,t.dataset.add,null);return}
+  if(t.hasAttribute('data-hide')){if(d.ent[id]){if(!confirm('Delete "'+d.ent[id].title+'"? This cannot be undone.'))return;delete d.ent[id]}else d.hide[id]=1;libSave();libRefresh();return}
+  if(t.dataset.emv){const c=libChapters(book).find(c=>c.id===chid),ids=libEntries(c).map(e=>e.id),i=ids.indexOf(id),j=i+(+t.dataset.emv);if(j<0||j>=ids.length)return;[ids[i],ids[j]]=[ids[j],ids[i]];d.order[chid]=ids;libSave();libRefresh(id);return}
+  if(t.dataset.cmv){const cs=libChapters(book),i=cs.findIndex(c=>c.id===chid),j=i+(+t.dataset.cmv);if(j<0||j>=cs.length)return;[cs[i],cs[j]]=[cs[j],cs[i]];libSetChapters(book,cs);libRefresh(null,chid);return}
+  if(t.hasAttribute('data-cdel')){const cs=libChapters(book),c=cs.find(c=>c.id===chid),n=libEntries(c).length;if(!confirm('Delete the chapter "'+c.title+'"'+(n?' and its '+n+' entries':'')+'? This cannot be undone.'))return;Object.values(d.ent).forEach(e=>{if(e.ch===chid)delete d.ent[e.id]});libSetChapters(book,cs.filter(x=>x.id!==chid));libRefresh();return}
+  if(t.id==='lbaddch'){const cs=libChapters(book);cs.push({id:book+':'+libUid('c'),title:'New chapter',base:0});libSetChapters(book,cs);libRefresh(null,cs[cs.length-1].id);return}
+  if(t.id==='lbrest'){libChapters(book).forEach(c=>libRefEntries(c).forEach(e=>delete d.hide[e.id]));libSave();libRefresh();return}};
+ el.querySelectorAll('.lbct').forEach(i=>i.onchange=()=>{const cs=libChapters(book),c=cs.find(c=>c.id===i.dataset.ch);c.title=i.value.trim()||c.title;libSetChapters(book,cs)})}
+function libRefresh(entry,ch){const el=bk$('bkvol'),y=el.scrollTop;bkReader(LIB.book,entry?{entry}:ch?{ch}:null);if(!entry&&!ch)requestAnimationFrame(()=>el.scrollTop=y)}
+/* ---------- index: chapters and every entry, bookmarks first ---------- */
+function libIndexSheet(book){const d=libLoad(),chs=libChapters(book),bms=d.bm.map(id=>({id,L:libLocate(id)})).filter(x=>x.L&&x.L.book===book);
+ let h='<div class="lbsh-h"><b>Index</b><button data-x>Close</button></div>';
+ if(bms.length)h+='<div class="lbsh-g">Bookmarks</div>'+bms.map(x=>{const t=(libIndex().find(z=>z.id===x.id)||{}).t||x.id;return '<button class="lbsh-e" data-j="'+bkE(x.id)+'">★ '+bkE(t)+'</button>'}).join('');
+ chs.forEach((c,i)=>{h+='<button class="lbsh-c" data-jc="'+bkE(c.id)+'"><em>'+BK_ROM(i+1)+'.</em>'+bkE(c.title)+'</button>'+libEntries(c).map(e=>'<button class="lbsh-e" data-j="'+bkE(e.id)+'">'+bkE(e.title)+(e.kind==='note'?' <small>Personal</small>':'')+'</button>').join('')});
+ libSheet(h,s=>{s.onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.hasAttribute('data-x')){libSheet();return}libSheet();if(t.dataset.j)bkReader(book,{entry:t.dataset.j});else if(t.dataset.jc)bkReader(book,{ch:t.dataset.jc})}})}
+function libSheet(html,wire){let s=bk$('lbsheet');if(!html){if(s)s.classList.remove('on');return}if(!s){s=document.createElement('div');s.id='lbsheet';bk$('bok').appendChild(s)}s.className='v-'+(LIB.book||'');s.innerHTML='<div class="lbsh">'+html+'</div>';requestAnimationFrame(()=>s.classList.add('on'));s.onclick=null;wire&&wire(s.querySelector('.lbsh'));s.addEventListener('click',e=>{if(e.target===s)libSheet()},{once:true})}
+/* ---------- personal note on a reference entry ---------- */
+function libNoteSheet(id){const d=libLoad();libSheet('<div class="lbsh-h"><b>My note</b><button data-x>Close</button></div><p class="lbhelp">Kept separate from the reference text.</p><textarea id="lbnote" rows="6">'+bkE(d.notes[id]||'')+'</textarea><div class="lbrow"><button class="lbpri" data-s>Save</button>'+(d.notes[id]?'<button data-del>Remove note</button>':'')+'</div>',
+ s=>{s.onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.hasAttribute('data-x'))return libSheet();if(t.hasAttribute('data-del'))delete d.notes[id];else{const v=bk$('lbnote').value.trim();v?d.notes[id]=v:delete d.notes[id]}if(libSave()){libSheet();libRefresh(id)}}})}
+/* ---------- entry editor: text, image, sigil, fields, sources, links ---------- */
+function libEditor(book,chid,id){const d=libLoad(),u=id?Object.assign({},d.ent[id]):{id:libUid('e'),book,ch:chid,title:'',kind:'note',text:'',fields:[],src:[],links:[]};let img=u.img||'',links=(u.links||[]).slice();
+ const sig='<option value="">None</option>'+BK_SIG.map(s=>'<option value="'+s.id+'"'+(u.sigil===s.id?' selected':'')+'>'+bkE(s.name)+'</option>').join('');
+ const chs=libChapters(book).map(c=>'<option value="'+bkE(c.id)+'"'+(c.id===u.ch?' selected':'')+'>'+bkE(c.title)+'</option>').join('');
+ libSheet('<div class="lbsh-h"><b>'+(id?'Edit entry':'New entry')+'</b><button data-x>Close</button></div>'
+  +'<label>Title<input id="lbt" value="'+bkE(u.title)+'"></label>'
+  +'<div class="lbseg"><button data-k="note" class="'+(u.kind!=='ref'?'on':'')+'">Personal</button><button data-k="ref" class="'+(u.kind==='ref'?'on':'')+'">Reference</button></div>'
+  +'<label>Chapter<select id="lbch">'+chs+'</select></label>'
+  +'<label>Text<textarea id="lbtx" rows="6">'+bkE(u.text||'')+'</textarea></label>'
+  +'<label>Details <small>one per line, as Name: value</small><textarea id="lbfd" rows="3">'+bkE((u.fields||[]).map(f=>f.join(': ')).join('\n'))+'</textarea></label>'
+  +'<label>Image<input id="lbim" type="file" accept="image/*"></label><div id="lbimp">'+(img?'<img src="'+img+'"><button data-rmimg>Remove image</button>':'')+'</div>'
+  +'<label>Sigil<select id="lbsg">'+sig+'</select></label>'
+  +'<label>Sources <small>one per line</small><textarea id="lbsr" rows="2">'+bkE((u.src||[]).join('\n'))+'</textarea></label>'
+  +'<label>Link to other knowledge<input id="lblq" placeholder="Search the Library" autocomplete="off"></label><div id="lblr" class="lbchips"></div><div id="lbls" class="lbchips"></div>'
+  +'<div class="lbrow"><button class="lbpri" data-save>Save</button>'+(id?'<button data-del>Delete</button>':'')+'</div>',
+ s=>{let kind=u.kind==='ref'?'ref':'note';const drawLinks=()=>{bk$('lbls').innerHTML=links.map(l=>{const x=libIndex().find(z=>z.id===l);return '<button data-unl="'+bkE(l)+'">'+bkE(x?x.t:l)+' ×</button>'}).join('')};drawLinks();
+  bk$('lblq').oninput=()=>{const q=bk$('lblq').value.toLowerCase().trim();bk$('lblr').innerHTML=q?libIndex().filter(x=>x.id&&x.id!==u.id&&x.t.toLowerCase().includes(q)).slice(0,6).map(x=>'<button data-lnk="'+bkE(x.id)+'">+ '+bkE(x.t)+' <small>'+bkE(x.s)+'</small></button>').join(''):''};
+  bk$('lbim').onchange=()=>{const f=bk$('lbim').files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.78);bk$('lbimp').innerHTML='<img src="'+img+'"><button data-rmimg>Remove image</button>'};im.src=r.result};r.readAsDataURL(f)};
+  s.onclick=e=>{const t=e.target.closest('button');if(!t)return;
+   if(t.hasAttribute('data-x'))return libSheet();
+   if(t.dataset.k){kind=t.dataset.k;s.querySelectorAll('.lbseg button').forEach(b=>b.classList.toggle('on',b===t));return}
+   if(t.hasAttribute('data-rmimg')){img='';bk$('lbimp').innerHTML='';return}
+   if(t.dataset.lnk){if(!links.includes(t.dataset.lnk))links.push(t.dataset.lnk);bk$('lblq').value='';bk$('lblr').innerHTML='';drawLinks();return}
+   if(t.dataset.unl){links=links.filter(l=>l!==t.dataset.unl);drawLinks();return}
+   if(t.hasAttribute('data-del')){if(!confirm('Delete "'+u.title+'"? This cannot be undone.'))return;delete d.ent[u.id];libSave();libSheet();libRefresh();return}
+   if(t.hasAttribute('data-save')){const title=bk$('lbt').value.trim();if(!title){bk$('lbt').focus();return}
+    Object.assign(u,{title,kind,ch:bk$('lbch').value,text:bk$('lbtx').value.trim(),fields:bk$('lbfd').value.split('\n').map(l=>l.split(/:(.*)/s)).filter(p=>p[0].trim()&&p[1]).map(p=>[p[0].trim(),p[1].trim()]),
+     img,sigil:bk$('lbsg').value,src:bk$('lbsr').value.split('\n').map(x=>x.trim()).filter(Boolean),links,at:Date.now()});
+    d.ent[u.id]=u;if(libSave()){libSheet();libRefresh(u.id)}}}})}
+
 /* --- open / close --- */
 function bkPaper(){if(bkPaper.d)return bkPaper.d;try{const c=document.createElement('canvas');c.width=c.height=300;const x=c.getContext('2d'),im=x.createImageData(300,300),D=im.data;
  for(let i=0;i<D.length;i+=4){const v=128+(Math.random()-.5)*70;D[i]=D[i+1]=D[i+2]=v;D[i+3]=255}x.putImageData(im,0,0);
