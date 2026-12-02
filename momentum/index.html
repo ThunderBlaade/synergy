@@ -955,6 +955,19 @@ html.qaon,html.qaon body{overflow:hidden}
 .tspo{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 4px;border-bottom:1px solid rgba(214,182,128,.12);color:#d9b97f}.tspo b{display:block;font:400 17px "BkText",Georgia,serif;color:#e3d3b8}.tspo small{display:block;font:400 12px "BkText",Georgia,serif;color:#a8957a;margin-top:3px}.tspo.on b{color:#e6c995}
 .tcbig{width:130px;margin:8px auto 4px;color:#d9b97f}.tsrc{margin-top:16px!important;font-size:12px!important;color:#a8957a!important}
 @media (prefers-reduced-motion:reduce){#tar,.tshb{transition:none}}
+/* Tarot: reading intelligence and smooth picking */
+.tdet p+p{margin-top:8px}.tsym{color:#bfae92!important;font-size:14px!important}
+.twait{color:#a8957a!important;font-style:italic}.tpulse{animation:tpul 1.8s ease-in-out infinite}@keyframes tpul{0%,100%{opacity:.45}50%{opacity:1}}
+.tretry{color:#e6c995;text-decoration:underline;font:inherit;font-style:normal}
+.tai.tin{animation:tfin .5s ease both}@keyframes tfin{from{opacity:0}to{opacity:1}}
+.tslot.tnew .tcard,.tdet.tnew{animation:tnew .45s cubic-bezier(.2,.8,.2,1) both}@keyframes tnew{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
+#tarsh .tshb{height:auto}
+.tplace{display:flex;flex-direction:column;height:min(76vh,640px)}
+.tplace .tsearch{flex:none}.tpbody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px 8px;overscroll-behavior:contain}
+.tdeck.sm{grid-template-columns:repeat(4,1fr);gap:12px 9px}.tdeck.sm span{font-size:10.5px;margin-top:5px}
+.tdeck [hidden],[hidden]{display:none!important}
+.tdeck button svg{aspect-ratio:60/96}
+@media (prefers-reduced-motion:reduce){.tpulse,.tai.tin,.tslot.tnew .tcard,.tdet.tnew{animation:none}}
 </style></head><body><script>if(/^1$/.test('__LAB__'))document.write('<div id="labtag">LAB · TEST DATA</div>')</script>
 <div id="app">
 <header><span class="lab" style="color:var(--fg);letter-spacing:.42em">Momentum<button id="brain" aria-label="What R.O.D.G.E.R. is running on"><i id="bwifi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 15.9a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19.2" r="1.3" fill="currentColor" stroke="none"/></svg></i><i id="bgo"></i><i id="bgq"></i><i id="bpc"></i><i id="bsrc"></i></button><button id="hmem" aria-label="Memory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button><button id="hfid" aria-label="Use Face ID"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9.5v1M15 9.5v1M12 9.5v3.5h-1M9.5 15.5a3.5 3.5 0 0 0 5 0"/></svg></button><i id="sync"></i></span><span class="lab" id="hdate"></span><button id="qabtn" aria-label="Quick Access" onclick="qaOpen()"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg></button></header>
@@ -1422,6 +1435,7 @@ function genRecords(){const R=[],T=today();
  if(genPrivate()){let M=[];try{M=(typeof MEMS!=='undefined'&&MEMS.length?MEMS:JSON.parse(store('garyMemCache')||'[]'))}catch(e){}
   M.slice(0,400).forEach(m=>{const t=m.title||mTitle(m),P=[GEN_MF[m.folder]].filter(Boolean).concat(genPill(t+' '+(m.summary||'')));if(!P.length)return;
    R.push({id:'mem:'+m.id,src:'Rodger’s memory',open:['mem',m.id],kind:'stated',date:(m.happened||m.updated_at||'').slice(0,10),text:t+(m.summary?' — '+String(m.summary).slice(0,160):''),p:P})})}
+ try{tarLoad().saved.forEach(r=>R.push({id:'tarot:'+r.id,src:'Tarot',open:['tarot',r.id],kind:'recorded',date:new Date(r.ts).toISOString().slice(0,10),text:'Tarot reading'+(r.int?' on “'+r.int+'”':'')+': '+r.c.filter(Boolean).map(x=>TARM[x[0]].n+(x[1]?' reversed':'')).join(', '),p:['self','experience'].concat(genPill(r.int||''))}))}catch(e){}
  genLoad().notes.forEach(n=>R.push({id:'gn:'+n.id,src:'Mirror',open:['gn',n.id],kind:'stated',date:n.day,text:(n.t==='fix'?'Your correction: ':'You noted: ')+'“'+n.text+'”',p:[n.p]}));
  return R}
 function genFor(p){const C=genLoad().corr;return genRecords().filter(r=>{const c=C[p+'|'+r.id];return c==='yes'||(c!=='no'&&r.p.includes(p))}).sort((a,b)=>(b.date||'').localeCompare(a.date||''))}
@@ -1783,6 +1797,7 @@ const TAR=[];TAR_MAJ.forEach((c,i)=>TAR.push({id:'maj-'+i,n:c[0],k:c[1],u:c[2],r
 Object.keys(TAR_MIN).forEach(s=>TAR_MIN[s].forEach((c,i)=>TAR.push({id:s+'-'+i,n:TAR_RANK[i]+' of '+TAR_SUIT[s][0],k:c[0],u:c[1],r:c[2],s,i})));
 const TARM=Object.fromEntries(TAR.map(c=>[c.id,c]));
 
+
 /* ===== Tarot workspace (Arcana › Practice › Tarot), built from Sam's approved ChatGPT prototype recording.
    Reading / The Deck / Record. Table and readings are kept on this device in 'tarot' and saved as you go. ===== */
 const TAR_SP={three:{n:'Past · Present · Future',ic:3,pos:['Past','Present','Future']},cross:{n:'The Cross',ic:5,pos:['Direction','Challenge','Situation','Advice','Foundation']},single:{n:'Single card',ic:1,pos:['Insight']}};
@@ -1808,19 +1823,6 @@ function tarFace(c,o){o=o||{};const W=60,H=96,f=n=>(+n).toFixed(1);let g='';
   +'<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+g+'</g><path d="M6 '+(H-15)+'h48v8H6z" fill="none" stroke="currentColor" stroke-width=".45" opacity=".7"/><text x="30" y="'+(H-9.4)+'" text-anchor="middle" font-size="'+(nm.length>16?3.1:3.7)+'" fill="currentColor" font-family="BkText,Georgia,serif" letter-spacing=".2">'+tE(nm)+'</text></svg>'}
 function tarBack(){return '<svg class="tfc tfe" viewBox="0 0 60 96" aria-hidden="true"><rect x=".6" y=".6" width="58.8" height="94.8" rx="2.5" class="tfb"/><g fill="none" stroke="currentColor" stroke-width=".5"><path d="M5 14V5h9M55 14V5h-9M5 82v9h9M55 82v9h-9"/><ellipse cx="30" cy="48" rx="17" ry="27" opacity=".45"/><path d="M30 41v14M23 48h14" stroke-width=".9"/></g></svg>'}
 function tarSpIcon(n){return '<span class="tsi">'+'<i></i>'.repeat(Math.min(n,3))+'</span>'}
-/* ---- the composed readings (written from each card's traditional meaning, its position and the intention) ---- */
-function tarKw(c){return c.k.split(' · ')[0].toLowerCase()}
-function tarInterp(pos,c,rev,int){const m=rev?c.r:c.u;return TAR_POS[pos]+' '+m+' '+(int?'In relation to “'+int+'”, reflect on which part of this meaning genuinely applies.':'Reflect on which part of this meaning genuinely applies to your intention.')}
-function tarThreads(d){const S=TAR_SP[d.sp],P=S.pos.map((p,i)=>d.c[i]?[p,TARM[d.c[i][0]],d.c[i][1]]:null).filter(Boolean);if(!P.length)return '';
- const kw=x=>(x[2]?'blocked or inward ':'')+tarKw(x[1]);let t='';
- if(P.length===1)t='Begin with '+kw(P[0])+' as the central theme of your reflection.';
- else{t='The reading opens with '+kw(P[0])+' in the '+P[0][0].toLowerCase()+' position';for(let i=1;i<P.length;i++)t+=(i===P.length-1?', and ':', then ')+kw(P[i])+' in the '+P[i][0].toLowerCase();t+='. ';
-  t+='Together they suggest a movement from '+tarKw(P[0][1])+' towards '+tarKw(P[P.length-1][1])+'. ';
-  const maj=P.filter(x=>x[1].s==='major').length;if(maj>=2)t+=(maj===P.length?'Every card':maj+' cards')+' come from the Major Arcana, pointing to larger, longer-term themes rather than passing events. ';
-  const cnt={};P.forEach(x=>{if(x[1].s!=='major')cnt[x[1].s]=(cnt[x[1].s]||0)+1});const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];if(top&&top[1]>=2)t+='With '+top[1]+' '+TAR_SUIT[top[0]][0]+', the reading leans towards '+TAR_SUIT[top[0]][2].toLowerCase()+'. ';
-  const rv=P.filter(x=>x[2]).length;if(rv)t+=(rv===1?'One reversed card':rv+' reversed cards')+' may show where energy is held back or turned inward. ';
-  if(d.int)t+='Hold these together against your intention and notice which thread feels truest.'}
- return '<section class="tthr"><div class="tlab c">The unfolding reading</div><h3>The Threads</h3>'+(d.int?'<div class="tq">“'+tE(d.int)+'”</div>':'')+'<p>'+tE(t)+'</p><div class="tlab">'+P.length+' of '+S.pos.length+' cards placed</div></section>'}
 /* ---- drawing ---- */
 function tarOpen(){let el=$('tar');if(!el){el=document.createElement('div');el.id='tar';document.body.appendChild(el);el.addEventListener('click',tarClick);el.addEventListener('input',tarInput);el.addEventListener('change',e=>{if(e.target.id==='tint'){tarSave();TS.keep=1;tarDraw()}});el.addEventListener('keydown',e=>{if(e.target.id==='tint'&&e.key==='Enter')e.target.blur()})}TS.open=true;TS.tab='reading';tarDraw();requestAnimationFrame(()=>el.classList.add('on'));el.scrollTop=0}
 function tarClose(){const el=$('tar');if(el)el.classList.remove('on');TS.open=false;tarSheet()}
@@ -1828,33 +1830,34 @@ function tarFrame(inner){return '<div class="tfr"><svg class="tbg" viewBox="0 0 
  +'<div class="ttop"><button data-a="close" class="tback">‹ Arcana</button><span class="tstar">'+(BK_SIGM&&BK_SIGM.tarot?bkSigArt('tarot',22):'✦')+'</span></div>'+inner
  +'<div role="tablist" class="ttabs">'+[['reading','Reading'],['deck','The Deck'],['record','Record']].map(([k,n])=>'<button data-tab="'+k+'" class="'+(TS.tab===k?'on':'')+'">'+n+'</button>').join('')+'</div></div>'}
 function tarDraw(){const el=$('tar'),d=tarLoad(),y=el.scrollTop;let h='';
- if(TS.tab==='reading'){const S=TAR_SP[d.sp],slot=(p,i)=>{const c=d.c[i];return '<div class="tslot" style="grid-area:s'+i+'"><button class="tcard'+(c?' on':'')+'" data-slot="'+i+'" aria-label="'+p+(c?': '+TARM[c[0]].n:'')+'">'+(c?tarFace(TARM[c[0]],{rev:c[1]}):tarBack())+'</button>'+(c?'<button class="tturn" data-turn="'+i+'" aria-label="Turn the card">↻</button>':'')+'<div class="tpl">'+p+'</div>'+(c?'<div class="tor">'+(c[1]?'Reversed':'Upright')+'</div>':'')+'</div>'};
+ if(TS.tab==='reading'){const S=TAR_SP[d.sp],slot=(p,i)=>{const c=d.c[i];return '<div class="tslot'+(TS.fresh===i?' tnew':'')+'" style="grid-area:s'+i+'"><button class="tcard'+(c?' on':'')+'" data-slot="'+i+'" aria-label="'+p+(c?': '+TARM[c[0]].n:'')+'">'+(c?tarFace(TARM[c[0]],{rev:c[1]}):tarBack())+'</button>'+(c?'<button class="tturn" data-turn="'+i+'" aria-label="Turn the card">↻</button>':'')+'<div class="tpl">'+p+'</div>'+(c?'<div class="tor">'+(c[1]?'Reversed':'Upright')+'</div>':'')+'</div>'};
   h='<div class="tlab c">Momentum</div><h1 class="ttl">Tarot</h1><button class="tsp" data-a="spread">'+tarSpIcon(S.ic)+tE(S.n)+' <small>⌄</small></button>'
    +'<div class="tgrid g-'+d.sp+'">'+S.pos.map(slot).join('')+'</div>'
    +'<div class="tint"><div class="tlab c">Intention</div><input id="tint" value="'+tE(d.int)+'" placeholder="What are you seeking?" autocomplete="off" enterkeyhint="done"></div>';
   const placed=S.pos.map((p,i)=>d.c[i]?[p,i]:null).filter(Boolean);
-  placed.forEach(([p,i])=>{const c=TARM[d.c[i][0]],rv=d.c[i][1];h+='<section class="tdet" id="tdet'+i+'"><div class="tlab">'+p+' · '+(rv?'Reversed':'Upright')+'</div><div class="tdh"><span class="tmini">'+tarFace(c,{rev:rv})+'</span><div><h3>'+tE(c.n)+'</h3><small>'+tE(rv?'Reversed':c.k)+'</small></div></div><h4>The Meaning</h4><p>'+tE(rv?c.r:c.u)+'</p><h4>The Interpretation</h4><p>'+tE(tarInterp(p,c,rv,d.int))+'</p></section>'});
-  if(placed.length)h+=tarThreads(d)+'<textarea id="tref" placeholder="Your reflection…" rows="3">'+tE(d.ref)+'</textarea><button class="tkeep" data-a="keep">Keep this reading ›</button>';
+  const AI=tarAI();placed.forEach(([p,i])=>{const c=TARM[d.c[i][0]],rv=d.c[i][1];h+='<section class="tdet'+(TS.fresh===i?' tnew':'')+'" id="tdet'+i+'"><div class="tlab">'+p+' · '+(rv?'Reversed':'Upright')+'</div><div class="tdh"><span class="tmini">'+tarFace(c,{rev:rv})+'</span><div><h3>'+tE(c.n)+'</h3><small>'+tE(c.k)+'</small></div></div><h4>The Meaning</h4>'+tarMeanHTML(c,rv)+'<h4>The Interpretation</h4><div class="tai" data-ai="'+i+'">'+tarAIhtml(AI,i)+'</div></section>'});
+  if(placed.length>=2)h+='<section class="tthr"><div class="tlab c">The unfolding reading</div><h3>The Threads</h3>'+(d.int?'<div class="tq">“'+tE(d.int)+'”</div>':'')+'<div class="tai" data-ai="t">'+tarAIhtml(AI,'t')+'</div><div class="tlab">'+placed.length+' of '+S.pos.length+' cards placed</div></section>';
+  if(placed.length)h+='<textarea id="tref" placeholder="Your reflection…" rows="3">'+tE(d.ref)+'</textarea><button class="tkeep" data-a="keep">Keep this reading ›</button>';
   h+='<button class="tclear" data-a="clear">Clear table</button>'}
- if(TS.tab==='deck'){if(TS.col){const L=TAR.filter(c=>(TS.col==='major'?c.s==='major':c.s===TS.col)&&(!TS.q||c.n.toLowerCase().includes(TS.q)));
+ if(TS.tab==='deck'){if(TS.col){setTimeout(()=>tarFilter('tdgrid',TS.q),0);const L=TAR.filter(c=>(TS.col==='major'?c.s==='major':c.s===TS.col));
    h='<div class="tsub"><button data-a="cols">‹ Collection</button></div><h2 class="tcol">'+(TS.col==='major'?'Major Arcana':TAR_SUIT[TS.col][0])+'</h2><input id="tq" class="tsearch" value="'+tE(TS.q||'')+'" placeholder="Search '+(TS.col==='major'?'Major Arcana':TAR_SUIT[TS.col][0])+'…" autocomplete="off">'
-    +'<div class="tdeck">'+L.map(c=>'<button data-card="'+c.id+'">'+tarFace(c)+'<span>'+tE(c.n)+'</span></button>').join('')+'</div>'}
+    +'<div class="tdeck" id="tdgrid">'+L.map(c=>'<button data-card="'+c.id+'" data-n="'+tE(c.n.toLowerCase())+'">'+tarFace(c)+'<span>'+tE(c.n)+'</span></button>').join('')+'</div>'}
   else h='<div class="tlab c">Momentum</div><h1 class="ttl">Tarot</h1>'+tarCols()}
  if(TS.tab==='record'){h='<div class="tlab c">Momentum</div><h1 class="ttl">Tarot</h1><div class="tlab c" style="margin-top:6px">Kept readings</div>'+(d.saved.length?d.saved.slice().reverse().map(r=>'<button class="trec" data-rec="'+r.id+'"><div class="trc">'+r.c.slice(0,5).map(x=>x?'<span>'+tarFace(TARM[x[0]],{rev:x[1]})+'</span>':'').join('')+'</div><div><b>'+tE(r.int||TAR_SP[r.sp].n)+'</b><small>'+tE(TAR_SP[r.sp].n)+' · '+new Date(r.ts).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'</small></div></button>').join(''):'<p class="tempty">Readings you keep will be gathered here.</p>')}
- el.innerHTML=tarFrame(h);el.scrollTop=TS.keep?y:0;TS.keep=0}
+ el.innerHTML=tarFrame(h);el.scrollTop=TS.keep?y:0;TS.keep=0;TS.fresh=null;if(TS.tab==='reading')tarAsk()}
 function tarCols(){return '<div class="tcols">'+[['major','Major Arcana','Life lessons · 22 cards',TAR_MSYM[9]],...Object.entries(TAR_SUIT).map(([k,v])=>[k,v[0],v[1]+' · 14 cards',TAR_SYM[k]])].map(([k,n,s,ic])=>'<button data-col="'+k+'"><svg viewBox="-10 -10 20 20" width="22" height="22" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round">'+ic+'</svg><span><b>'+n+'</b><small>'+s+'</small></span><i>›</i></button>').join('')+'</div>'}
 /* placing: a sheet with search across all 78 cards and the collections */
 function tarSheet(html){let s=$('tarsh');if(!html){if(s)s.classList.remove('on');return}if(!s){s=document.createElement('div');s.id='tarsh';document.body.appendChild(s);s.addEventListener('click',tarClick);s.addEventListener('input',tarInput)}s.innerHTML='<div class="tshb">'+html+'</div>';s.classList.add('on')}
 function tarPlace(i){TS.slot=i;TS.pcol=null;TS.pq='';tarPlaceDraw()}
-function tarPlaceDraw(){const d=tarLoad(),i=TS.slot,pos=TAR_SP[d.sp].pos[i];let h='<button class="tx" data-a="shx" aria-label="Close">✕</button><h2 class="tcol">'+(TS.pcol?'<button class="tsubb" data-a="pcols">‹ </button>'+(TS.pcol==='major'?'Major Arcana':TAR_SUIT[TS.pcol][0]):'Place a card')+'</h2><div class="tlab c">'+tE(pos)+'</div>'
+function tarPlaceDraw(){const d=tarLoad(),i=TS.slot,pos=TAR_SP[d.sp].pos[i];let h='<div class="tplace"><button class="tx" data-a="shx" aria-label="Close">✕</button><h2 class="tcol">'+(TS.pcol?'<button class="tsubb" data-a="pcols">‹ </button>'+(TS.pcol==='major'?'Major Arcana':TAR_SUIT[TS.pcol][0]):'Place a card')+'</h2><div class="tlab c">'+tE(pos)+'</div>'
  +'<input id="tpq" class="tsearch" value="'+tE(TS.pq)+'" placeholder="'+(TS.pcol?'Search '+(TS.pcol==='major'?'Major Arcana':TAR_SUIT[TS.pcol][0]):'Search all 78 cards')+'…" autocomplete="off">';
- const q=TS.pq.toLowerCase();if(q||TS.pcol){const used=Object.values(d.c).map(x=>x[0]);h+='<div class="tdeck">'+TAR.filter(c=>(!TS.pcol||(TS.pcol==='major'?c.s==='major':c.s===TS.pcol))&&(!q||c.n.toLowerCase().includes(q))&&!used.includes(c.id)).map(c=>'<button data-put="'+c.id+'">'+tarFace(c)+'<span>'+tE(c.n)+'</span></button>').join('')+'</div>'}
- else h+=tarCols().replace(/data-col=/g,'data-pcol=');
- if(d.c[i])h+='<button class="tclear" data-a="remove">Remove this card</button>';
- tarSheet(h)}
-function tarCard(id){const c=TARM[id];tarSheet('<button class="tx" data-a="shx" aria-label="Close">✕</button><div class="tcbig">'+tarFace(c,{big:1})+'</div><h2 class="tcol">'+tE(c.n)+'</h2><div class="tlab c">'+tE(c.k)+'</div><h4>Upright</h4><p>'+tE(c.u)+'</p><h4>Reversed</h4><p>'+tE(c.r)+'</p><p class="tsrc">'+(c.s==='major'?'Major Arcana':TAR_SUIT[c.s][0]+' · '+TAR_SUIT[c.s][1]+' · '+TAR_SUIT[c.s][2])+'</p>')}
+ const used=Object.values(d.c).map(x=>x[0]);h+='<div class="tpbody"><div class="tdeck sm" id="tpgrid"'+(TS.pcol||TS.pq?'':' hidden')+'>'+TAR.filter(c=>(!TS.pcol||(TS.pcol==='major'?c.s==='major':c.s===TS.pcol))&&!used.includes(c.id)).map(c=>'<button data-put="'+c.id+'" data-n="'+tE(c.n.toLowerCase())+'">'+tarFace(c)+'<span>'+tE(c.n)+'</span></button>').join('')+'</div><div id="tpcols"'+(TS.pcol||TS.pq?' hidden':'')+'>'+tarCols().replace(/data-col=/g,'data-pcol=')+'</div>'+(d.c[i]?'<button class="tclear" data-a="remove">Remove this card</button>':'')+'</div></div>';
+ tarSheet(h);tarFilter('tpgrid',TS.pq)}
+function tarFilter(id,q){const g=$(id);if(!g)return;q=(q||'').toLowerCase().trim();g.querySelectorAll('[data-n]').forEach(b=>b.hidden=!!q&&!b.dataset.n.includes(q))}
+function tarCard(id){const c=TARM[id];tarSheet('<button class="tx" data-a="shx" aria-label="Close">✕</button><div class="tcbig">'+tarFace(c,{big:1})+'</div><h2 class="tcol">'+tE(c.n)+'</h2><div class="tlab c">'+tE(c.k)+'</div><h4>Upright</h4>'+tarMeanHTML(c,false)+'<h4>Reversed</h4><p>'+tE(c.r)+'</p><p class="tsrc">'+(c.s==='major'?'Major Arcana':TAR_SUIT[c.s][0]+' · '+TAR_SUIT[c.s][1]+' · '+TAR_SUIT[c.s][2])+'</p>')}
 function tarClick(e){const b=e.target.closest('button');const sh=$('tarsh');if(e.target===sh){tarSheet();return}if(!b)return;const d=tarLoad(),A=b.dataset.a;
  if(A==='close')return tarClose();
+ if(A==='retry')return tarAsk(true);
  if(b.dataset.tab){TS.tab=b.dataset.tab;TS.col=null;TS.q='';return tarDraw()}
  if(A==='spread')return tarSheet('<button class="tx" data-a="shx" aria-label="Close">✕</button><h2 class="tcol">Spread</h2>'+Object.entries(TAR_SP).map(([k,s])=>'<button class="tspo'+(d.sp===k?' on':'')+'" data-sp="'+k+'">'+tarSpIcon(s.ic)+'<span><b>'+s.n+'</b><small>'+s.pos.join(' · ')+'</small></span></button>').join(''));
  if(b.dataset.sp){if(b.dataset.sp!==d.sp){if(Object.keys(d.c).length&&!confirm('Changing the spread clears the cards on the table. Continue?'))return;d.sp=b.dataset.sp;d.c={};tarSave()}tarSheet();return tarDraw()}
@@ -1863,23 +1866,82 @@ function tarClick(e){const b=e.target.closest('button');const sh=$('tarsh');if(e
  if(b.dataset.turn!=null){const c=d.c[b.dataset.turn];c[1]=!c[1];tarSave();buzz(6);TS.keep=1;return tarDraw()}
  if(b.dataset.pcol){TS.pcol=b.dataset.pcol;TS.pq='';return tarPlaceDraw()}
  if(A==='pcols'){TS.pcol=null;return tarPlaceDraw()}
- if(b.dataset.put){d.c[TS.slot]=[b.dataset.put,false];tarSave();buzz(8);tarSheet();TS.keep=1;tarDraw();setTimeout(()=>{const n=$('tdet'+TS.slot);if(n)n.scrollIntoView({behavior:'smooth',block:'start'})},120);return}
+ if(b.dataset.put){d.c[TS.slot]=[b.dataset.put,false];tarSave();buzz(8);tarSheet();TS.keep=1;TS.fresh=TS.slot;tarDraw();return}
  if(A==='remove'){delete d.c[TS.slot];tarSave();tarSheet();TS.keep=1;return tarDraw()}
  if(A==='clear'){if(!Object.keys(d.c).length&&!d.int)return;if(!confirm('Clear the table? Kept readings are not affected.'))return;d.c={};d.int='';d.ref='';tarSave();return tarDraw()}
- if(A==='keep'){const S=TAR_SP[d.sp];d.saved.push({id:Date.now().toString(36),ts:Date.now(),sp:d.sp,int:d.int,ref:d.ref,c:S.pos.map((p,i)=>d.c[i]||null)});d.c={};d.int='';d.ref='';tarSave();toast('Reading kept');TS.tab='record';return tarDraw()}
+ if(A==='keep'){const S=TAR_SP[d.sp],AI=tarAI()||{};d.saved.push({id:Date.now().toString(36),ts:Date.now(),sp:d.sp,int:d.int,ref:d.ref,c:S.pos.map((p,i)=>d.c[i]||null),mean:S.pos.map((p,i)=>{if(!d.c[i])return null;const m=tarMeaning(TARM[d.c[i][0]],d.c[i][1]);return [m.what,m.sym,m.sig,m.orient].filter(Boolean).join(' ')}),interp:S.pos.map((p,i)=>(AI.cards||{})[i]||null),threads:AI.threads||''});d.c={};d.int='';d.ref='';tarSave();toast('Reading kept');TS.tab='record';return tarDraw()}
  if(b.dataset.col){TS.col=b.dataset.col;TS.q='';return tarDraw()}
  if(A==='cols'){TS.col=null;return tarDraw()}
  if(b.dataset.card)return tarCard(b.dataset.card);
  if(b.dataset.rec){const r=d.saved.find(x=>x.id===b.dataset.rec);if(!r)return;return tarSheet('<button class="tx" data-a="shx" aria-label="Close">✕</button><h2 class="tcol">'+tE(r.int||'A reading')+'</h2><div class="tlab c">'+tE(TAR_SP[r.sp].n)+' · '+new Date(r.ts).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'</div>'
-   +TAR_SP[r.sp].pos.map((p,i)=>r.c[i]?'<div class="tdh"><span class="tmini">'+tarFace(TARM[r.c[i][0]],{rev:r.c[i][1]})+'</span><div><div class="tlab">'+p+' · '+(r.c[i][1]?'Reversed':'Upright')+'</div><h3>'+tE(TARM[r.c[i][0]].n)+'</h3></div></div>':'').join('')
-   +tarThreads({sp:r.sp,c:Object.assign({},r.c.map(x=>x||undefined)),int:r.int}).replace('<section','<section style="margin-top:8px"')+(r.ref?'<h4>Your reflection</h4><p>'+tE(r.ref).replace(/\n/g,'<br>')+'</p>':'')
+   +TAR_SP[r.sp].pos.map((p,i)=>r.c[i]?'<div class="tdh"><span class="tmini">'+tarFace(TARM[r.c[i][0]],{rev:r.c[i][1]})+'</span><div><div class="tlab">'+p+' · '+(r.c[i][1]?'Reversed':'Upright')+'</div><h3>'+tE(TARM[r.c[i][0]].n)+'</h3></div></div>'+(r.mean&&r.mean[i]?'<h4>The Meaning</h4><p>'+tE(r.mean[i])+'</p>':'')+(r.interp&&r.interp[i]?'<h4>The Interpretation</h4><p>'+tE(r.interp[i])+'</p>':''):'').join('')
+   +(r.threads?'<section class="tthr"><div class="tlab c">The unfolding reading</div><h3>The Threads</h3><p>'+tE(r.threads)+'</p></section>':'')+(r.ref?'<h4>Your reflection</h4><p>'+tE(r.ref).replace(/\n/g,'<br>')+'</p>':'')
    +'<button class="tclear" data-del="'+r.id+'">Delete this reading</button>')}
  if(b.dataset.del){if(!confirm('Delete this kept reading? This can’t be undone.'))return;d.saved=d.saved.filter(x=>x.id!==b.dataset.del);tarSave();tarSheet();return tarDraw()}}
 function tarInput(e){const t=e.target,d=tarLoad();
  if(t.id==='tint'){d.int=t.value.slice(0,200);clearTimeout(tarInput.t);tarInput.t=setTimeout(tarSave,300)}
  if(t.id==='tref'){d.ref=t.value.slice(0,4000);clearTimeout(tarInput.r);tarInput.r=setTimeout(tarSave,400)}
- if(t.id==='tq'){TS.q=t.value.toLowerCase();const p=t.selectionStart;TS.keep=1;tarDraw();const n=$('tq');n.focus();n.setSelectionRange(p,p)}
- if(t.id==='tpq'){TS.pq=t.value;const p=t.selectionStart;tarPlaceDraw();const n=$('tpq');n.focus();n.setSelectionRange(p,p)}}
+ if(t.id==='tq'){TS.q=t.value;tarFilter('tdgrid',TS.q)}
+ if(t.id==='tpq'){TS.pq=t.value;const g=$('tpgrid'),c=$('tpcols');if(!TS.pcol){g.hidden=!TS.pq.trim();c.hidden=!!TS.pq.trim()}tarFilter('tpgrid',TS.pq)}}
+
+/* Central imagery of each card (original wording, following the Rider–Waite–Smith images), and what each number means within a suit. */
+const TAR_MAJ_Y=['A traveller steps towards a cliff edge with a small bag and a white rose, a dog at their heels and the sun behind them: innocence, trust and the open road.',
+ 'A figure raises a wand to the sky and points to the earth, with a cup, sword, pentacle and wand laid on the table and an infinity sign overhead: “as above, so below”, the power to turn will into reality.',
+ 'A veiled priestess sits between a dark and a light pillar holding a scroll, a crescent moon at her feet: knowledge that is held back, intuitive and not yet spoken.',
+ 'A crowned woman rests among ripening wheat and a flowing stream, a heart-shaped shield bearing the symbol of Venus beside her: fertility, comfort and the abundance of nature.',
+ 'A ruler sits on a stone throne carved with rams, holding an ankh and an orb before bare mountains: order, protection and earned authority.',
+ 'A religious teacher blesses two followers, crossed keys at his feet: shared tradition, teaching and the institutions that pass knowledge on.',
+ 'Two figures stand beneath an angel, a tree of fruit and a serpent behind one, a tree of flames behind the other: love, temptation and the choice that defines what we value.',
+ 'A charioteer stands in a chariot drawn by a black and a white sphinx, holding no reins: victory through willpower that holds opposing forces in line.',
+ 'A woman gently closes a lion’s jaws, an infinity sign above her head: courage and influence that come from calm and compassion rather than force.',
+ 'An old man stands alone on a snowy peak holding up a lantern with a star inside: the solitary search for wisdom, lighting only the next step.',
+ 'A great wheel turns in the sky, marked with letters and alchemical signs, creatures rising and falling around it: fate, cycles and the turning of fortune.',
+ 'A figure holds an upright sword and balanced scales between two pillars: truth, fairness and the law of cause and effect.',
+ 'A man hangs calmly by one foot from a living tree, a halo around his head: surrender, suspension and insight gained by seeing the world upside down.',
+ 'A skeleton in armour rides a white horse carrying a black banner with a white rose, a sun rising between two towers: endings that make way for renewal.',
+ 'An angel pours water between two cups, one foot on land and one in a pool, a path leading to a distant crown: patience, moderation and the blending of opposites.',
+ 'A horned figure crouches over two chained people, the chains loose enough to lift off: the attachments, habits and fears that hold us by our own consent.',
+ 'Lightning strikes a tall tower, its crown blown off as two figures fall: sudden revelation that breaks down false structures.',
+ 'A woman kneels by a pool beneath a great star and seven smaller ones, pouring water onto land and back into the water: hope, healing and quiet renewal.',
+ 'A moon shines over a path between two towers, a dog and a wolf howl and a crayfish crawls from the water: the uncertain ground of dreams, fear and imagination.',
+ 'A child rides a white horse beneath a radiant sun, sunflowers behind a wall: joy, vitality and things seen clearly in full light.',
+ 'An angel sounds a trumpet as people rise from their graves with open arms: awakening, reckoning and answering a call.',
+ 'A dancer floats inside a laurel wreath, the four living creatures at the corners: completion, wholeness and a cycle brought to fulfilment.'];
+const TAR_MIN_Y={
+ wands:['A hand reaches from a cloud holding a sprouting wand above a castle on a hill.','A figure holds a globe and looks out from a castle wall, one wand fixed beside them.','A figure on a cliff watches ships sail out, three wands planted around them.','Four wands hold a garland of flowers as people celebrate beneath a castle.','Five people clash with raised wands, more in play than in harm.','A rider wears a laurel wreath and carries a wand crowned with another, a crowd walking alongside.','A figure on high ground fends off six wands rising from below.','Eight wands fly through open sky over a calm landscape.','A wounded figure leans on a wand, watchful, eight more standing behind.','A figure struggles forward bent under the weight of ten wands.','A young figure studies a sprouting wand in a desert landscape.','A knight charges on a rearing horse, wand held high.','A queen sits with a sunflower and a black cat at her feet, wand in hand.','A king sits forward on his throne, decorated with salamanders and lions, wand in hand.'],
+ cups:['A hand holds an overflowing cup above a lily pond as a dove descends.','Two people exchange cups beneath a winged lion’s head.','Three women raise their cups together in a dance.','A figure sits under a tree, arms folded, ignoring a cup offered from a cloud.','A cloaked figure mourns three spilled cups, not yet seeing the two still standing.','A child offers a cup of flowers to another in an old courtyard.','A figure gazes at seven cups in the clouds, each holding a different vision.','A figure walks away by moonlight from eight carefully stacked cups.','A contented figure sits before nine cups arranged on display.','A family stands beneath a rainbow of ten cups, children dancing.','A young figure looks at a fish rising out of a cup.','A knight rides slowly forward, holding out a cup.','A queen gazes into an ornate closed cup at the water’s edge.','A king sits calmly on a throne floating on a rough sea, cup in hand.'],
+ swords:['A hand holds an upright sword crowned with a wreath, mountains below.','A blindfolded figure sits holding two crossed swords, the sea behind.','A heart is pierced by three swords beneath grey clouds and rain.','A knight lies at rest on a tomb, one sword beneath him and three above.','A figure gathers swords from two defeated people walking away.','A ferryman carries passengers across water towards a calmer shore.','A figure creeps away from a camp carrying five swords, leaving two behind.','A bound and blindfolded figure stands among eight swords, the way out open.','A figure sits up in bed, head in hands, nine swords on the wall behind.','A figure lies face down pierced by ten swords as dawn breaks.','A young figure stands alert on high ground, sword raised, wind in the clouds.','A knight charges into the wind, sword drawn.','A queen sits with her sword upright and one hand extended, clouds below.','A king sits facing forward, sword raised, butterflies on his throne.'],
+ pentacles:['A hand holds a pentacle from a cloud above a garden with an arched gateway.','A figure juggles two pentacles linked by an infinity loop, ships tossing behind.','A craftsman works in a cathedral while two others consult the plans.','A figure holds tightly to one pentacle, with one under each foot and one on the head.','Two people walk through snow past a lit church window.','A merchant weighs coins on scales and gives to those kneeling.','A farmer leans on a hoe looking at pentacles growing on a vine.','An apprentice carefully carves pentacles at a workbench.','A woman stands in a flourishing vineyard, a hooded bird on her hand.','Generations of a family and their dogs gather in an archway, ten pentacles around them.','A young figure holds a pentacle up in a green field.','A knight sits still on a heavy horse, holding a pentacle.','A queen cradles a pentacle in a garden of roses, a rabbit nearby.','A king sits among grapevines with a bull-decorated throne, pentacle on his knee.']};
+const TAR_NUM=['the Ace, a seed of the suit’s energy and pure potential','the Two, balance, partnership and choice','the Three, growth and first results','the Four, stability and foundations','the Five, conflict, loss or disruption','the Six, harmony restored and moving on','the Seven, assessment, strategy and testing','the Eight, movement and mastery through effort','the Nine, near-completion and its rewards or strain','the Ten, completion, and sometimes the weight of too much','the Page, a learner and messenger','the Knight, action and pursuit','the Queen, the suit’s energy held inwardly and nurtured','the King, the suit’s energy mastered and directed outwards'];
+function tarMeaning(c,rev){const y=c.s==='major'?TAR_MAJ_Y[c.i]:TAR_MIN_Y[c.s][c.i];
+ const sig=c.s==='major'?'As card '+c.i+' of the Major Arcana, it speaks of a larger life lesson rather than a passing event.':'In the suit of '+TAR_SUIT[c.s][0]+' ('+TAR_SUIT[c.s][1].toLowerCase()+': '+TAR_SUIT[c.s][2].toLowerCase()+'), this is '+TAR_NUM[c.i]+'.';
+ return {what:rev?c.r:c.u,sym:y,sig,orient:rev?'Reversed, its energy is more likely held back, delayed or turned inward than simply opposite. The upright meaning of '+c.k.toLowerCase().replace(/ · /g,', ')+' is still present, just harder to reach.':''}}
+
+/* ===== Tarot intelligence: traditional meaning stays on the device; Rodger writes the Interpretations and the one collective Threads
+   from the complete reading state. Results are cached by the exact reading, and an answer for an older state is never shown. ===== */
+function tarMeanHTML(c,rev){const m=tarMeaning(c,rev);return '<p>'+tE(m.what)+'</p><p class="tsym">'+tE(m.sym)+' '+tE(m.sig)+'</p>'+(m.orient?'<p class="tsym">'+tE(m.orient)+'</p>':'')}
+function tarState(){const d=tarLoad(),S=TAR_SP[d.sp];return {sp:d.sp,int:(d.int||'').trim(),c:S.pos.map((p,i)=>d.c[i]?[d.c[i][0],!!d.c[i][1]]:null)}}
+function tarKey(s){s=s||tarState();return JSON.stringify(s)}
+function tarCache(){if(tarCache.m)return tarCache.m;try{tarCache.m=JSON.parse(store('tarotAI')||'{}')}catch(e){tarCache.m={}}return tarCache.m}
+function tarCachePut(k,v){const m=tarCache();m[k]=Object.assign(v,{ts:Date.now()});const ks=Object.keys(m).sort((a,b)=>m[b].ts-m[a].ts);ks.slice(40).forEach(x=>delete m[x]);try{store('tarotAI',JSON.stringify(m))}catch(e){}}
+function tarAI(){return tarCache()[tarKey()]||null}
+function tarAIhtml(AI,i){if(AI){const t=i==='t'?AI.threads:(AI.cards||{})[i];if(t)return '<p>'+tE(t)+'</p>'}
+ if(TS.ai==='off')return '<p class="twait">'+(i==='t'?'The Threads':'The Interpretation')+' '+(i==='t'?'appear':'appears')+' when Rodger can read the cards: '+tE(TS.aiWhy||'sign in under You → Settings')+'. The traditional meaning above is always here.</p>';
+ if(TS.ai==='err')return '<p class="twait">Rodger couldn’t finish this reading. <button class="tretry" data-a="retry">Try again</button></p>';
+ return '<p class="twait tpulse">Rodger is reading the cards…</p>'}
+/* update only the interpretation blocks, so nothing on the page jumps */
+function tarAIpaint(){const el=$('tar');if(!el)return;const AI=tarAI();el.querySelectorAll('.tai').forEach(n=>{const i=n.dataset.ai==='t'?'t':+n.dataset.ai,h=tarAIhtml(AI,i);if(n.innerHTML!==h){n.classList.remove('tin');n.innerHTML=h;void n.offsetWidth;n.classList.add('tin')}})}
+function tarAsk(force){clearTimeout(tarAsk.t);const s=tarState();if(!s.c.some(Boolean))return;if(!force&&tarCache()[tarKey(s)])return;
+ if(!CS){TS.ai='off';TS.aiWhy='sign in under You → Settings';return tarAIpaint()}if(gGuest()){TS.ai='off';TS.aiWhy='unlock with Face ID';return tarAIpaint()}if(!navigator.onLine){TS.ai='off';TS.aiWhy='you’re offline';return tarAIpaint()}
+ TS.ai='wait';tarAIpaint();tarAsk.t=setTimeout(()=>tarFetch(s),force?0:900)}
+async function tarFetch(s){const k=tarKey(s);if(k!==tarKey())return;const S=TAR_SP[s.sp],seq=(tarFetch.n=(tarFetch.n||0)+1);
+ const cards=S.pos.map((p,i)=>{const x=s.c[i];if(!x)return null;const c=TARM[x[0]],m=tarMeaning(c,x[1]);return {pos:p,posMeans:TAR_POS[p],name:c.n,rev:x[1],kw:c.k,meaning:m.what+' '+m.sym+(m.orient?' '+m.orient:'')}}).filter(Boolean);
+ const idx=S.pos.map((p,i)=>s.c[i]?i:null).filter(x=>x!=null);
+ const past=tarLoad().saved.slice(-4).reverse().map(r=>new Date(r.ts).toLocaleDateString('en-GB')+': “'+(r.int||'no intention')+'” - '+r.c.filter(Boolean).map(x=>TARM[x[0]].n+(x[1]?' (reversed)':'')).join(', ')+(r.threads?'. Threads: '+r.threads.slice(0,160):''));
+ let j=null;try{const r=await garyFetch({mode:'tarot',spread:S.n,intention:s.int,cards,past,genesis:genBrief()});if(r.ok)j=await r.json()}catch(e){}
+ if(seq!==tarFetch.n||k!==tarKey())return;   // the reading changed while Rodger was thinking: discard
+ if(!j||j.error||!Array.isArray(j.cards)){TS.ai='err';return tarAIpaint()}
+ const out={cards:{},threads:j.threads||''};j.cards.forEach(c=>{const real=idx[c.i];if(real!=null&&c.text)out.cards[real]=c.text});tarCachePut(k,out);TS.ai='ok';tarAIpaint()}
 
 // ---------- YOU
 $('yset').onclick=()=>{buzz(5);sheet('ysh',true);youPart('set',$('ysetb'))};$('yshx').onclick=()=>sheet('ysh',false);new MutationObserver(()=>{if(!$('ysh').classList.contains('on')&&GVP.v)gvStop()}).observe($('ysh'),{attributes:true,attributeFilter:['class']});
@@ -3349,7 +3411,7 @@ async function poll(){if(!hasPC())return setTimeout(poll,20000);try{const j=awai
 setTimeout(poll,4000);
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.)/.test(location.hostname)))navigator.serviceWorker.register(STATIC?'./sw.js':'/sw.js').catch(()=>{});
 // stay up to date: when a newer Momentum is published, switch to it by itself at a quiet moment (never mid-call or mid-typing)
-const BUILD='20261202115536';let UPD=false;
+const BUILD='20261202141712';let UPD=false;
 async function updCheck(){if(!STATIC||BUILD.startsWith('__')||!navigator.onLine)return;try{const t=await (await fetch('sw.js?'+Date.now(),{cache:'no-store'})).text();const m=t.match(/momentum-(\d+)/);if(m&&m[1]!==BUILD)UPD=true}catch(e){}updApply()}
 function updApply(){if(!UPD)return;const busy=(typeof LV!=='undefined'&&LV.on)||talking||($('ask')&&$('ask').value)||document.querySelector('.sheet.on')||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName));
  if(busy){setTimeout(updApply,15000);return}UPD=false;try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})}catch(e){}setTimeout(()=>location.reload(),400)}

@@ -992,6 +992,34 @@ Reply with JSON only: {"say": "1-3 sentences: the most meaningful observation", 
     return J({ say: s(j.say, 600), ask: s(j.ask, 240), next: s(j.next, 120), unsure: s(j.unsure, 240), cites: Array.isArray(j.cites) ? j.cites.map((x) => String(x).slice(0, 60)).slice(0, 12) : [] });
   }
 
+  // Tarot: Rodger interprets the whole reading at once (every card's Interpretation and one collective Threads), from the full reading state.
+  if (body.mode === "tarot") {
+    const J = (o, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { ...CORS, "Content-Type": "application/json" } });
+    const guest = body.guest === true;
+    const S = (v, n) => String(v || "").slice(0, n);
+    const cards = (Array.isArray(body.cards) ? body.cards : []).slice(0, 10).map((c, i) => ({ i, pos: S(c.pos, 30), posMeans: S(c.posMeans, 200), name: S(c.name, 40), orient: c.rev ? "reversed" : "upright", kw: S(c.kw, 80), meaning: S(c.meaning, 600) }));
+    if (!cards.length) return J({ cards: [], threads: "" });
+    const intention = S(body.intention, 240).trim();
+    const mem = guest ? {} : await recall(intention + " " + cards.map((c) => c.name + " " + c.kw).join(" "), token).catch(() => ({}));
+    const past = guest ? "" : (Array.isArray(body.past) ? body.past : []).slice(0, 4).map((r) => "- " + S(r, 300)).join("\n");
+    const sys = IDENTITY + `\n\nIt is ${londonNow()} (UK time).` +
+      `\n\nSam is doing a Tarot reading in Momentum's Arcana (spread: ${S(body.spread, 40)}). You are interpreting it. Tarot here is a language of symbols for understanding himself, not fortune telling.` +
+      `\n\nHis intention: ${intention ? "“" + intention + "”" : "(none given - interpret through the positions and the symbolism; do not invent a question)"}` +
+      `\n\nThe cards on the table, in spread order (the traditional meaning is already shown to him separately):\n` + cards.map((c) => `[${c.i}] ${c.pos} (${c.posMeans}) - ${c.name}, ${c.orient}. Keywords: ${c.kw}. Traditional meaning: ${c.meaning}`).join("\n") +
+      (guest ? "" : `\n\nWhat you know about Sam:\n${mem.profile || "(nothing stored yet)"}` + (mem.moments ? `\n\nMemories that may relate:\n${mem.moments}` : "") + genesisLine(body.genesis) + (past ? `\n\nHis earlier kept readings:\n${past}` : "")) +
+      `\n\nWrite:
+1. For EVERY card, "The Interpretation": why this card may matter in this position, in this reading, for this intention. Do not restate the traditional meaning - apply it. The same card means something different in a past position than in an advice position. A reversed card is not simply negative or the opposite. 2-4 sentences each, and vary how they read.
+2. ${cards.length >= 2 ? `"The Threads": ONE collective reading of all ${cards.length} cards together. Treat the spread as one connected structure: recurring themes, how the positions relate, tensions and contradictions (do not smooth them over - they may be the point), emotional progression, suits or elements only where meaningful, Major and Minor Arcana together, upright and reversed together, and how it all answers the intention. It should reveal something not visible from the cards one by one. Rethink it from scratch for this exact set of cards - it must not just list them. 4-7 sentences.` : `No Threads: there is only one card, so return "threads": "".`}
+Rules: use what you know about Sam only where it genuinely bears on this intention and these cards; leave it out otherwise; people change, so do not treat old circumstances as current; never invent personal details. Never claim the cards prove anyone's feelings, thoughts or future; outcomes are possibilities and he decides what resonates. Do not soften everything or tell him what he wants to hear, and do not frighten him. No disclaimers, no clichés, no "sir", no stage directions. Write like a thoughtful voice in an old book of knowledge who knows him: clear, atmospheric, British English.
+Reply with JSON only: {"cards": [{"i": 0, "text": "..."}], "threads": "..."}`;
+    let out = "";
+    try { for await (const x of gemini(sys, [{ role: "user", parts: [{ text: "(Interpret the reading.)" }] }], true)) out += x; } catch { return J({ error: "busy" }, 503); }
+    let j = {};
+    try { j = JSON.parse(out.replace(/^[^{]*/, "").replace(/[^}]*$/, "")); } catch { return J({ error: "parse" }, 502); }
+    const clean = (v, n) => String(v || "").replace(/⟦[\s\S]*$/, "").trim().slice(0, n);
+    return J({ cards: (Array.isArray(j.cards) ? j.cards : []).map((c) => ({ i: Number(c.i), text: clean(c.text, 1200) })).filter((c) => c.text), threads: cards.length >= 2 ? clean(j.threads, 2400) : "" });
+  }
+
   // Rodger's voice: text -> natural speech (raw 16-bit mono PCM). Google first, Groq next; the app falls back to the device voice.
   if (body.mode === "speak" && /^voice_[A-Za-z0-9_-]{4,120}$/.test(String(body.voice || ""))) {
     const key = env("GEMINI_API_KEY"), say = text.replace(/[*_#`\u27e6\u27e7]/g, "").slice(0, 1500);
