@@ -775,6 +775,69 @@ body.spon #gfloat{display:none!important}
 .ptodo{width:auto!important;padding:0 14px!important;font:500 13px var(--sans);border-radius:999px!important}
 .phh{font:400 40px/1.1 var(--serif);margin:6px 0 10px}.phx{color:var(--faint);font-size:14px;max-width:32ch}
 #labtag{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 84px);left:50%;transform:translateX(-50%);opacity:.85;z-index:400;font:700 9.5px var(--sans);letter-spacing:.22em;padding:4px 9px;border-radius:999px;background:#1b2a1b;color:#9fd69f;border:1px solid #2f4f2f;pointer-events:none}
+
+/* ===== 05 The Seven Mirrors · 04 Workouts ===== */
+.mirrow{display:flex;justify-content:space-between;margin:10px -4px 6px}
+.mirrow button{display:flex;flex-direction:column;align-items:center;gap:7px;flex:1;min-width:0;color:var(--fg);padding:6px 0}
+.mirrow span{font:400 10.5px/1 var(--serif);color:var(--dim)}
+#mir,#wo{position:fixed;inset:0;z-index:125;background:#000;color:var(--fg);overflow-y:auto;-webkit-overflow-scrolling:touch;transform:translateX(100%);transition:transform .32s var(--ease,cubic-bezier(.2,.8,.2,1));padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+#wo{z-index:126}#mir.on,#wo.on{transform:none}
+.mirbar{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 8px) 14px 8px;background:linear-gradient(#000 70%,rgba(0,0,0,0))}
+.mirbar>button{color:var(--fg);min-width:40px;min-height:40px;display:flex;align-items:center}
+.mirin,.woin{max-width:560px;margin:0 auto;padding:0 22px}
+.mirhero{display:flex;justify-content:center;margin:6px 0 10px;color:var(--fg)}
+.mirin h2,.woin h2{font:400 34px/1.1 var(--serif);text-align:center;margin:4px 0}
+.mirverb{text-align:center;font:500 10px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.mirobs{border-top:1px solid var(--line);padding:14px 0 6px;position:relative}
+.mirobs .prose{margin:6px 0}
+.mirk{font:500 9px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.mirk.stated{color:#c7b88a}
+.mirhide{position:absolute;right:0;top:12px;font:500 11px var(--sans);color:var(--faint)}
+.mirwhy summary,.mirall summary{list-style:none;cursor:pointer;font:500 12px var(--sans);color:var(--dim);padding:6px 0}
+.mirwhy summary::-webkit-details-marker,.mirall summary::-webkit-details-marker{display:none}
+.mirwhy summary::after{content:" \203a"}.mirwhy[open] summary::after{content:" \2039"}
+.mirall{border-top:1px solid var(--line);margin-top:26px}.mirmore{margin-top:0}.mirall summary{display:flex;font:400 17px var(--serif);color:var(--fg);padding:14px 0}.mirall summary span{margin-left:auto;color:var(--dim);font-size:14px}
+.mirev{border-left:1px solid var(--line);padding:4px 0 8px 12px;margin:6px 0}
+.mirev p{margin:4px 0 2px;font:400 15px/1.4 var(--serif)}.mirev small{color:var(--faint);font:400 11.5px var(--sans)}
+.mirev button{display:block;margin-top:4px;font:500 11px var(--sans);color:var(--faint);text-decoration:underline;text-underline-offset:2px}
+.mirrod{margin-top:22px;padding:16px 0;border-top:1px solid var(--line)}
+.mirrod .prose{margin:8px 0}
+.mirun{color:var(--dim);font:400 14px/1.45 var(--serif);margin:8px 0}
+.mirask{font:italic 400 16px/1.45 var(--serif);color:var(--fg);margin:10px 0 0}
+.mirdo{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.mirdo button{font:500 13px var(--sans);color:var(--fg);border:1px solid var(--line);border-radius:18px;padding:9px 14px}
+.mirdo button.pri,.woact .pri,.mirdo button.on{background:var(--fg);color:#000;border-color:var(--fg)}
+.mirlock{display:block;margin:6px auto 0;font:500 12px var(--sans);color:var(--dim);text-decoration:underline}
+.mirfoot{color:var(--faint);font:400 12px/1.5 var(--sans);margin:18px 0}
+#mirsh{position:fixed;inset:0;z-index:130;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity .2s}
+#mirsh.on{opacity:1;pointer-events:auto}
+.mirshb{width:100%;max-width:560px;margin:0 auto;background:#0e0e0e;border-top:1px solid var(--line);padding:18px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(30px);transition:transform .25s}
+#mirsh.on .mirshb{transform:none}.mirshb b{font:400 22px var(--serif)}
+.mirshb textarea,.mirshb input,.woinp{width:100%;box-sizing:border-box;background:#141414;border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:12px;font:400 16px var(--serif);margin:10px 0}
+.wocard{margin-top:6px}
+.wotime{font:500 15px var(--sans);font-variant-numeric:tabular-nums;color:var(--dim)}
+.wofin{font:500 13px var(--sans)!important;border:1px solid var(--line)!important;border-radius:16px;padding:7px 14px!important;min-height:0!important}
+.woprog{display:flex;gap:4px;margin:4px 0 22px}.woprog i{flex:1;height:2px;background:var(--line)}.woprog i.d{background:var(--dim)}.woprog i.c{background:var(--fg)}
+.woname{display:block;width:100%;text-align:center;color:var(--fg);font:400 34px/1.1 var(--serif)}
+.woname span{display:block;margin-top:6px;font:500 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.woset{text-align:center;margin-top:18px;font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.wodots{display:flex;justify-content:center;gap:8px;margin:10px 0 18px}.wodots i{width:9px;height:9px;border-radius:50%;border:1px solid var(--dim)}.wodots i.c{border-color:var(--fg)}.wodots i.d{background:var(--fg);border-color:var(--fg)}.wodots i.p{background:var(--dim);border-color:var(--dim)}
+.wobig{display:flex;align-items:center;justify-content:center;gap:26px;margin:8px 0}
+.wobig>button{width:50px;height:50px;border-radius:50%;border:1px solid var(--line);color:var(--fg);font:300 26px var(--sans)}
+.wobig>div{min-width:120px;text-align:center}.wobig b{display:block;font:300 58px/1 var(--sans);font-variant-numeric:tabular-nums}.wobig small{font:500 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.woact{display:flex;gap:10px;margin:22px 0 10px}.woact button{flex:1;padding:15px;border:1px solid var(--line);border-radius:28px;color:var(--fg);font:500 15px var(--sans)}
+.woact.sm button{padding:10px;font-size:12px;color:var(--dim)}.woact button:disabled{opacity:.3}
+.wonext{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}.wonext p{margin:8px 0 2px;font:400 19px var(--serif)}.wonext small{color:var(--dim);font:400 13px var(--sans)}
+.worest{position:fixed;inset:0;z-index:4;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px}
+.worest b{font:200 92px/1 var(--sans);font-variant-numeric:tabular-nums;margin:14px 0 6px}.worest .woact{width:100%;max-width:360px}.worest>.pri{padding:15px 40px;border-radius:28px;background:var(--fg);color:#000;font:500 15px var(--sans)}
+.wohint{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 18px;position:relative}.wohint p{margin:6px 0 0;font:400 15px/1.4 var(--serif)}.wohint button{position:absolute;right:12px;top:10px;font:500 11px var(--sans);color:var(--faint)}
+.wodemo{aspect-ratio:16/10;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--dim);font:400 14px/1.4 var(--serif);margin:12px 0}
+.woex{display:flex;flex-direction:column;align-items:flex-start;width:100%;padding:12px 0;border-bottom:1px solid var(--line);color:var(--fg)}.woex span{font:400 17px var(--serif)}.woex small{color:var(--dim);font:400 12px var(--sans);margin-top:2px}
+.wobx{border-top:1px solid var(--line);padding:10px 0}.wobx b{font:400 17px var(--serif)}
+.wobf{display:flex;gap:8px;align-items:flex-end;margin-top:6px}.wobf label{flex:1;font:500 9px var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--dim)}
+.wobf input{width:100%;box-sizing:border-box;background:#141414;border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:8px;font:400 16px var(--sans);margin-top:4px}
+.wobf button{color:var(--dim);font-size:22px;padding:6px 8px}
+.wosum{text-align:center;padding-top:30px}
 </style></head><body><script>if(/^1$/.test('__LAB__'))document.write('<div id="labtag">LAB · TEST DATA</div>')</script>
 <div id="app">
 <header><span class="lab" style="color:var(--fg);letter-spacing:.42em">Momentum<button id="brain" aria-label="What R.O.D.G.E.R. is running on"><i id="bwifi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 15.9a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19.2" r="1.3" fill="currentColor" stroke="none"/></svg></i><i id="bgo"></i><i id="bgq"></i><i id="bpc"></i><i id="bsrc"></i></button><button id="hmem" aria-label="Memory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button><button id="hfid" aria-label="Use Face ID"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9.5v1M15 9.5v1M12 9.5v3.5h-1M9.5 15.5a3.5 3.5 0 0 0 5 0"/></svg></button><i id="sync"></i></span><span class="lab" id="hdate"></span></header>
@@ -1189,18 +1252,228 @@ setInterval(()=>{if(tab==='focus'||F.run)renderFocus()},1000);
  R.addEventListener('pointerdown',e=>{if(F.run)return;const b=R.getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2,d=Math.hypot(x,y);if(d<b.width*.3)return;on=true;last=null;R.setPointerCapture(e.pointerId);set(e);e.preventDefault()});
  R.addEventListener('pointermove',e=>{if(on)set(e)});const end=()=>{if(!on)return;on=false;F.left=F.total;fsave();renderFocus()};R.addEventListener('pointerup',end);R.addEventListener('pointercancel',end)})();
 
+
+/* ===== 05 Genesis: one relationship layer over the records Momentum already keeps ===== */
+/* Nothing is copied: records are read fresh from their sources (Today, moods, workouts, Library, Rodger's memories) every time,
+   so edits and deletions flow through at once. Genesis stores only Sam's corrections, his own notes and Rodger's last reflection. */
+const MIR=[
+ ['life','Life','Live','Existence.','<circle r="8.5"/><path d="M0 -11V11"/><circle cx="0" cy="0" r="1.7" fill="currentColor"/>'],
+ ['wellbeing','Wellbeing','Restore','Harmony.','<circle r="9"/><path d="M0 -9C-4.5 -6 -4.5 -2 0 0C4.5 2 4.5 6 0 9M0 -9C4.5 -6 4.5 -2 0 0C-4.5 2 -4.5 6 0 9"/>'],
+ ['self','Self','Understand','Identity.','<path d="M0 -10C7.5 -5 7.5 5 0 10C-7.5 5 -7.5 -5 0 -10Z"/><path d="M0 -10V-2.6M0 2.6V10"/><circle r="2.6"/>'],
+ ['knowledge','Knowledge','Discover','Understanding.','<path d="M-8 -10L0 -3L8 -10M0 -10V4.5"/><circle cx="0" cy="7.5" r="3"/>'],
+ ['connection','Connection','Belong','Union.','<circle cx="-3.8" r="6.6"/><circle cx="3.8" r="6.6"/><circle cx="0.4" cy="0" r="1.1" fill="currentColor"/>'],
+ ['creation','Creation','Create','Emergence.','<path id="mcp" d="M0 -1.4C-3.6 -4 -3.4 -8 0 -11C3.4 -8 3.6 -4 0 -1.4Z"/><path d="M0 -1.4C-3.6 -4 -3.4 -8 0 -11C3.4 -8 3.6 -4 0 -1.4Z" transform="rotate(120 0 1.2)"/><path d="M0 -1.4C-3.6 -4 -3.4 -8 0 -11C3.4 -8 3.6 -4 0 -1.4Z" transform="rotate(240 0 1.2)"/><circle cx="0" cy="1.2" r="2.6"/>'],
+ ['experience','Experience','Become','Metamorphosis.','<path d="M-10 0L-3.5 -5.5Q0 -7 3.5 -5.5L10 0L3.5 5.5Q0 7 -3.5 5.5Z"/><path d="M0 -11V-4.2M0 4.2V11M0 -4.2C-3 -3.2 -2.6 -.4 0 0C2.6 .4 3 3.2 0 4.2"/>']];
+const MIRM=Object.fromEntries(MIR.map(m=>[m[0],m]));
+function mirSig(k,px){return '<svg class="mirsg" viewBox="-12.5 -12.5 25 25" width="'+px+'" height="'+px+'" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+MIRM[k][4]+'</svg>'}
+const GEN_KW={
+ life:['home','house','clean','tidy','shop','bill','bank','money','rent','admin','laundry','cook','errand','car','post','appointment','work','job','shift','pay','budget','chore','plan'],
+ wellbeing:['gym','workout','train','run','walk','swim','sleep','rest','stretch','yoga','doctor','dentist','medication','meds','water','eat','meal','health','tired','ill','sore','relax','calm','breathe','meditat','recover'],
+ self:['journal','reflect','feel','feeling','mood','therapy','anxious','anxiety','stress','confidence','identity','value','habit','shadow','honest','myself','goal','intention'],
+ knowledge:['read','book','study','learn','course','lesson','research','exam','revise','revision','homework','library','language','skill','practise','practice','tutorial'],
+ connection:['friend','mum','dad','mom','family','brother','sister','nan','gran','call','text','message','party','date','meet','visit','birthday','partner','people','together'],
+ creation:['write','writing','draw','paint','music','song','guitar','piano','build','make','design','code','project','idea','create','craft','edit','video','photo','spell','sigil'],
+ experience:['trip','travel','holiday','concert','gig','film','movie','game','festival','museum','walk in','adventure','new','explore','dream','tarot','event','show']};
+const GEN_MF={people:'connection',places:'experience',experiences:'experience',self:'self',knowledge:'knowledge'};
+function genLoad(){if(genLoad.d)return genLoad.d;let d={};try{d=JSON.parse(store('genesis')||'{}')}catch(e){}d.corr=d.corr||{};d.notes=d.notes||[];d.fix=d.fix||[];d.rod=d.rod||{};d.hide=d.hide||{};return genLoad.d=d}
+function genSave(){try{store('genesis',JSON.stringify(genLoad()));return true}catch(e){toast('Couldn’t save on this phone');return false}}
+function genPill(text){const s=' '+String(text||'').toLowerCase()+' ',o=[];for(const k in GEN_KW)if(GEN_KW[k].some(w=>s.includes(' '+w)))o.push(k);return o}
+function genPrivate(){return !gLockOn()||!!GL.ok}
+/* every record, read fresh. kind: recorded (logged by the app) · stated (Sam's own words) */
+function genRecords(){const R=[],T=today();
+ Object.values(S.items||{}).forEach(it=>{if(!it||!it.title)return;const P=genPill(it.title+' '+(it.notes||'')),dn=Object.keys(it.done||{}).sort();
+  dn.forEach(d=>R.push({id:'task:'+it.id+':'+d,src:'Today',open:['task',it.id],kind:'recorded',date:d,text:'Completed “'+it.title+'”',p:P,done:1}));
+  if(it.date&&it.date>=T&&!dn.includes(it.date))R.push({id:'task:'+it.id,src:'Today',open:['task',it.id],kind:'recorded',date:it.date,text:'Planned “'+it.title+'”',p:P,plan:1})});
+ Object.entries(S.moods||{}).forEach(([d,m])=>{if(!m)return;if(m.v!=null)R.push({id:'mood:'+d,src:'Mood',open:['mood',d],kind:'recorded',date:d,text:'Mood: '+MOODS[m.v][0],p:['wellbeing'],mood:m.v});
+  if(m.note&&m.note.trim())R.push({id:'note:'+d,src:'Reflection',open:['mood',d],kind:'stated',date:d,text:'You wrote: “'+m.note.trim().slice(0,200)+'”',p:['self'].concat(genPill(m.note))})});
+ woLoad().log.forEach(w=>{const n=w.sets.filter(s=>s.reps>0).length;R.push({id:'wo:'+w.id,src:'Workouts',open:['wo',w.id],kind:'recorded',date:w.day,text:'Workout: '+w.name+' · '+n+' set'+(n===1?'':'s')+(w.mins?' · '+w.mins+' min':''),p:['wellbeing'],wo:1})});
+ try{const L=libLoad();Object.values(L.ent).forEach(u=>R.push({id:'lib:'+u.id,src:'Library',open:['lib',u.id],kind:u.kind==='ref'?'recorded':'stated',date:u.ts?new Date(u.ts).toISOString().slice(0,10):'',text:'Library entry: '+u.title,p:['knowledge'].concat(genPill(u.title+' '+(u.text||'')))}));
+  Object.entries(L.notes).forEach(([id,n])=>{const s=libSubj(id);R.push({id:'libn:'+id,src:'Library',open:['lib',id],kind:'stated',date:'',text:'Your note on '+(s?s.title:'an entry')+': “'+String(n).slice(0,140)+'”',p:['knowledge'].concat(genPill(n))})})}catch(e){}
+ if(genPrivate()){let M=[];try{M=(typeof MEMS!=='undefined'&&MEMS.length?MEMS:JSON.parse(store('garyMemCache')||'[]'))}catch(e){}
+  M.slice(0,400).forEach(m=>{const t=m.title||mTitle(m),P=[GEN_MF[m.folder]].filter(Boolean).concat(genPill(t+' '+(m.summary||'')));if(!P.length)return;
+   R.push({id:'mem:'+m.id,src:'Rodger’s memory',open:['mem',m.id],kind:'stated',date:(m.happened||m.updated_at||'').slice(0,10),text:t+(m.summary?' — '+String(m.summary).slice(0,160):''),p:P})})}
+ genLoad().notes.forEach(n=>R.push({id:'gn:'+n.id,src:'Mirror',open:['gn',n.id],kind:'stated',date:n.day,text:(n.t==='fix'?'Your correction: ':'You noted: ')+'“'+n.text+'”',p:[n.p]}));
+ return R}
+function genFor(p){const C=genLoad().corr;return genRecords().filter(r=>{const c=C[p+'|'+r.id];return c==='yes'||(c!=='no'&&r.p.includes(p))}).sort((a,b)=>(b.date||'').localeCompare(a.date||''))}
+/* counted patterns, each labelled with what it is. Associations never claim cause. */
+function genObserve(p,R){const T=today(),wk=addDays(T,-6),pw=addDays(T,-13),inW=r=>r.date>=wk&&r.date<=T,inP=r=>r.date>=pw&&r.date<wk,O=[],pl=n=>n===1?'':'s';
+ const done=R.filter(r=>r.done),dW=done.filter(inW).length,dP=done.filter(inP).length,plan=R.filter(r=>r.plan),hid=genLoad().hide;
+ if(p==='wellbeing'){const mo=R.filter(r=>r.mood!=null),mW=mo.filter(inW),mP=mo.filter(inP),av=a=>a.reduce((s,r)=>s+r.mood,0)/a.length;
+  if(mW.length>=3&&mP.length>=3){const a=av(mW),b=av(mP);O.push({k:'mood',kind:'Recorded',t:Math.abs(a-b)<.4?'Your mood this week has been much like last week, mostly “'+MOODS[Math.round(a)][0]+'”.':'Your logged mood has been '+(a>b?'lighter':'heavier')+' this week than last ('+MOODS[Math.round(b)][0]+' → '+MOODS[Math.round(a)][0]+').',ev:mW.concat(mP)})}
+  else if(mW.length)O.push({k:'mood',kind:'Recorded',t:'You logged your mood on '+mW.length+' day'+pl(mW.length)+' this week, most recently “'+MOODS[mW[0].mood][0]+'”.',ev:mW});
+  const wo=R.filter(r=>r.wo),wW=wo.filter(inW),wP=wo.filter(inP);if(wW.length||wP.length)O.push({k:'wo',kind:'Recorded',t:wW.length+' workout'+pl(wW.length)+' this week'+(wP.length?', '+wP.length+' last week':'')+'.',ev:wW.concat(wP)});
+  const days=[...new Set(wo.map(r=>r.date))],withW=mo.filter(r=>days.includes(r.date)),noW=mo.filter(r=>!days.includes(r.date));
+  if(withW.length>=3&&noW.length>=3){const a=av(withW),b=av(noW);if(Math.abs(a-b)>=.5)O.push({k:'assoc',kind:'Observed association',t:'On days you trained, your mood was logged as '+(a>b?'better':'lower')+' on average. That’s a pattern, not proof that one causes the other.',ev:withW.concat(noW)})}
+  const low=mo.filter(r=>r.date>=addDays(T,-2)&&r.mood<=1);if(low.length)O.push({k:'low',kind:'Worth attention',t:'You logged “'+MOODS[low[0].mood][0]+'” recently. Rest counts here too.',ev:low})}
+ if(dW||dP)O.push({k:'done',kind:'Recorded',t:'You completed '+dW+' '+MIRM[p][1].toLowerCase()+' thing'+pl(dW)+' this week'+(dP?' and '+dP+' the week before':'')+'.',ev:done.filter(r=>inW(r)||inP(r))});
+ const late=R.filter(r=>r.plan&&r.date===T);if(late.length)O.push({k:'today',kind:'Today',t:late.length+' still planned for today: '+late[0].text.replace(/^Planned /,'')+(late.length>1?' and more':'')+'.',ev:late});
+ else if(plan.length)O.push({k:'ahead',kind:'Coming up',t:plan.length+' planned ahead, next on '+genDay(plan[plan.length-1].date)+'.',ev:plan.slice(-5)});
+ const said=R.find(r=>r.kind==='stated'&&r.src!=='Rodger’s memory');if(said)O.push({k:'said',kind:'In your words',t:said.text,ev:[said]});
+ return O.filter(o=>!hid[p+'|'+o.k+'|'+o.t])}
+function genDay(d){if(!d)return '';if(d===today())return 'today';if(d===addDays(today(),-1))return 'yesterday';if(d===addDays(today(),1))return 'tomorrow';const x=parseISO(d);return x.getDate()+' '+MON[x.getMonth()].slice(0,3)}
+/* the Genesis summary Rodger receives with every ordinary message (chat and voice). Not sent in guest mode.
+   His own memories are left out here because he already recalls them himself. */
+function genBrief(){try{if(gGuest())return null;const T=today(),wk=addDays(T,-13),mine=r=>r.src!=='Rodger’s memory',obs=[],seen=new Set(),rec=[];
+ MIR.forEach(m=>{const R=genFor(m[0]).filter(mine);genObserve(m[0],R).filter(o=>o.k!=='said').slice(0,2).forEach(o=>obs.push(m[1]+' ('+o.kind.toLowerCase()+'): '+o.t))});
+ genRecords().filter(mine).filter(r=>r.date&&r.date>=wk&&r.date<=T).sort((a,b)=>b.date.localeCompare(a.date)).forEach(r=>{if(rec.length<16&&!seen.has(r.text)){seen.add(r.text);rec.push(r.date+' · '+(r.kind==='stated'?'his words':'recorded')+' · '+r.text)}});
+ const G=genLoad();return {observed:obs,recent:rec,corrections:G.fix.slice(-10).map(f=>MIRM[f.p][1]+': '+f.text)}}catch(e){return null}}
+/* for Rodger and other parts of Momentum */
+window.MomentumGenesis={brief:genBrief,records:genRecords,mirror:p=>({records:genFor(p),observed:genObserve(p,genFor(p))})};
+
+/* ---------- The Seven Mirrors ---------- */
+const MIRV={p:null};
+function mirRow(){return '<div class="sec"><span class="lab">The seven mirrors</span></div><div class="mirrow">'+MIR.map(m=>'<button data-mir="'+m[0]+'" aria-label="'+m[1]+'">'+mirSig(m[0],34)+'<span>'+m[1]+'</span></button>').join('')+'</div>'}
+function mirOpen(p){MIRV.p=p;let el=$('mir');if(!el){el=document.createElement('div');el.id='mir';document.body.appendChild(el)}buzz(6);mirDraw();requestAnimationFrame(()=>el.classList.add('on'));if(!$('mir').dataset.w){$('mir').dataset.w=1;mirWire()}}
+function mirClose(){const el=$('mir');if(el)el.classList.remove('on');MIRV.p=null}
+function mirDraw(keep){const p=MIRV.p,m=MIRM[p],el=$('mir'),y=el.scrollTop,R=genFor(p),O=genObserve(p,R),G=genLoad(),rd=G.rod[p];
+ const ev=r=>'<div class="mirev" data-id="'+esc(r.id)+'"><span class="mirk '+r.kind+'">'+(r.kind==='stated'?'Your words':'Recorded')+'</span><p>'+esc(r.text)+'</p><small>'+esc(r.src)+(r.date?' · '+genDay(r.date):'')+'</small><button data-unlink="'+esc(r.id)+'">Not part of '+m[1]+'</button></div>';
+ const rod=rd&&rd.say?'<div class="mirrod"><div class="lab">Rodger</div><p class="prose">'+esc(rd.say)+'</p>'+(rd.unsure?'<p class="mirun">'+esc(rd.unsure)+'</p>':'')
+  +(rd.cites&&rd.cites.length?'<details class="mirwhy"><summary>What this is based on</summary>'+R.filter(r=>rd.cites.includes(r.id)).map(ev).join('')+'</details>':'')
+  +'<div class="mirdo">'+(rd.ask?'<button data-talk="1">Talk it through</button>':'')+(rd.next?'<button data-next="1">'+esc(rd.next)+'</button>':'')+'<button data-wrong="rod">That’s not right</button></div>'+(rd.ask?'<p class="mirask">'+esc(rd.ask)+'</p>':'')+'</div>'
+  :'<div class="mirrod"><div class="lab">Rodger</div><p class="mirun" id="mirrs">'+(MIRV.busy?'Rodger is reflecting…':!CS?'Sign in under You → Settings to hear Rodger’s reflection.':gGuest()?'Unlock with Face ID to hear Rodger’s reflection.':R.length?'':'Nothing is linked to '+m[1]+' yet. As you use Momentum, it gathers here.')+'</p></div>';
+ el.innerHTML='<div class="mirbar"><button id="mirx" aria-label="Back">'+bkRet()+'</button><span></span></div><div class="mirin">'
+  +'<div class="mirhero">'+mirSig(p,92)+'</div><h2>'+m[1]+'</h2><div class="mirverb">'+m[2]+'</div>'
+  +(!genPrivate()?'<button class="mirlock" id="mirlock">Unlock with Face ID to include Rodger’s memories</button>':'')
+  +'<div class="sec"><span class="lab">Reflection</span></div>'
+  +(O.length?O.map((o,i)=>(i===3?'<details class="mirall mirmore"><summary>More reflections<span>'+(O.length-3)+'</span></summary>':'')+'<div class="mirobs"><span class="mirk">'+o.kind+'</span><p class="prose">'+esc(o.t)+'</p><details class="mirwhy"><summary>Why</summary>'+o.ev.slice(0,12).map(ev).join('')+'</details><button class="mirhide" data-hide="'+i+'">Dismiss</button></div>').join('')+(O.length>3?'</details>':''):'<p class="empty">Nothing to reflect on yet.</p>')
+  +rod
+  +(p==='wellbeing'?'<div class="sec"><span class="lab">Workouts</span></div>'+woCard():'')
+  +'<div class="sec"><span class="lab">Develop</span></div><div class="mirdo"><button data-add="1">Add something to Today</button><button data-dev="1">Note a development</button>'+(p==='self'||p==='wellbeing'?'<button data-mood="1">Mood and reflection</button>':'')+(p==='knowledge'||p==='experience'||p==='creation'?'<button data-lib="1">Open the Library</button>':'')+(p==='experience'||p==='connection'?'<button data-tl="1">Timeline</button>':'')+'</div>'
+  +'<details class="mirall"><summary>Everything connected<span>'+R.length+'</span></summary>'+(R.slice(0,60).map(ev).join('')||'<p class="empty">Nothing yet.</p>')+'</details>'
+  +'<p class="mirfoot">Records stay where they were made. Linking comes from the words in them, and you can unlink anything.</p></div>';
+ if(keep)el.scrollTop=y;else el.scrollTop=0;
+ if(!rd&&R.length&&!MIRV.busy&&navigator.onLine)mirAsk(p)}
+async function mirAsk(p){if(gGuest()||!CS)return;MIRV.busy=true;const s=$('mirrs');if(s)s.textContent='Rodger is reflecting…';
+ const R=genFor(p),O=genObserve(p,R),G=genLoad();let j=null;
+ try{const r=await garyFetch({mode:'mirror',pillar:MIRM[p][1],evidence:R.slice(0,40).map(r=>({id:r.id,kind:r.kind,date:r.date,src:r.src,text:r.text})),observed:O.map(o=>o.kind+': '+o.t),corrections:G.fix.filter(f=>f.p===p).map(f=>f.text)});if(r.ok)j=await r.json()}catch(e){}
+ MIRV.busy=false;if(j&&j.say){G.rod[p]=Object.assign(j,{ts:Date.now()});genSave()}
+ if(MIRV.p===p)mirDraw(1);if(!(j&&j.say)){const s=$('mirrs');if(s)s.textContent='Rodger can’t reflect just now. The patterns above are counted from your records.'}}
+function mirWire(){const el=$('mir');
+ el.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const p=MIRV.p,m=MIRM[p],G=genLoad();
+  if(t.id==='mirx')return mirClose();
+  if(t.id==='mirlock'){gGate();setTimeout(()=>mirDraw(1),2500);return}
+  if(t.dataset.unlink){G.corr[p+'|'+t.dataset.unlink]='no';delete G.rod[p];genSave();toast('Unlinked from '+m[1]);return mirDraw(1)}
+  if(t.dataset.hide!=null){const o=genObserve(p,genFor(p))[+t.dataset.hide];if(o){G.hide[p+'|'+o.k+'|'+o.t]=Date.now();genSave()}return mirDraw(1)}
+  if(t.dataset.talk||t.dataset.wrong){const rd=G.rod[p]||{};if(t.dataset.wrong)return mirFix(p);mirClose();go('gary');setTimeout(()=>{const a=$('ask');if(a){a.value='About my '+m[1]+' Mirror: you said “'+rd.say+'” '+(rd.ask||'');a.focus()}},450);return}
+  if(t.dataset.next){mirToday(p,(G.rod[p]||{}).next);return}
+  if(t.dataset.add){mirToday(p,'');return}
+  if(t.dataset.dev){mirNote(p,'dev');return}
+  if(t.dataset.mood){mirClose();go('you');return}
+  if(t.dataset.lib){mirClose();grOpen&&grOpen();return}
+  if(t.dataset.tl){mirClose();go('timeline');return}
+  if(t.dataset.wo){woOpen(t.dataset.wo);return}});
+ let x0=null;el.addEventListener('touchstart',e=>{x0=e.touches[0].clientX<30?e.touches[0].clientX:null},{passive:true});el.addEventListener('touchend',e=>{if(x0!=null&&e.changedTouches[0].clientX-x0>80)mirClose();x0=null})}
+function mirSheet(h,wire){let s=$('mirsh');if(!s){s=document.createElement('div');s.id='mirsh';document.body.appendChild(s)}if(!h){s.classList.remove('on');return}s.innerHTML='<div class="mirshb">'+h+'</div>';s.classList.add('on');s.onclick=e=>{if(e.target===s)mirSheet()};wire(s);const i=s.querySelector('input,textarea');if(i)setTimeout(()=>i.focus(),250)}
+function mirNote(p,t){mirSheet('<b>'+(t==='fix'?'What’s actually true?':'Note a development')+'</b><p class="mirun">'+(t==='fix'?'Rodger will use this instead next time. It’s kept as your correction, apart from what was recorded.':'Rest, a change of direction or something you’ve come to understand all count.')+'</p><textarea id="mirtx" rows="3"></textarea><div class="mirdo"><button data-x>Cancel</button><button data-ok class="pri">Save</button></div>',
+ s=>s.querySelector('.mirdo').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-ok')){const v=$('mirtx').value.trim();if(!v)return;const G=genLoad(),n={id:Date.now().toString(36),p,text:v.slice(0,400),day:today(),t};G.notes.push(n);if(t==='fix'){G.fix.push({p,text:v.slice(0,400),ts:Date.now()});delete G.rod[p]}genSave();toast('Saved')}mirSheet();mirDraw(1)})}
+function mirFix(p){mirNote(p,'fix')}
+/* direction never acts without confirmation: Sam sees the task before it is added to Today */
+function mirToday(p,t){mirSheet('<b>Add to Today</b><input id="mirtt" value="'+esc(t||'')+'" placeholder="What would you like to do?"><div class="mirdo"><button data-d="'+today()+'" class="on">Today</button><button data-d="'+addDays(today(),1)+'">Tomorrow</button></div><div class="mirdo"><button data-x>Cancel</button><button data-ok class="pri">Add</button></div>',
+ s=>{let day=today();s.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{day=b.dataset.d;s.querySelectorAll('[data-d]').forEach(x=>x.classList.toggle('on',x===b))});
+  s.querySelectorAll('.mirdo')[1].onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-ok')){const v=$('mirtt').value.trim();if(!v)return;const id='m'+Date.now().toString(36);
+   S.items[id]={id,title:v.slice(0,140),date:day,time:'',dur:15,prio:'none',repeat:'none',notes:'',created:Date.now(),updated:Date.now(),done:{}};S.dirty.items[id]=1;save();scheduleSync();toast('Added to '+(day===today()?'Today':'tomorrow'))}mirSheet();mirDraw(1)}})}
+
+/* ===== 04 Workouts (in the Wellbeing Mirror for now). Exercise list copied from Synergy; Momentum keeps its own data. ===== */
+/* Device only: localStorage 'workouts' = {plans, log, last:{exId:kg}, cur (the workout in progress)}. Nothing is measured that the phone can't measure. */
+const WO_EX=`Bench press|Chest|Barbell|Flat bench|Feet planted, shoulder blades squeezed; lower to mid-chest, press up and slightly back.;Incline bench press|Chest|Barbell|Incline 30–45°|Bar to upper chest, elbows about 45° from your body.;Dumbbell bench press|Chest|Dumbbells|Flat bench|Lower with control until elbows are just below the bench, press together.;Incline dumbbell press|Chest|Dumbbells|Incline 30–45°|Wrists stacked over elbows; don’t clash the dumbbells at the top.;Chest fly|Chest|Dumbbells|Flat bench|Soft bend in the elbows; open wide until you feel a stretch, then hug back up.;Push-ups|Chest|Bodyweight||Straight line from head to heels; chest to just above the floor.|r;Bent-over row|Back|Barbell||Hinge to about 45°, flat back; pull the bar to your lower ribs.;Dumbbell row|Back|Dumbbells|Flat bench (support)|One hand and knee on the bench; pull the elbow back towards your hip.;Barbell row|Back|Barbell||Brace your core, pull to the belly button, lower under control.;Lat pulldown|Back|Cable||Chest up, pull the bar to your upper chest, don’t lean far back.;Pull-ups|Back|Bodyweight||Start from a dead hang; pull until your chin clears the bar.|r;Seated row|Back|Cable||Sit tall, pull to your stomach, squeeze shoulder blades together.;Shoulder press|Shoulders|Barbell||Ribs down, press overhead and move your head through at the top.;Dumbbell shoulder press|Shoulders|Dumbbells|Upright bench (90°)|Start at ear height, press up without arching your lower back.;Lateral raise|Shoulders|Dumbbells||Lead with the elbows, raise to shoulder height, lower slowly.;Front raise|Shoulders|Dumbbells||Raise to eye level with straight arms and no swinging.;Rear delt fly|Shoulders|Dumbbells||Hinge forward, open the arms out wide, squeeze the back of the shoulders.;Upright row|Shoulders|Barbell||Pull along the body to chest height, elbows leading.;Bicep curl|Arms|Dumbbells||Elbows pinned to your sides; curl up and lower fully.;Hammer curl|Arms|Dumbbells||Palms facing each other the whole time; no swinging.;Preacher curl|Arms|Barbell|Preacher bench|Upper arms flat on the pad; lower until nearly straight.;Tricep extension|Arms|Dumbbells|Flat bench|Elbows point up and stay still; lower behind the head, extend.;Overhead tricep extension|Arms|Dumbbells||Elbows close to your head; lower behind, press back up.;Tricep pushdown|Arms|Cable||Elbows tucked in; push down until your arms are straight.;Squat|Legs|Barbell||Brace, sit down between your hips to at least parallel, knees track over toes.;Goblet squat|Legs|Dumbbells||Hold the weight at your chest, elbows inside your knees at the bottom.;Romanian deadlift|Legs|Barbell||Soft knees, push the hips back, bar close to the legs; stop at mid-shin.;Conventional deadlift|Legs|Barbell||Bar over mid-foot, flat back, push the floor away and stand tall.;Lunges|Legs|Dumbbells||Long step, back knee towards the floor, front knee over the ankle.;Leg extension|Legs|Machine||Pad on the lower shins; straighten fully and lower slowly.;Hamstring curl|Legs|Machine||Hips pressed into the pad; curl the heels towards you.;Calf raise|Legs|Machine||Full stretch at the bottom, pause at the top.;Plank|Core|Bodyweight||Elbows under shoulders, body in one straight line, breathe.|t;Crunch|Core|Bodyweight||Lift the shoulder blades, ribs towards hips, neck relaxed.|r;Leg raise|Core|Bodyweight||Lower back pressed down; lower the legs slowly.|r;Reverse crunch|Core|Bodyweight||Curl the hips off the floor using your abs, not momentum.|r;Russian twist|Core|Bodyweight||Lean back slightly, rotate from the ribs, not the arms.|r;Cable crunch|Core|Cable||Kneel, hold the rope by your head, curl down through the spine.`
+ .split(/;(?! )/).map(s=>{const[n,mu,eq,bench,cue,m]=s.split('|');return{id:n.toLowerCase().replace(/\W+/g,'-'),n,mu,eq,bench,cue,m:m||'wr'}});
+const WO_EXM=Object.fromEntries(WO_EX.map(x=>[x.id,x]));
+function woLoad(){if(woLoad.d)return woLoad.d;let d={};try{d=JSON.parse(store('workouts')||'{}')}catch(e){}d.plans=d.plans||[];d.log=d.log||[];d.last=d.last||{};return woLoad.d=d}
+function woSave(){try{store('workouts',JSON.stringify(woLoad()));return true}catch(e){toast('Couldn’t save on this phone');return false}}
+function woW(x){return x==null||x===''?'':(Math.round(x*100)/100)+' kg'}
+/* records, from completed sets only: heaviest weight and best estimated one-rep max (Epley) per exercise */
+function woPRs(){const P={};woLoad().log.forEach(w=>w.sets.forEach(s=>{if(!(s.reps>0))return;const e=WO_EXM[s.ex];if(!e||e.m!=='wr')return;const p=P[s.ex]=P[s.ex]||{w:0,e1:0};p.w=Math.max(p.w,+s.w||0);p.e1=Math.max(p.e1,(+s.w||0)*(1+s.reps/30))}));return P}
+function woCard(){const d=woLoad(),c=d.cur,last=d.log[d.log.length-1];
+ return '<div class="mirdo wocard">'+(c?'<button data-wo="cur" class="pri">Continue '+esc(c.name)+'</button>':'')+d.plans.map(p=>'<button data-wo="'+p.id+'">'+esc(p.name)+'</button>').join('')+'<button data-wo="new">+ New workout</button>'+(d.log.length?'<button data-wo="hist">History</button>':'')+'</div>'
+  +(last?'<p class="mirun">Last: '+esc(last.name)+', '+genDay(last.day)+'.</p>':'')}
+function woOpen(k){if(k==='new')return woBuild();if(k==='hist')return woHist();const d=woLoad();if(k!=='cur'){const p=d.plans.find(x=>x.id===k);if(!p)return;if(d.cur&&!confirm('Replace the workout in progress?'))return;
+  d.cur={id:Date.now().toString(36),plan:p.id,name:p.name,start:Date.now(),i:0,set:1,ex:p.ex.map(x=>Object.assign({},x,{w:d.last[x.id]!=null?d.last[x.id]:x.w})),sets:[],rest:null};woSave()}
+ woShow();woDraw()}
+function woShow(){let el=$('wo');if(!el){el=document.createElement('div');el.id='wo';document.body.appendChild(el);el.addEventListener('click',woClick)}requestAnimationFrame(()=>el.classList.add('on'))}
+function woHide(){const el=$('wo');if(el)el.classList.remove('on');clearInterval(woDraw.t);if(MIRV.p)mirDraw(1)}
+/* contextual note from Genesis: shown beside the workout, never changes it */
+function woHint(){const T=today(),G=genLoad();if(G.hide['wo|'+T])return '';const R=genFor('wellbeing'),low=R.find(r=>r.mood!=null&&r.date>=addDays(T,-1)&&r.mood<=1),said=R.find(r=>r.kind==='stated'&&r.date>=addDays(T,-1)&&/tired|ill|sick|sore|injur|exhaust|pain/i.test(r.text));
+ const r=said||low;if(!r)return '';return '<div class="wohint"><span class="mirk">Rodger noticed</span><p>'+(said?'You mentioned feeling '+(said.text.match(/tired|ill|sick|sore|injur\w*|exhaust\w*|pain/i)||['off'])[0].toLowerCase()+' '+genDay(r.date)+'.':'You logged “'+MOODS[r.mood][0]+'” '+genDay(r.date)+'.')+' A lighter session, or rest, is a fine choice too.</p><button data-hint="x">Dismiss</button></div>'}
+function woDraw(){const el=$('wo'),d=woLoad(),c=d.cur;clearInterval(woDraw.t);if(!c){woHide();return}el.dataset.v='play';el.onclick=null;
+ const e=c.ex[c.i],x=WO_EXM[e.id]||{n:e.n,eq:'',cue:''},nx=c.ex[c.i+1],nxx=nx&&WO_EXM[nx.id],tm=x.m==='t',nr=x.m!=='wr';
+ const done=c.sets.filter(s=>s.ex===e.id),prev=(d.log.slice().reverse().find(w=>w.sets.some(s=>s.ex===e.id&&s.reps>0))||{sets:[]}).sets.filter(s=>s.ex===e.id&&s.reps>0);
+ const reps=c.reps!=null?c.reps:e.reps;
+ el.innerHTML='<div class="mirbar"><button data-a="close" aria-label="Back">'+bkRet()+'</button><span class="wotime" id="wotime"></span><button data-a="end" class="wofin">Finish</button></div><div class="woin">'
+  +woHint()
+  +'<div class="woprog">'+c.ex.map((q,i)=>'<i class="'+(i<c.i?'d':i===c.i?'c':'')+'"></i>').join('')+'</div>'
+  +'<button class="woname" data-a="demo">'+esc(x.n)+'<span>Form ›</span></button>'
+  +'<div class="woset">Set '+c.set+' of '+e.sets+'</div><div class="wodots">'+Array.from({length:e.sets},(_,i)=>{const s=done[i];return '<i class="'+(s?(s.reps>=s.target?'d':'p'):i===c.set-1?'c':'')+'"></i>'}).join('')+'</div>'
+  +(nr?'':'<div class="wobig"><button data-a="w-">−</button><div><b data-a="wtype">'+(e.w!=null&&e.w!==''?Math.round(e.w*100)/100:'–')+'</b><small>kg</small></div><button data-a="w+">+</button></div>')
+  +'<div class="wobig"><button data-a="r-">−</button><div><b>'+reps+'</b><small>'+(tm?'seconds':'reps')+(reps!==e.reps?' · target '+e.reps:'')+'</small></div><button data-a="r+">+</button></div>'
+  +'<div class="woact"><button data-a="skip">Skip set</button><button data-a="done" class="pri">Done set</button></div>'
+  +(prev.length?'<p class="mirun">Last time: '+prev.map(s=>(s.w?Math.round(s.w*100)/100+'×':'')+s.reps).join(', ')+'</p>':'')
+  +'<div class="wonext"><div class="lab">Up next</div>'+(c.set<e.sets?'<p>'+esc(x.n)+', set '+(c.set+1)+'</p>':nx?'<p><b>'+esc(nxx?nxx.n:nx.n)+'</b></p><small>'+[woW(nx.w),nxx&&nxx.eq,nxx&&nxx.bench].filter(Boolean).map(esc).join(' · ')+'</small>':'<p>Last set. Then finish.</p>')+'</div>'
+  +'<div class="woact sm"><button data-a="prev"'+(c.i?'':' disabled')+'>Previous exercise</button><button data-a="nextex"'+(nx?'':' disabled')+'>Next exercise</button></div></div>'
+  +(c.rest?woRest():'');
+ const tick=()=>{const t=$('wotime');if(t){const s=Math.floor((Date.now()-c.start)/1000);t.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}if(c.rest)woRestTick()};tick();woDraw.t=setInterval(tick,250)}
+/* rest timer: an end time, not a countdown, so it stays right after locking the phone or leaving the page */
+function woRest(){return '<div class="worest"><div class="lab">Rest</div><b id="worl"></b><div class="woact"><button data-a="rs-">−15s</button><button data-a="rp">'+(woLoad().cur.rest.pause?'Resume':'Pause')+'</button><button data-a="rs+">+15s</button></div><button data-a="rskip" class="pri">Skip rest</button></div>'}
+function woRestTick(){const r=woLoad().cur.rest,left=Math.max(0,Math.ceil(((r.pause||Date.now())-r.end)/-1000)),l=$('worl');if(l)l.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(!r.pause&&left<=0&&!r.rang){r.rang=1;woSave();woBeep();setTimeout(()=>{const c=woLoad().cur;if(c&&c.rest&&c.rest.rang){c.rest=null;woSave();woDraw()}},1200)}}
+function woBeep(){try{const a=woBeep.a=woBeep.a||new (window.AudioContext||window.webkitAudioContext)();[0,.22,.44].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.3,a.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+t+.18);o.connect(g).connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+.2)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([120,80,120])}catch(e){}}
+function woClick(ev){const b=ev.target.closest('button,[data-a]');if(!b)return;const a=b.dataset.a,d=woLoad(),c=d.cur;if(a==='close')return woHide();if($('wo').dataset.v!=='play')return;if(b.dataset.hint){genLoad().hide['wo|'+today()]=1;genSave();return woDraw()}if(!c)return;const e=c.ex[c.i];
+ try{if(!woBeep.a&&(a==='done'||a==='skip'))woBeep.a=new (window.AudioContext||window.webkitAudioContext)()}catch(x){}
+ if(a==='close')return woHide();
+ if(a==='demo')return woDemo(e.id);
+ if(a==='w-'||a==='w+'){e.w=Math.max(0,(+e.w||0)+(a==='w+'?2.5:-2.5));d.last[e.id]=e.w}
+ if(a==='wtype'){const v=prompt('Weight in kg',e.w!=null?e.w:'');if(v===null)return;const n=parseFloat(String(v).replace(',','.'));if(isNaN(n)||n<0)return;e.w=n;d.last[e.id]=n}
+ if(a==='r-'||a==='r+'){const r=(c.reps!=null?c.reps:e.reps)+(a==='r+'?1:-1);c.reps=Math.max(0,r)}
+ if(a==='done'||a==='skip'){buzz(8);c.sets.push({ex:e.id,set:c.set,w:WO_EXM[e.id]&&WO_EXM[e.id].m==='wr'?(+e.w||0):0,target:e.reps,reps:a==='skip'?0:(c.reps!=null?c.reps:e.reps),ts:Date.now()});c.reps=null;
+  if(c.set<e.sets)c.set++;else if(c.i<c.ex.length-1){c.i++;c.set=1}else{woSave();return woFinish()}
+  if(a==='done'&&e.rest)c.rest={end:Date.now()+e.rest*1000}}
+ if(a==='rs-'||a==='rs+'){c.rest.end+=a==='rs+'?15000:-15000;c.rest.rang=0}
+ if(a==='rp'){if(c.rest.pause){c.rest.end+=Date.now()-c.rest.pause;c.rest.pause=0}else c.rest.pause=Date.now()}
+ if(a==='rskip')c.rest=null;
+ if(a==='prev'&&c.i){c.i--;c.set=Math.min(c.ex[c.i].sets,c.sets.filter(s=>s.ex===c.ex[c.i].id).length+1)}
+ if(a==='nextex'&&c.i<c.ex.length-1){c.i++;c.set=Math.min(c.ex[c.i].sets,c.sets.filter(s=>s.ex===c.ex[c.i].id).length+1)}
+ if(a==='end'){if(!c.sets.length){if(confirm('Discard this workout? Nothing has been recorded yet.')){d.cur=null;woSave();return woHide()}return}return woFinish()}
+ woSave();woDraw()}
+function woFinish(){const d=woLoad(),c=d.cur,before=woPRs(),mins=Math.round((Date.now()-c.start)/60000);
+ d.log.push({id:c.id,plan:c.plan,name:c.name,day:today(),start:c.start,end:Date.now(),mins,sets:c.sets});c.ex.forEach(e=>{if(e.w!=null&&e.w!=='')d.last[e.id]=e.w});
+ const p=d.plans.find(x=>x.id===c.plan);if(p)p.ex.forEach(x=>{if(d.last[x.id]!=null)x.w=d.last[x.id]});d.cur=null;woSave();
+ const after=woPRs(),news=Object.keys(after).filter(k=>after[k].w>((before[k]||{}).w||0)).map(k=>WO_EXM[k].n+' '+woW(after[k].w));
+ const n=c.sets.filter(s=>s.reps>0).length,part=c.sets.filter(s=>s.reps>0&&s.reps<s.target).length;
+ $('wo').innerHTML='<div class="mirbar"><button data-a="close" aria-label="Back">'+bkRet()+'</button><span></span></div><div class="woin wosum"><div class="lab">Saved</div><h2>'+esc(c.name)+'</h2><p class="prose">'+mins+' min · '+n+' set'+(n===1?'':'s')+(part?' · '+part+' cut short, and that’s fine':'')+'.</p>'+(news.length?'<div class="lab" style="margin-top:20px">Heaviest yet</div><p class="prose">'+news.map(esc).join('<br>')+'</p>':'')+'<p class="mirun">Weights are remembered for next time. Every set is kept in History.</p></div>';
+ $('wo').dataset.v='sum'}
+function woDemo(id){const x=WO_EXM[id];if(!x)return;mirSheet('<b>'+esc(x.n)+'</b><div class="wodemo">No demonstration clip yet. Clips will play here once they’re made, all in one style.</div><div class="lab">Form</div><p class="prose">'+esc(x.cue)+'</p><p class="mirun">'+[x.mu,x.eq,x.bench].filter(Boolean).map(esc).join(' · ')+'</p><div class="mirdo"><button data-x class="pri">Back to the workout</button></div>',s=>s.querySelector('.mirdo').onclick=()=>mirSheet())}
+function woHist(){const d=woLoad(),P=woPRs();woShow();clearInterval(woDraw.t);$('wo').dataset.v='hist';
+ $('wo').innerHTML='<div class="mirbar"><button data-a="close" aria-label="Back">'+bkRet()+'</button><span></span></div><div class="woin"><h2>History</h2>'
+  +(Object.keys(P).length?'<div class="lab">Records</div>'+Object.entries(P).map(([k,p])=>'<div class="li"><span>'+esc(WO_EXM[k].n)+'</span><span>'+woW(p.w)+' · est. 1RM '+woW(Math.round(p.e1*2)/2)+'</span></div>').join(''):'')
+  +'<div class="lab" style="margin-top:22px">Workouts</div>'+d.log.slice().reverse().map(w=>'<details class="mirwhy"><summary>'+esc(w.name)+' · '+genDay(w.day)+'</summary>'+[...new Set(w.sets.map(s=>s.ex))].map(k=>'<p class="mirun">'+esc((WO_EXM[k]||{n:k}).n)+': '+w.sets.filter(s=>s.ex===k).map(s=>s.reps?(s.w?Math.round(s.w*100)/100+'×':'')+s.reps:'skipped').join(', ')+'</p>').join('')+'</details>').join('')
+  +'<p class="mirun" style="margin-top:22px">Apple Watch: a web app can’t read heart rate, calories or Watch workouts, or send alerts to the Watch, so none are shown. That needs a native iPhone app.</p></div>';
+ }
+/* builder: pick exercises, set sets, reps, rest. Weight defaults to the last one you used. */
+function woBuild(){const d=woLoad(),B={name:'',ex:[]};woShow();clearInterval(woDraw.t);const el=$('wo');el.dataset.v='build';let q='';
+ const draw=()=>{const L=WO_EX.filter(x=>!q||(x.n+' '+x.mu+' '+x.eq).toLowerCase().includes(q));
+  el.innerHTML='<div class="mirbar"><button data-a="close" aria-label="Back">'+bkRet()+'</button><span></span><button data-a="save" class="wofin">Save</button></div><div class="woin"><h2>New workout</h2>'
+   +'<input id="wobn" class="woinp" placeholder="Name, e.g. Push day" value="'+esc(B.name)+'">'
+   +(B.ex.length?'<div class="lab">In this workout</div>'+B.ex.map((e,i)=>'<div class="wobx"><b>'+(i+1)+'. '+esc(WO_EXM[e.id].n)+'</b><div class="wobf">'+[['sets','sets',1,10],['reps',WO_EXM[e.id].m==='t'?'sec':'reps',1,300],['rest','rest s',0,600]].map(([k,l])=>'<label>'+l+'<input type="number" inputmode="numeric" data-i="'+i+'" data-k="'+k+'" value="'+e[k]+'"></label>').join('')+'<button data-rm="'+i+'" aria-label="Remove">×</button></div></div>').join(''):'')
+   +'<div class="lab" style="margin-top:18px">Add exercises</div><input id="wobq" class="woinp" placeholder="Search" value="'+esc(q)+'">'
+   +L.map(x=>'<button class="woex" data-add="'+x.id+'"><span>'+esc(x.n)+'</span><small>'+esc(x.mu+' · '+x.eq)+'</small></button>').join('')+'</div>';
+  $('wobn').oninput=e=>B.name=e.target.value;$('wobq').oninput=e=>{q=e.target.value.toLowerCase();const p=e.target.selectionStart;draw();const i=$('wobq');i.focus();i.setSelectionRange(p,p)};
+  el.querySelectorAll('[data-k]').forEach(i=>i.onchange=()=>{B.ex[+i.dataset.i][i.dataset.k]=Math.max(0,parseInt(i.value)||0)})};
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='close'){el.onclick=null;return}
+  if(b.dataset.add){const x=WO_EXM[b.dataset.add];B.ex.push({id:x.id,n:x.n,sets:3,reps:x.m==='t'?30:10,rest:90,w:d.last[x.id]!=null?d.last[x.id]:''});buzz(5);draw();return}
+  if(b.dataset.rm!=null){B.ex.splice(+b.dataset.rm,1);draw();return}
+  if(b.dataset.a==='save'){if(!B.ex.length){toast('Add at least one exercise');return}d.plans.push({id:'p'+Date.now().toString(36),name:B.name.trim()||'Workout',ex:B.ex});woSave();el.onclick=null;woHide();toast('Saved')}};
+ draw()}
+
 // ---------- YOU
 $('yset').onclick=()=>{buzz(5);sheet('ysh',true);youPart('set',$('ysetb'))};$('yshx').onclick=()=>sheet('ysh',false);new MutationObserver(()=>{if(!$('ysh').classList.contains('on')&&GVP.v)gvStop()}).observe($('ysh'),{attributes:true,attributeFilter:['class']});
 const MOODS=[['rough','#6b5b95'],['low','#7d84b2'],['okay','#9aa0a6'],['good','#c7b88a'],['great','#e8d48b']];
 function localStats(){const days={};let total=0;Object.values(S.items).forEach(it=>Object.keys(it.done||{}).forEach(d=>{days[d]=days[d]||[0,0];days[d][0]++;days[d][1]+=+it.dur||15;total++}));
  let st=0,d=today();if(!days[d])d=addDays(d,-1);while(days[d]){st++;d=addDays(d,-1)}const week=[];for(let i=6;i>=0;i--){const ds=addDays(today(),-i);week.push({date:ds,n:(days[ds]||[0])[0],mins:(days[ds]||[0,0])[1]})}
  return{streak:st,total,week}}
-function renderYou(){youPart('prog',$('ybody'));youPart('mood',$('ymood'));if($('ysh').classList.contains('on'))youPart('set',$('ysetb'))}
+function renderYou(){if(!renderYou.w){renderYou.w=1;$('ybody').addEventListener('click',e=>{const b=e.target.closest('[data-mir]');if(b)mirOpen(b.dataset.mir)})}youPart('prog',$('ybody'));youPart('mood',$('ymood'));if($('ysh').classList.contains('on'))youPart('set',$('ysetb'))}
 function youPart(ysub,b){if(!b)return;
  if(ysub==='prog'){const s=localStats(),wk=s.week.reduce((a,x)=>a+x.n,0),wm=s.week.reduce((a,x)=>a+x.mins,0),mx=Math.max(1,...s.week.map(x=>x.n));
   const past=[];Object.values(S.items).forEach(it=>Object.entries(it.done||{}).forEach(([d,ts])=>past.push([ts,it.title,d])));past.sort((a,b)=>b[0]-a[0]);
   let fut=0;for(let i=1;i<=7;i++)fut+=dayItems(addDays(today(),i)).length;const nowT=new Date().toTimeString().slice(0,5),lefts=dayItems(today()).filter(it=>!isDone(it,today())).sort((a,b)=>((a.time&&a.time<nowT)-(b.time&&b.time<nowT))||0);
-  b.innerHTML='<div class="nums"><div class="num"><span class="lab">Day streak</span><b>'+s.streak+'</b><small>days in a row you did something</small></div><div class="num"><span class="lab">Completed</span><b>'+s.total+'</b><small>things done, all time</small></div></div><div id="ymood" class="card"></div>'+
+  b.innerHTML=mirRow()+'<div class="nums"><div class="num"><span class="lab">Day streak</span><b>'+s.streak+'</b><small>days in a row you did something</small></div><div class="num"><span class="lab">Completed</span><b>'+s.total+'</b><small>things done, all time</small></div></div><div id="ymood" class="card"></div>'+
   '<p class="prose">'+(wk?'This week you finished '+wk+' thing'+(wk>1?'s':'')+', about '+fmtMins(wm)+' of your life sorted.':'This week is a clean page. One small thing starts it.')+'</p>'+
   '<span class="lab">Last 7 days</span><div class="cols">'+s.week.map(x=>'<div><i class="'+(x.n?'':'z')+'" style="height:'+(x.n?Math.max(6,x.n/mx*86):2)+'%"></i><span class="lab" style="font-size:9px">'+'SMTWTFS'[parseISO(x.date).getDay()]+'</span></div>').join('')+'</div>'+
   '<div class="sec" style="margin-top:28px"><span class="lab">Present you</span></div><p class="prose" style="font-size:17px">'+(lefts.length?lefts.length+' left today. Next up: '+esc(lefts[0].title)+'.':'Nothing left today.')+'</p>'+
@@ -1648,7 +1921,7 @@ async function liveStart(again){if(!gUse().live){lvWhy('Voice is switched off, s
  try{LV.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:false,channelCount:1}})}
  catch(e){lvErr('microphone',{error:String(e&&e.name||e)});gWarn('mic',(e&&e.name)==='NotAllowedError'?'Mic blocked - allow it in Settings → Safari → Microphone.':'Mic unavailable - type instead.',{error:String(e&&e.name||e)});LV.stream=null;LV.nomic=true;LV.muted=true;$('lvmute').classList.add('on');$('lvmute').setAttribute('aria-label','Microphone unavailable');setTimeout(()=>{if(LV.on&&LV.nomic){$('live').classList.add('typing');$('lvtype').classList.add('on')}},2600)}
  if(LV.stream)lvMicWire();
- let j;try{const r=await garyFetch({mode:'live',text:'Talk with Rodger',convo:CHAT||'',ctx:garyCtx(),items:garyItems(),voice:vxCur().v,vstyle:vxStyle(vxCur()),try:LV.tries});j=await r.json();if(!j.url)throw 0}
+ let j;try{const r=await garyFetch({mode:'live',text:'Talk with Rodger',convo:CHAT||'',ctx:garyCtx(),genesis:genBrief(),items:garyItems(),voice:vxCur().v,vstyle:vxStyle(vxCur()),try:LV.tries});j=await r.json();if(!j.url)throw 0}
  catch(e){lvErr('pass',{error:String(e&&e.message||e)});gWarn('live_pass','Call didn\'t start - server didn\'t answer.',{error:String(e&&e.message||e)});lvNoShow();return}
  const ws=new WebSocket(j.url);LV.ws=ws;
  ws.onopen=()=>ws.send(JSON.stringify({setup:j.setup}));ws.onmessage=lvMsg;
@@ -2592,7 +2865,7 @@ async function ask(text){text=text.trim();if(talking||!text)return;audioUnlock()
  if(!navigator.onLine){bubble('you',text);bubble('gary',garyOffline(text));gMood('reading',3000);const p=$('p-gary');p.scrollTop=p.scrollHeight;return}
  const VIEW=chView();if(GB.pending)await gOpenSave();talking=true;GTALK=false;bubble('you',text);const a=bubble('gary','');a.classList.add('wait');const p=$('p-gary');p.scrollTop=p.scrollHeight;let got='';
  const ac=new AbortController();let wd=setTimeout(()=>ac.abort(),30000);const pet=()=>{clearTimeout(wd);wd=setTimeout(()=>ac.abort(),30000)};
- try{const r=await garyFetch({text,convo:CHAT,ctx:garyCtx(),items:garyItems(),view:VIEW},ac.signal);
+ try{const r=await garyFetch({text,convo:CHAT,ctx:garyCtx(),genesis:genBrief(),items:garyItems(),view:VIEW},ac.signal);
   if(r.status===404)throw new Error('nofn');if(!r.ok)throw new Error('http '+r.status);
   const rd=r.body.getReader(),dec=new TextDecoder();
   for(;;){const{value,done}=await rd.read();if(done)break;pet();GTALK=true;got+=dec.decode(value,{stream:true});a.textContent=got.split('\x1e')[0];p.scrollTop=p.scrollHeight}
@@ -2656,7 +2929,7 @@ async function poll(){if(!hasPC())return setTimeout(poll,20000);try{const j=awai
 setTimeout(poll,4000);
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.)/.test(location.hostname)))navigator.serviceWorker.register(STATIC?'./sw.js':'/sw.js').catch(()=>{});
 // stay up to date: when a newer Momentum is published, switch to it by itself at a quiet moment (never mid-call or mid-typing)
-const BUILD='20261202004706';let UPD=false;
+const BUILD='20261202012743';let UPD=false;
 async function updCheck(){if(!STATIC||BUILD.startsWith('__')||!navigator.onLine)return;try{const t=await (await fetch('sw.js?'+Date.now(),{cache:'no-store'})).text();const m=t.match(/momentum-(\d+)/);if(m&&m[1]!==BUILD)UPD=true}catch(e){}updApply()}
 function updApply(){if(!UPD)return;const busy=(typeof LV!=='undefined'&&LV.on)||talking||($('ask')&&$('ask').value)||document.querySelector('.sheet.on')||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName));
  if(busy){setTimeout(updApply,15000);return}UPD=false;try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})}catch(e){}setTimeout(()=>location.reload(),400)}
@@ -3654,6 +3927,52 @@ nav button.on svg,nav button.bkon svg{opacity:1;animation:navPulse 2.8s ease-in-
 .lbrow{display:flex;gap:10px;margin-top:18px}.lbrow button{flex:1;padding:12px!important;border-radius:12px;border:1px solid rgba(255,255,255,.18)!important;color:#ece6f2!important;font-size:15px!important}.lbrow .lbpri{background:#c9b8e8!important;color:#16131c!important;border:0!important}
 .lbhelp{margin:0 0 8px;font-size:13.5px;color:#a99cc0}
 #bktoast{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 100px);transform:translateX(-50%);z-index:40;background:#2a2433;color:#f3eefa;padding:10px 16px;border-radius:14px;font:400 14px "BkText",Georgia,serif;opacity:0;transition:opacity .3s;pointer-events:none}#bktoast.on{opacity:1}
+
+.lbcats{position:sticky;top:calc(env(safe-area-inset-top) + 58px);z-index:4;display:flex;gap:8px;overflow-x:auto;padding:6px 18px 10px;scrollbar-width:none;background:linear-gradient(var(--bg2),rgba(0,0,0,0))}
+.lbcats::-webkit-scrollbar{display:none}
+.lbcats button{flex:none;font:400 13px/1 "BkText",Georgia,serif!important;color:var(--ink)!important;opacity:.7;padding:8px 13px!important;border:1px solid var(--line)!important;border-radius:16px}
+.lbcats button.on{opacity:1;background:var(--line)!important}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin:12px 0 6px}
+.tile{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:6px;color:var(--ink)!important;min-width:0}
+.tlimg,.tlart{display:block;width:100%;aspect-ratio:4/5;border-radius:4px;background-repeat:no-repeat;background-size:cover;background-color:rgba(255,255,255,.03);border:1px solid var(--line)}
+.tlart{display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.tlmono{font:400 44px/1 var(--tf),"BkDisplay",Georgia,serif;color:var(--acc)}
+.tile b{font:400 16px/1.2 "BkText",Georgia,serif;margin-top:2px}.tile small{font:400 11.5px/1.3 "BkText",Georgia,serif;color:var(--dim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile.mine .tlart,.tile.mine .tlimg{border-color:var(--acc)}
+.lbopen{cursor:pointer}
+/* subject page */
+#bok .bksubj .sjin{padding-top:4px!important;text-align:center}
+.sjhero{margin:4px auto 10px;width:min(62vw,240px)}
+.sjimg{display:block;width:100%;border-radius:6px}
+.sjart{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%;color:var(--ink)}
+.sjmono{font:400 76px/1 var(--tf),"BkDisplay",Georgia,serif;color:var(--acc)}
+.sjname{margin:6px 0 2px!important;font:400 32px/1.1 var(--tf),"BkDisplay",Georgia,serif!important;color:var(--ink)}
+.sjsub{font:italic 400 15px/1.4 "BkText",Georgia,serif;color:var(--dim)}
+.sjassoc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:14px 0 4px}
+.sjassoc button,.sjcol button{font:400 13px "BkText",Georgia,serif!important;color:var(--ink)!important;padding:5px 11px!important;border:1px solid var(--line)!important;border-radius:14px}
+.sjpersp{display:flex;gap:6px;overflow-x:auto;margin:18px -4px 6px;padding:0 4px 2px;scrollbar-width:none;justify-content:safe center}
+.sjpersp::-webkit-scrollbar{display:none}
+.sjpersp button{flex:none;font:400 14px/1 "BkText",Georgia,serif!important;color:var(--ink)!important;opacity:.6;padding:9px 14px!important;border-bottom:1.5px solid transparent!important}
+.sjpersp button.on{opacity:1;border-bottom-color:var(--acc)!important}
+.sjinfo{text-align:left;margin-top:8px}
+.sjkind{font:700 9px/1 "BkText",Georgia,serif;letter-spacing:.24em;text-transform:uppercase;color:var(--acc);margin:16px 0 8px;text-align:left}
+.sjgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:0}
+.sjgrid div{min-width:0}.sjgrid dt{font:400 11px/1.2 "BkText",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}.sjgrid dd{margin:3px 0 0;font:400 15px/1.35 "BkText",Georgia,serif;color:var(--ink);overflow-wrap:anywhere}
+.sjrel{text-align:left;margin-top:22px}
+.sjcol{border-top:1px solid var(--line)}.sjcol:last-child{border-bottom:1px solid var(--line)}
+.sjcol summary{list-style:none;display:flex;padding:12px 2px;font:400 16px "BkText",Georgia,serif;color:var(--ink);cursor:pointer}.sjcol summary::-webkit-details-marker{display:none}
+.sjcol summary span{margin-left:auto;color:var(--dim);font-size:13px}.sjcol summary::after{content:"›";margin-left:10px;color:var(--dim);transition:transform .2s}.sjcol[open] summary::after{transform:rotate(90deg)}
+.sjcol button{margin:0 6px 8px 0}
+.sjfoot{display:flex;justify-content:center;gap:16px;margin:26px 0 8px}.sjfoot button{font:400 13px "BkText",Georgia,serif!important;color:var(--acc)!important;text-decoration:underline;text-underline-offset:3px}
+.sjbm{font-size:20px!important}
+
+.arpr{display:flex;justify-content:space-evenly;margin:22px 0 4px}
+.arpr button{display:flex!important;flex-direction:column;align-items:center;gap:8px;color:var(--ink)!important;min-width:76px}
+.arpr button span{font:400 11px/1 "BkText",Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.arpr .bksgart{filter:drop-shadow(0 0 4px rgba(200,180,255,.35))}
+.arsh{font:700 9.5px/1 "BkText",Georgia,serif;letter-spacing:.24em;text-transform:uppercase;color:var(--acc);font-style:normal;margin-bottom:8px}
+.arfind{display:block!important;width:100%;text-align:left;padding:9px 0!important;border-bottom:1px solid var(--line)!important;font-style:normal}
+.arfind b{display:block;font:400 17px/1.2 "BkText",Georgia,serif;color:var(--ink)}.arfind small{display:block;margin-top:2px;font:italic 400 13px/1.3 "BkText",Georgia,serif;color:var(--dim)}
 </style>
 <div id="bok" aria-label="The Grimoire">
  <div class="bkv" id="bkhall"></div>
@@ -3712,6 +4031,9 @@ const BK_SIG=[
  ['afternoon','Afternoon','language','The point at its height above the horizon.',['line','point'],'<path d="M-10 6H10"/>'+BK_D(0,-5,2.2)],
  ['evening','Evening','language','The arc sinking below the line of the horizon.',['line','arc'],'<path d="M-10 -3H10M-2 -3A5 5 0 0 0 8 -3"/>'],
  ['return','Return','language','Transition, direction and the previous state: going back the way you came.',['arc','arc','line','circle'],'<path d="M3.6 -11C4 -7.2 2.2 -5.6 -1 -4L-9.5 0L-1 4C2.2 5.6 4 7.2 3.6 11"/><path d="M-9.5 0H-3.6M0.6 0H9.5"/><circle cx="-1.5" r="2.1"/>'],
+ ['spellcraft','Spellcraft','arcana','Intention released through form: a point that becomes a line leaving through an opening.',['opening','line','point'],'<path d="M4.6 -6.6A8 8 0 1 0 4.6 6.6"/><path d="M-2 0H10"/>'+BK_D(-2,0,1.9)],
+ ['tarot','Tarot','arcana','Seeing through the frame of a card: an arc of revelation above a moment held between two lines.',['line','line','arc','point'],'<path d="M-6 -10V10M6 -10V10M-6 -10H6M-6 10H6"/><path d="M-3 3A3 3 0 0 1 3 3"/>'+BK_D(0,-3.5,1.5)],
+ ['dreams','Dreams','arcana','The night mind: a crescent holding three points of what is seen in sleep.',['arc','arc','point'],'<path d="M2.5 -8.5A9 9 0 1 0 2.5 8.5A6.8 6.8 0 1 1 2.5 -8.5Z"/>'+BK_D(5.5,-3,1.1)+BK_D(7.5,1.5,1.1)+BK_D(4.5,5,1.1)],
  ['revelation','Revelation','arcana','What was hidden made known: a point emerging from beneath the lifted veil.',['arc','point'],'<path d="M-9 -2A9 9 0 0 1 9 -2"/>'+BK_D(0,5,2.2)],
  ['veil','Veil','arcana','Layers of concealment over knowledge not yet understood.',['arc','arc'],'<path d="M-9 -1A9 9 0 0 1 9 -1M-9 5A9 9 0 0 1 9 5"/>'],
  ['intention','Intention','arcana','Will given direction: a line rising from the moment through an opening into possibility.',['point','line','opening'],'<path d="M0 7V-3M-3 -1.5A5 5 0 1 1 3 -1.5"/>'+BK_D(0,9,1.9)],
@@ -4077,10 +4399,12 @@ function bkToday(){const day=DNAMES[new Date().getDay()];let sig=null,next=null,
  return {day,sig,next,of:t=>Object.values(R).filter(e=>e.type===t&&e.links&&(e.links.Days||[]).includes('day:'+day.toLowerCase()))}}
 function bkWire(id,el){const read=el.querySelector('.bkread'),v=BK_VOLS.find(x=>x.id===id),say=(t,ch,ent)=>{read.style.opacity=0;read.classList.add('said');setTimeout(()=>{read.innerHTML=bkE(t)+(ent?'<button class="bkrl" data-ent="'+bkE(ent[0])+'">'+bkE(ent[1])+' →</button>':(ch!=null&&v.ch[ch]?'<button class="bkrl" data-ch="'+ch+'">'+bkE(v.ch[ch][0])+' →</button>':''));const b=read.querySelector('.bkrl');if(b)b.onclick=e=>{e.stopPropagation();bkBuzz(6);if(b.dataset.ent)spOpen({v:'entry',id:b.dataset.ent});else bkOpenCh(id,+b.dataset.ch)};read.style.opacity=1},bkRM()?0:200)};
  const svg=el.querySelector('.bkstage svg');
- if(id==='arcana'){const T=bkToday(),card=T.of('tarot')[0];if(bkWire.arc)removeEventListener('message',bkWire.arc);
-  bkWire.arc=e=>{const d=e.data;if(!d||!d.arcana||!document.body.contains(el))return;if(d.name){bkBuzz(6);say(d.name+': '+d.mean)}
-   else if(d.awake){bkBuzz(10);say(card?'The artefact stirs. Today’s card is '+card.name+(card.mean&&card.mean[T.day]?': '+card.mean[T.day].toLowerCase():'')+'.':'The artefact stirs. Arcana holds what is revealed: the Tarot, rituals, deities and the elements.',0,card?[card.id,card.name]:null)}};
-  addEventListener('message',bkWire.arc)}
+ if(id==='arcana'){if(bkWire.arc)removeEventListener('message',bkWire.arc);
+  bkWire.arc=e=>{const m=e.data;if(!m||!m.arcana||!document.body.contains(el))return;
+   if(m.name){bkBuzz(6);const P=ARC_PILLARS[m.name];arcShow(read,m.name+(P?' · '+P[0]:''),P?arcFind(P[1]).slice(0,3):[])}
+   else if(m.awake){bkBuzz(10);arcShow(read,'Worth discovering',arcDiscover())}};
+  addEventListener('message',bkWire.arc);
+  el.querySelectorAll('.arpr button').forEach(b=>b.onclick=()=>{bkBuzz(6);arcPractice(b.dataset.pr)})}
  if(id==='lexicon'){svg.querySelectorAll('.lx-sym').forEach(g=>g.onclick=e=>{e.stopPropagation();bkBuzz(6);const i=+g.dataset.i,on=!g.classList.contains('on');svg.querySelectorAll('.lx-sym').forEach(x=>x.classList.remove('on'));
   const lk=svg.querySelector('.lx-links');if(!on){lk.innerHTML='';say(BK_READ.lexicon);return}g.classList.add('on');const a=(i/8)*Math.PI*2-Math.PI/2;lk.innerHTML='<path d="M'+(150+34*Math.cos(a))+' '+(150+34*Math.sin(a))+'L'+(150+79*Math.cos(a))+' '+(150+79*Math.sin(a))+'" stroke="#2e2d29" stroke-width="1.4"/>';
   say(BK_LEX[i][1]+': '+BK_LEX[i][2].toLowerCase()+'.',0)})}
@@ -4125,7 +4449,7 @@ function bkOpenVol(id){const v=BK_VOLS.find(x=>x.id===id),el=bk$('bkvol');BKS.v=
  el.innerHTML='<button class="bkback" id="bkback" aria-label="Return to the Grimoire">'+bkRet()+'</button>'
  +'<div class="bkin"><div class="bkcor t">'+bkCorner(id)+'</div><div class="bkcor b">'+bkCorner(id)+'</div><div class="bkmarg l">'+bkMargin(id)+'</div><div class="bkmarg r">'+bkMargin(id)+'</div><div class="bkmom" style="color:var(--ink)">Momentum</div><h3>'+v.name+'</h3><div class="bkinst">'+v.inst+'</div>'
  +'<div class="bkstage">'+BK_INST[id]()+'</div><div class="bkmotto">'+v.motto+'</div><div class="bkread">'+BK_READ[id]+'</div>'
- +'<div class="bkcont">CONTENTS</div><div class="bktoc">'+libChapters(id).map((c,i)=>{const f=v.ch.find(x=>x[0]===c.title);return '<button data-i="'+i+'" style="--d:'+i+'"><em>'+BK_ROM(i+1)+'.</em><b>'+bkE(c.title)+'</b><i></i><span>'+(f?f[1]:'')+'</span></button>'}).join('')+'</div>'+(libLoad().pos[id]?'<button class="lbcont" id="lbcont">Continue reading</button>':'')
+ +(id==='arcana'?'<div class="arpr">'+[['spellcraft','Spellcraft'],['tarot','Tarot'],['dreams','Dreams']].map(p=>'<button data-pr="'+p[0]+'">'+bkSigArt(p[0],40)+'<span>'+p[1]+'</span></button>').join('')+'</div>':'')+'<div class="bkcont">CONTENTS</div><div class="bktoc">'+libChapters(id).map((c,i)=>{const f=v.ch.find(x=>x[0]===c.title);return '<button data-i="'+i+'" style="--d:'+i+'"><em>'+BK_ROM(i+1)+'.</em><b>'+bkE(c.title)+'</b><i></i><span>'+(f?f[1]:'')+'</span></button>'}).join('')+'</div>'+(libLoad().pos[id]?'<button class="lbcont" id="lbcont">Continue reading</button>':'')
  +'<div class="bkfol">— i —</div></div>';
  bk$('bkback').onclick=bkHallShow;el.querySelectorAll('.bktoc button').forEach(b=>b.onclick=()=>{bkBuzz(6);bkOpenCh(id,+b.dataset.i)});if(bk$('lbcont'))bk$('lbcont').onclick=()=>{bkBuzz(6);bkReader(id)};
  bkWire(id,el);bkFlip(el)}
@@ -4199,12 +4523,14 @@ function libUserBody(u){let h='';if(u.img)h+='<img class="lbimg" src="'+u.img+'"
  if((u.links||[]).length)h+='<div class="lblinks"><div class="lbln"><span>Linked</span>'+u.links.map(id=>{const x=libIndex().find(z=>z.id===id);return x?'<button data-go="'+bkE(id)+'">'+bkE(x.t)+'</button>':''}).join('')+'</div></div>';
  if((u.src||[]).length)h+='<div class="lbsrc"><span>Sources</span>'+u.src.map(s=>/^https?:\/\//.test(s)?'<a href="'+bkE(s)+'" target="_blank" rel="noopener">'+bkE(s)+'</a>':'<div>'+bkE(s)+'</div>').join('')+'</div>';return h}
 /* ---------- the reader: one continuous scroll through every chapter ---------- */
-function bkReader(book,to){const v=BK_VOLS.find(x=>x.id===book),el=bk$('bkvol'),d=libLoad();LIB.book=book;BKS.v=book;el.className='bkv bkvol bkrdr v-'+book;
- const chs=libChapters(book);let h='<div class="lbbar"><button class="bkback" id="bkback" aria-label="Return to the book cover">'+bkRet()+'</button><b>'+bkE(v.name)+'</b><button class="lbbtn" id="lbidx">Index</button><button class="lbbtn'+(LIB.edit?' on':'')+'" id="lbedit">'+(LIB.edit?'Done':'Edit')+'</button></div><div class="bkin lbin">';
- chs.forEach((c,ci)=>{const E=libEntries(c);h+='<section class="lbch" id="lb-'+bkE(c.id)+'" data-ch="'+bkE(c.id)+'"><div class="lbchh"><em>'+BK_ROM(ci+1)+'</em>'+(LIB.edit?'<input class="lbct" value="'+bkE(c.title)+'" data-ch="'+bkE(c.id)+'"><span class="lbtools"><button data-cmv="-1">↑</button><button data-cmv="1">↓</button>'+(c.base?'':'<button data-cdel>Delete</button>')+'</span>':'<h4>'+bkE(c.title)+'</h4>')+'</div>';
+function bkReader(book,to){const v=BK_VOLS.find(x=>x.id===book),el=bk$('bkvol'),d=libLoad();LIB.book=book;BKS.v=book;el.className='bkv bkvol bkrdr v-'+book;LIB.cur=null;
+ d.view=d.view||{};d.cat=d.cat||{};if(to&&(to.entry||to.ch))d.cat[book]='all';const mode=d.view[book]||'gallery',cat=d.cat[book]||'all',cats=libCats(book);
+ const chs=libChapters(book).filter(c=>cat==='all'||cat==='mine'||cat==='bm'||c.id===cat);const keep=e=>cat==='mine'?e.kind==='note':cat==='bm'?d.bm.includes(e.id):true;let h='<div class="lbbar"><button class="bkback" id="bkback" aria-label="Return to the book cover">'+bkRet()+'</button><b>'+bkE(v.name)+'</b><button class="lbbtn" id="lbmode">'+(mode==='gallery'?'Read':'Gallery')+'</button><button class="lbbtn" id="lbidx">Index</button><button class="lbbtn'+(LIB.edit?' on':'')+'" id="lbedit">'+(LIB.edit?'Done':'Edit')+'</button></div><div class="lbcats">'+cats.map(c=>'<button data-cat="'+bkE(c[0])+'" class="'+(c[0]===cat?'on':'')+'">'+bkE(c[1])+'</button>').join('')+'</div><div class="bkin lbin">';
+ chs.forEach((c)=>{const ci=libChapters(book).findIndex(x=>x.id===c.id);const E=libEntries(c).filter(keep);if(!E.length&&(cat==='mine'||cat==='bm'))return;h+='<section class="lbch" id="lb-'+bkE(c.id)+'" data-ch="'+bkE(c.id)+'"><div class="lbchh"><em>'+BK_ROM(ci+1)+'</em>'+(LIB.edit?'<input class="lbct" value="'+bkE(c.title)+'" data-ch="'+bkE(c.id)+'"><span class="lbtools"><button data-cmv="-1">↑</button><button data-cmv="1">↓</button>'+(c.base?'':'<button data-cdel>Delete</button>')+'</span>':'<h4>'+bkE(c.title)+'</h4>')+'</div>';
   if(c.ln&&c.ln.spv)h+='<p class="bknote">These dates live in your calendar, beside the days the Almanac already knows.</p><button class="bkgo lbspv" data-spv="'+ci+'">'+bkE(c.ln.go||'Open')+'</button>';
   if(!E.length&&!(c.ln&&c.ln.spv))h+='<p class="lbempty">Nothing written here yet.</p>';
-  E.forEach(e=>{const bm=d.bm.includes(e.id),note=d.notes[e.id];h+='<article class="lbe'+(e.kind==='note'?' mine':'')+'" id="lbe-'+bkE(e.id)+'" data-e="'+bkE(e.id)+'"><div class="lbeh"><h5>'+(e.ref&&e.ref.glyph?'<i>'+bkE(e.ref.glyph)+'</i>':'')+bkE(e.title)+'</h5><span class="lbtag">'+(e.kind==='note'?'Personal':'Reference')+'</span><button class="lbbm'+(bm?' on':'')+'" data-bm aria-label="Bookmark">'+(bm?'★':'☆')+'</button></div>'
+  if(mode==='gallery'&&!LIB.edit){h+=E.length?'<div class="tiles">'+E.map(libTile).join('')+'</div>':'';h+='<button class="lbadd" data-add="'+bkE(c.id)+'">+ Add an entry</button></section>';return}
+  E.forEach(e=>{const bm=d.bm.includes(e.id),note=d.notes[e.id];h+='<article class="lbe'+(e.kind==='note'?' mine':'')+'" id="lbe-'+bkE(e.id)+'" data-e="'+bkE(e.id)+'"><div class="lbeh"><h5 class="lbopen">'+(e.ref&&e.ref.glyph?'<i>'+bkE(e.ref.glyph)+'</i>':'')+bkE(e.title)+'</h5><span class="lbtag">'+(e.kind==='note'?'Personal':'Reference')+'</span><button class="lbbm'+(bm?' on':'')+'" data-bm aria-label="Bookmark">'+(bm?'★':'☆')+'</button></div>'
    +'<div class="lbbody" data-lazy="1"></div>'+(note?'<div class="lbnote"><span>My note</span>'+bkE(note).replace(/\n/g,'<br>')+'</div>':'')
    +'<div class="lbacts">'+(e.user?'<button data-ed>Edit</button>':'<button data-note>'+(note?'Edit note':'Add note')+'</button>')+(LIB.edit?'<button data-emv="-1">↑</button><button data-emv="1">↓</button><button data-hide>'+(e.user?'Delete':'Remove')+'</button>':'')+'</div></article>'});
   h+='<button class="lbadd" data-add="'+bkE(c.id)+'">+ Add an entry</button></section>'});
@@ -4213,15 +4539,17 @@ function bkReader(book,to){const v=BK_VOLS.find(x=>x.id===book),el=bk$('bkvol'),
  el.innerHTML=h+'<div class="lbend">— '+bkE(v.name)+' —</div></div>';
  libWire(el,book);el.scrollTop=0;bkFlip(el);
  requestAnimationFrame(()=>{const p=to||d.pos[book];let t=null;if(p&&p.entry)t=bk$('lbe-'+p.entry);if(!t&&p&&p.ch)t=bk$('lb-'+p.ch);
-  if(t){libFill(t.closest('article')||t);el.scrollTop=Math.max(0,t.offsetTop-64+(p&&p.off&&!to?p.off:0));if(to&&to.entry){t.classList.add('lbhi');setTimeout(()=>t.classList.remove('lbhi'),2200)}}})}
+  if(t){libFill(t.closest('article')||t);el.scrollTop=Math.max(0,t.getBoundingClientRect().top-el.getBoundingClientRect().top+el.scrollTop-112+(p&&p.off&&!to?p.off:0));if(to&&to.entry){t.classList.add('lbhi');setTimeout(()=>t.classList.remove('lbhi'),2200)}}})}
 function libFill(a){if(!a||!a.dataset||!a.dataset.e)return;const b=a.querySelector('.lbbody');if(!b||!b.dataset.lazy)return;b.removeAttribute('data-lazy');const d=libLoad(),id=a.dataset.e;
  if(d.ent[id])b.innerHTML=libUserBody(d.ent[id]);else{const c=libChapters(LIB.book).find(c=>c.id===a.closest('section').dataset.ch),e=c&&libRefEntries(c).find(x=>x.id===id);b.innerHTML=e?libRefBody(e):''}}
 function libWire(el,book){const d=libLoad();
- bk$('bkback').onclick=()=>{LIB.edit=false;bkOpenVol(book)};bk$('lbidx').onclick=()=>libIndexSheet(book);bk$('lbedit').onclick=()=>{LIB.edit=!LIB.edit;libRefresh()};
+ bk$('bkback').onclick=()=>{LIB.edit=false;bkOpenVol(book)};bk$('lbidx').onclick=()=>libIndexSheet(book);bk$('lbmode').onclick=()=>{d.view[book]=(d.view[book]||'gallery')==='gallery'?'read':'gallery';libSave();bkReader(book)};
+ el.querySelectorAll('.lbcats button').forEach(b=>b.onclick=()=>{d.cat[book]=b.dataset.cat;libSave();bkReader(book,null);bk$('bkvol').scrollTop=0});bk$('lbedit').onclick=()=>{LIB.edit=!LIB.edit;libRefresh()};
  if(LIB.io)LIB.io.disconnect();LIB.io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)libFill(x.target)}),{root:el,rootMargin:'900px 0px'});el.querySelectorAll('article.lbe').forEach(a=>LIB.io.observe(a));
- el.onscroll=()=>{clearTimeout(libWire.t);libWire.t=setTimeout(()=>{const top=el.scrollTop+70;let best=null;el.querySelectorAll('article.lbe,section.lbch').forEach(n=>{if(n.offsetTop<=top)best=n});
-  if(best){d.pos[book]=best.dataset.e?{entry:best.dataset.e,off:top-best.offsetTop-6}:{ch:best.dataset.ch,off:top-best.offsetTop-6};libSave()}},250)};
- el.onclick=e=>{const t=e.target.closest('button,a');if(!t)return;const art=t.closest('article'),sec=t.closest('section'),id=art&&art.dataset.e,chid=sec&&sec.dataset.ch;
+ el.onscroll=()=>{clearTimeout(libWire.t);libWire.t=setTimeout(()=>{const top=el.scrollTop+70;let best=null;const Y=n=>n.getBoundingClientRect().top-el.getBoundingClientRect().top+el.scrollTop;el.querySelectorAll('article.lbe,section.lbch,.tile').forEach(n=>{if(Y(n)<=top)best=n});
+  if(best){d.pos[book]=best.dataset.e?{entry:best.dataset.e,off:top-Y(best)-6}:{ch:best.dataset.ch,off:top-Y(best)-6};libSave()}},250)};
+ el.onclick=e=>{const ti=e.target.closest('.tile');if(ti&&!LIB.edit){bkBuzz(5);libOpenSubject(ti.dataset.e,()=>bkReader(book));return}const h5=e.target.closest('.lbopen');if(h5){libOpenSubject(h5.closest('article').dataset.e,()=>bkReader(book));return}
+  const t=e.target.closest('button,a');if(!t)return;const art=t.closest('article'),sec=t.closest('section'),id=art&&art.dataset.e,chid=sec&&sec.dataset.ch;
   if(t.dataset.go){const L=libLocate(t.dataset.go);bkBuzz(6);if(L)bkReader(L.book,{entry:t.dataset.go});else spOpen({v:'entry',id:t.dataset.go});return}
   if(t.dataset.full){spOpen({v:'entry',id:t.dataset.full});return}
   if(t.classList.contains('lbsig')){bkOpenSig(t.dataset.s,book,-1);return}
@@ -4246,10 +4574,10 @@ function libIndexSheet(book){const d=libLoad(),chs=libChapters(book),bms=d.bm.ma
  libSheet(h,s=>{s.onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.hasAttribute('data-x')){libSheet();return}libSheet();if(t.dataset.j)bkReader(book,{entry:t.dataset.j});else if(t.dataset.jc)bkReader(book,{ch:t.dataset.jc})}})}
 function libSheet(html,wire){let s=bk$('lbsheet');if(!html){if(s)s.classList.remove('on');return}if(!s){s=document.createElement('div');s.id='lbsheet';bk$('bok').appendChild(s)}s.className='v-'+(LIB.book||'');s.innerHTML='<div class="lbsh">'+html+'</div>';requestAnimationFrame(()=>s.classList.add('on'));s.onclick=null;wire&&wire(s.querySelector('.lbsh'));s.addEventListener('click',e=>{if(e.target===s)libSheet()},{once:true})}
 /* ---------- personal note on a reference entry ---------- */
-function libNoteSheet(id){const d=libLoad();libSheet('<div class="lbsh-h"><b>My note</b><button data-x>Close</button></div><p class="lbhelp">Kept separate from the reference text.</p><textarea id="lbnote" rows="6">'+bkE(d.notes[id]||'')+'</textarea><div class="lbrow"><button class="lbpri" data-s>Save</button>'+(d.notes[id]?'<button data-del>Remove note</button>':'')+'</div>',
- s=>{s.onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.hasAttribute('data-x'))return libSheet();if(t.hasAttribute('data-del'))delete d.notes[id];else{const v=bk$('lbnote').value.trim();v?d.notes[id]=v:delete d.notes[id]}if(libSave()){libSheet();libRefresh(id)}}})}
+function libNoteSheet(id,done){const d=libLoad();libSheet('<div class="lbsh-h"><b>My note</b><button data-x>Close</button></div><p class="lbhelp">Kept separate from the reference text.</p><textarea id="lbnote" rows="6">'+bkE(d.notes[id]||'')+'</textarea><div class="lbrow"><button class="lbpri" data-s>Save</button>'+(d.notes[id]?'<button data-del>Remove note</button>':'')+'</div>',
+ s=>{s.onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.hasAttribute('data-x'))return libSheet();if(t.hasAttribute('data-del'))delete d.notes[id];else{const v=bk$('lbnote').value.trim();v?d.notes[id]=v:delete d.notes[id]}if(libSave()){libSheet();done?done():libRefresh(id)}}})}
 /* ---------- entry editor: text, image, sigil, fields, sources, links ---------- */
-function libEditor(book,chid,id){const d=libLoad(),u=id?Object.assign({},d.ent[id]):{id:libUid('e'),book,ch:chid,title:'',kind:'note',text:'',fields:[],src:[],links:[]};let img=u.img||'',links=(u.links||[]).slice();
+function libEditor(book,chid,id,done){const d=libLoad(),u=id?Object.assign({},d.ent[id]):{id:libUid('e'),book,ch:chid,title:'',kind:'note',text:'',fields:[],src:[],links:[]};let img=u.img||'',links=(u.links||[]).slice();
  const sig='<option value="">None</option>'+BK_SIG.map(s=>'<option value="'+s.id+'"'+(u.sigil===s.id?' selected':'')+'>'+bkE(s.name)+'</option>').join('');
  const chs=libChapters(book).map(c=>'<option value="'+bkE(c.id)+'"'+(c.id===u.ch?' selected':'')+'>'+bkE(c.title)+'</option>').join('');
  libSheet('<div class="lbsh-h"><b>'+(id?'Edit entry':'New entry')+'</b><button data-x>Close</button></div>'
@@ -4276,7 +4604,107 @@ function libEditor(book,chid,id){const d=libLoad(),u=id?Object.assign({},d.ent[i
    if(t.hasAttribute('data-save')){const title=bk$('lbt').value.trim();if(!title){bk$('lbt').focus();return}
     Object.assign(u,{title,kind,ch:bk$('lbch').value,text:bk$('lbtx').value.trim(),fields:bk$('lbfd').value.split('\n').map(l=>l.split(/:(.*)/s)).filter(p=>p[0].trim()&&p[1]).map(p=>[p[0].trim(),p[1].trim()]),
      img,sigil:bk$('lbsg').value,src:bk$('lbsr').value.split('\n').map(x=>x.trim()).filter(Boolean),links,at:Date.now()});
-    d.ent[u.id]=u;if(libSave()){libSheet();libRefresh(u.id)}}}})}
+    d.ent[u.id]=u;libBack.m=null;if(libSave()){libSheet();done?done():libRefresh(u.id)}}}})}
+
+
+/* ===== 02 Universal subject pages · 03 Illustrated index and categories ===== */
+/* Illustrations: one canonical asset per subject, with a crop per context. Add entries here as approved artwork arrives:
+   LIB_ART['herb:lavender']={src:'art/herbarium/lavender.webp',tile:{x:50,y:40,zoom:1.6}} (x/y = focal point in %, zoom for the index crop). */
+const LIB_ART={};
+const LIB_PERSP={herbs:['Botanical','Magical','Wellbeing','Everyday','Seasonal'],crystals:['Mineral','Magical','Wellbeing','Seasonal'],tarot:['Meaning','Symbolism','Correspondences'],
+ deities:['Mythology','Correspondences','Worship'],planets:['Astronomy','Correspondences','Mythology'],rituals:['Method','Correspondences'],moon:['Overview','Practice','Correspondences'],
+ wheel:['Overview','Practice','Correspondences'],occasions:['Overview','Correspondences'],days:['Overview','Correspondences'],sigil:['Meaning','Construction'],note:['Overview']};
+const LIB_KIND={fact:'Established',trad:'Documented tradition',mine:'Personal'};
+function libSubj(id){const d=libLoad(),u=d.ent[id];if(u)return {id,user:u,title:u.title,type:'note',sub:u.kind==='ref'?'Reference':'Personal',img:u.img,sigil:u.sigil,book:u.book};
+ if(id.startsWith('sig:')){const s=id.slice(4),g=BK_SIGM[s],r=BK_RUNE[s];return {id,sig:s,title:g?g.name:r[0],type:'sigil',sub:g?(BK_FAM[g.fam]||''):'Therion rune',book:'lexicon'}}
+ let r=null;try{r=spRef()[id]}catch(e){}if(!r)return null;const L=libLocate(id);
+ return {id,ref:r,title:r.name,type:r.type,sub:r.culture?r.culture+(r.sub&&!/·/.test(r.sub)?'':''):(r.type==='herbs'?'':(r.sub&&r.sub.length<48?r.sub:'')),glyph:r.glyph,book:L?L.book:BK_TYPEVOL[r.type]||'arcana'}}
+function libRows(s,p){const r=s.ref,o=[],T=(l,v)=>{if(v&&String(v).trim())o.push([l,Array.isArray(v)?v.join(', '):String(v),'trad'])};
+ if(r){const byDay=k=>r[k]&&typeof r[k]==='object'&&Object.entries(r[k]).forEach(([a,b])=>T(a,b));
+  if(p==='Magical'||p==='Correspondences'){byDay('uses');if(p==='Correspondences')byDay('mean');T('Day',r.day);T('Element',r.el);T('Metal',r.metal);T('Colours',r.colours);T('Direction',r.dir);T('Chakra',r.chakra);T('Number',r.number);T('Symbols',r.sym)}
+  if(p==='Meaning'){byDay('mean');T('Meaning',r.sub);T('Reading',r.text)}
+  if(p==='Symbolism')T('Symbols',r.sym);
+  if(p==='Mythology'){T('Culture',r.culture);T('Story',r.myth);T('Symbols',r.sym)}
+  if(p==='Method'||p==='Practice'){T('You will need',r.need);(r.steps||[]).forEach((x,i)=>T('Step '+(i+1),x));(r.acts||[]).forEach((x,i)=>T(i?'':'You could',x))}
+  if(p==='Overview'){T('In short',r.sub);T('About',r.text);T('Tradition',r.trad);T('Key',r.key)}}
+ if(s.sig){const g=BK_SIGM[s.sig];if(g){if(p==='Meaning'){o.push(['Meaning',g.mean,'fact']);o.push(['Family',BK_FAM[g.fam]||g.fam,'fact'])}if(p==='Construction'&&g.forms.length)o.push(['Built from',[...new Set(g.forms)].map(f=>BK_SIGM[f]?BK_SIGM[f].name:f).join(', '),'fact'])}}
+ if(s.user&&p==='Overview'){(s.user.fields||[]).forEach(f=>o.push([f[0],f[1],s.user.kind==='ref'?'trad':'mine']))}
+ const mine=((libLoad().subj||{})[s.id]||{})[p]||[];mine.forEach(f=>o.push([f[0],f[1],'mine']));return o}
+/* every link pointing at a subject, both directions, built once per session */
+function libBack(){if(libBack.m)return libBack.m;const m={},add=(a,b)=>{(m[a]=m[a]||new Set()).add(b);(m[b]=m[b]||new Set()).add(a)};
+ try{Object.values(spRef()).forEach(e=>Object.values(e.links||{}).forEach(ids=>ids.forEach(i=>add(e.id,i))))}catch(e){}
+ Object.values(libLoad().ent).forEach(u=>(u.links||[]).forEach(i=>add(u.id,i)));return libBack.m=m}
+function libRelated(s){const m=libBack(),ids=[...(m[s.id]||[])],R=(()=>{try{return spRef()}catch(e){return {}}})(),d=libLoad(),G={};
+ ids.forEach(i=>{const r=R[i],u=d.ent[i];if(!r&&!u)return;const g=u?'Your entries':((SP_SECTIONS.find(x=>x[0]===r.type)||[])[1]||r.type);(G[g]=G[g]||[]).push({id:i,t:u?u.title:r.name})});return G}
+/* ---------- subject page ---------- */
+LIB.hist=[];LIB.home=null;
+function bkSubject(id,o){o=o||{};const s=libSubj(id);if(!s){bkToast('That subject has moved.');return}const el=bk$('bkvol'),d=libLoad();
+ if(o.push!==false){const cur=LIB.cur;if(cur)LIB.hist.push({id:cur.id,p:cur.p,y:el.scrollTop});}
+ d.seen=d.seen||{};d.seen[id]=Date.now();libSave();
+ const P=(LIB_PERSP[s.type]||['Overview','Correspondences']),p=o.p&&P.includes(o.p)?o.p:P.find(x=>libRows(s,x).length)||P[0];LIB.cur={id,p};
+ el.className='bkv bkvol bkrdr bksubj v-'+(s.book||'arcana');BKS.v=s.book;
+ const art=LIB_ART[id];let hero='';
+ if(art)hero='<img class="sjimg" src="'+bkE(art.src)+'" alt="">';else if(s.img)hero='<img class="sjimg" src="'+s.img+'" alt="">';else if(s.sig)hero='<div class="sjart">'+bkSigArt(s.sig,96)+'</div>';else if(s.sigil)hero='<div class="sjart">'+bkSigArt(s.sigil,96)+'</div>';else hero='<div class="sjart sjmono">'+(s.glyph?bkE(s.glyph):bkE(s.title.replace(/^The /,'').charAt(0)))+'</div>';
+ const R=(()=>{try{return spRef()}catch(e){return {}}})(),assoc=[];if(s.ref)Object.entries(s.ref.links||{}).forEach(([g,ids])=>ids.slice(0,3).forEach(i=>R[i]&&assoc.push([i,R[i].name])));
+ const rows=libRows(s,p),groups=['fact','trad','mine'].map(k=>[k,rows.filter(r=>r[2]===k)]).filter(g=>g[1].length);
+ const rel=libRelated(s);
+ el.innerHTML='<div class="lbbar"><button class="bkback" id="bkback" aria-label="Return">'+bkRet()+'</button><b>'+bkE(BK_VOLS.find(v=>v.id===s.book)?BK_VOLS.find(v=>v.id===s.book).name:'')+'</b><button class="lbbm sjbm'+(d.bm.includes(id)?' on':'')+'" id="sjbm" aria-label="Bookmark">'+(d.bm.includes(id)?'★':'☆')+'</button></div>'
+  +'<div class="bkin sjin"><div class="sjhero">'+hero+'</div><h3 class="sjname">'+bkE(s.title)+'</h3>'+(s.sub?'<div class="sjsub">'+bkE(s.sub)+'</div>':'')
+  +(assoc.length?'<div class="sjassoc">'+assoc.slice(0,8).map(a=>'<button data-go="'+bkE(a[0])+'">'+bkE(a[1])+'</button>').join('')+'</div>':'')
+  +'<div class="sjpersp" role="tablist">'+P.map(x=>'<button role="tab" data-p="'+x+'" class="'+(x===p?'on':'')+'">'+x+'</button>').join('')+'</div>'
+  +'<div class="sjinfo">'+(groups.length?groups.map(([k,g])=>'<div class="sjkind">'+LIB_KIND[k]+'</div><dl class="sjgrid">'+g.map(r=>'<div><dt>'+bkE(r[0])+'</dt><dd>'+bkE(r[1])+'</dd></div>').join('')+'</dl>').join(''):'<p class="lbempty">Nothing recorded for '+p.toLowerCase()+' yet.</p>')
+  +'<button class="lbadd" id="sjadd">+ Add to '+p+'</button></div>'
+  +(d.notes[id]?'<div class="lbnote"><span>My note</span>'+bkE(d.notes[id]).replace(/\n/g,'<br>')+'</div>':'')
+  +(s.user&&(s.user.text||s.user.src&&s.user.src.length)?'<div class="lbbody">'+libUserBody(Object.assign({},s.user,{img:'',sigil:'',fields:[]}))+'</div>':'')
+  +(Object.keys(rel).length?'<div class="sjrel"><div class="sjkind">Related</div>'+Object.entries(rel).map(([g,L])=>'<details class="sjcol"><summary>'+bkE(g)+'<span>'+L.length+'</span></summary>'+L.map(x=>'<button data-go="'+bkE(x.id)+'">'+bkE(x.t)+'</button>').join('')+'</details>').join('')+'</div>':'')
+  +'<div class="sjfoot">'+(s.ref?'<button data-full="'+bkE(id)+'">Open the original record</button>':'')+(s.user?'<button id="sjed">Edit entry</button>':'<button id="sjnote">'+(d.notes[id]?'Edit my note':'Add a note')+'</button>')+'</div></div>';
+ el.onscroll=null;el.onclick=e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.id==='bkback'){return libBackNav()}
+  if(t.dataset.p){LIB.cur.p=t.dataset.p;bkSubject(id,{p:t.dataset.p,push:false,keep:1});return}
+  if(t.dataset.go){bkBuzz(5);bkSubject(t.dataset.go);return}
+  if(t.dataset.full){spOpen({v:'entry',id:t.dataset.full});return}
+  if(t.id==='sjbm'){const i=d.bm.indexOf(id);i<0?d.bm.push(id):d.bm.splice(i,1);libSave();t.classList.toggle('on',i<0);t.textContent=i<0?'★':'☆';return}
+  if(t.id==='sjnote'){libNoteSheet(id,()=>bkSubject(id,{p,push:false,keep:1}));return}
+  if(t.id==='sjed'){LIB.book=s.book;libEditor(s.book,s.user.ch,id,()=>bkSubject(id,{p,push:false,keep:1}));return}
+  if(t.id==='sjadd'){libAddRow(id,p,()=>bkSubject(id,{p,push:false,keep:1}));return}};
+ if(o.keep){const y=el.scrollTop;requestAnimationFrame(()=>el.scrollTop=y)}else{el.scrollTop=o.y||0;bkFlip(el)}}
+function libBackNav(){const h=LIB.hist.pop();if(h){bkSubject(h.id,{p:h.p,push:false,y:h.y});return}LIB.cur=null;(LIB.home||bkHallShow)()}
+function libOpenSubject(id,home){LIB.hist=[];LIB.cur=null;LIB.home=home;bkSubject(id)}
+function libAddRow(id,p,done){libSheet('<div class="lbsh-h"><b>Add to '+bkE(p)+'</b><button data-x>Close</button></div><p class="lbhelp">Saved as personal information, kept apart from the reference.</p><label>Name<input id="lbrk" placeholder="e.g. Height"></label><label>Value<input id="lbrv" placeholder="e.g. 60 cm"></label><div class="lbrow"><button class="lbpri" data-s>Add</button></div>',
+ s=>{s.onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.hasAttribute('data-x'))return libSheet();const k=bk$('lbrk').value.trim(),v=bk$('lbrv').value.trim();if(!k||!v)return;const d=libLoad();d.subj=d.subj||{};d.subj[id]=d.subj[id]||{};(d.subj[id][p]=d.subj[id][p]||[]).push([k,v]);if(libSave()){libSheet();done()}}})}
+/* ---------- 03: illustrated index with named categories ---------- */
+function libTile(e){const art=LIB_ART[e.id],r=e.ref,u=e.user;let a;
+ if(art){const c=art.tile||{};a='<span class="tlimg" style="background-image:url('+bkE(art.src)+');background-position:'+(c.x||50)+'% '+(c.y||50)+'%;background-size:'+((c.zoom||1)*100)+'%"></span>'}
+ else if(u&&u.img)a='<span class="tlimg" style="background-image:url('+u.img+')"></span>';
+ else if(e.sig||(u&&u.sigil))a='<span class="tlart">'+bkSigArt(e.sig||u.sigil,58)+'</span>';
+ else a='<span class="tlart tlmono">'+bkE(r&&r.glyph?r.glyph:e.title.replace(/^The /,'').charAt(0))+'</span>';
+ const sub=u?(u.kind==='ref'?'Reference':'Personal'):r?(r.culture||(r.sub&&r.sub.length<40?r.sub:'')):e.sig&&BK_SIGM[e.sig]?BK_SIGM[e.sig].mean.split(/[,:.]/)[0]:'';
+ return '<button class="tile'+(u?' mine':'')+'" id="lbe-'+bkE(e.id)+'" data-e="'+bkE(e.id)+'">'+a+'<b>'+bkE(e.title)+'</b>'+(sub?'<small>'+bkE(sub)+'</small>':'')+'</button>'}
+function libCats(book){const chs=libChapters(book).filter(c=>libEntries(c).length||c.ln&&c.ln.spv);return [['all','All']].concat(chs.map(c=>[c.id,c.title.replace(/^The /,'').replace(/ & .*/,'')]),[['mine','Personal'],['bm','Bookmarked']])}
+
+
+/* ===== 06 Arcana: Discover (artefact), Practise (sigils), Browse (contents), Search (Insight) ===== */
+const ARC_PILLARS={Life:['everyday rituals, protection and prosperity',['protection','prosperity','abundance','luck','home','money','success']],
+ Wellbeing:['grounding, cleansing and restoration',['grounding','cleansing','calm','healing','peace','balance','rest']],
+ Self:['shadow work and self-discovery',['shadow','self','intuition','inner','confidence','transformation']],
+ Knowledge:['history, principles and traditions',['wisdom','knowledge','tradition','ancient','truth','learning']],
+ Connection:['relationships, deities and spiritual connection',['love','relationship','friend','goddess','god','harmony']],
+ Creation:['spellcraft, sigils and techniques',['creativity','manifest','spell','sigil','intention','craft']],
+ Experience:['dreams, divination and exploration',['dream','divination','psychic','vision','prophecy','journey']]};
+function arcFind(words){const idx=libIndex().filter(x=>x.id),seen=libLoad().seen||{},out=[];
+ words.forEach(w=>idx.forEach(x=>{if(out.length>12||out.some(o=>o.id===x.id))return;if(x.t.toLowerCase().includes(w)||(x.txt||'').includes(w))out.push({id:x.id,t:x.t,why:(x.book==='arcana'?'':BK_VOLS.find(v=>v.id===x.book).name+' · ')+'touches on '+w,arc:x.book==='arcana',seen:!!seen[x.id]})}));
+ return out.sort((a,b)=>(b.arc-a.arc)||(a.seen-b.seen))}
+function arcDiscover(){const T=bkToday(),seen=libLoad().seen||{},out=[];const card=T.of('tarot')[0];if(card)out.push({id:card.id,t:card.name,why:'Today’s card'+(card.mean&&card.mean[T.day]?': '+card.mean[T.day].toLowerCase():'')});
+ const herb=T.of('herbs').find(h=>!seen[h.id])||T.of('herbs')[0];if(herb)out.push({id:herb.id,t:herb.name,why:(seen[herb.id]?'':'Not yet explored · ')+'a plant of '+T.day});
+ let R={};try{R=spRef()}catch(e){}const next=T.next&&Object.values(R).find(e=>e.name&&T.next.name&&T.next.name.toLowerCase().startsWith(e.name.toLowerCase()));
+ if(next)out.push({id:next.id,t:next.name,why:'Coming up on '+T.next.when});else{const d=Object.values(R).find(e=>e.type==='deities'&&!seen[e.id]);if(d)out.push({id:d.id,t:d.name,why:'Not yet explored · '+(d.sub||'deity')})}
+ return out.slice(0,3)}
+function arcShow(read,title,list){read.classList.add('said');read.style.opacity=0;setTimeout(()=>{read.innerHTML='<div class="arsh">'+bkE(title)+'</div>'+(list.length?list.map(x=>'<button class="arfind" data-go="'+bkE(x.id)+'"><b>'+bkE(x.t)+'</b><small>'+bkE(x.why)+'</small></button>').join(''):'<p>Nothing in the Library touches this yet.</p>');
+ read.querySelectorAll('[data-go]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const el=bk$('bkvol'),y=el.scrollTop;libOpenSubject(b.dataset.go,()=>{bkOpenVol('arcana');const r=bk$('bkvol').querySelector('.bkread');arcShow(r,title,list);setTimeout(()=>{bk$('bkvol').scrollTop=y},bkRM()?0:260)})});read.style.opacity=1},bkRM()?0:200)}
+function arcPractice(k){const P={spellcraft:['Spellcraft','Creating original spells, discovering existing practices, exploring ingredients and alternatives, and working with Rodger.'],tarot:['Tarot','Interactive readings, recording physical readings, exploring card meanings and revisiting past readings.'],dreams:['Dreams','Recording dreams, exploring possible symbolic and psychological meanings, and noticing recurring imagery.']}[k];
+ const el=bk$('bkvol');el.className='bkv bkvol bkrdr bksubj v-arcana';el.onclick=null;el.onscroll=null;
+ el.innerHTML='<div class="lbbar"><button class="bkback" id="bkback" aria-label="Return">'+bkRet()+'</button><b>Practice</b><span style="width:34px"></span></div><div class="bkin sjin"><div class="sjhero" style="width:120px">'+bkSigArt(k,110)+'</div><h3 class="sjname">'+P[0]+'</h3><p class="sjsub" style="margin:14px auto;max-width:300px">'+P[1]+'</p><p class="lbempty" style="text-align:center">This workspace is still being designed. Its readings, entries and unfinished work will be kept here.</p></div>';
+ bk$('bkback').onclick=()=>bkOpenVol('arcana');el.scrollTop=0;bkFlip(el)}
 
 /* --- open / close --- */
 function bkPaper(){if(bkPaper.d)return bkPaper.d;try{const c=document.createElement('canvas');c.width=c.height=300;const x=c.getContext('2d'),im=x.createImageData(300,300),D=im.data;

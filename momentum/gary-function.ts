@@ -491,6 +491,16 @@ function contextLine(ctx) {
   return `\nWhat he's looking at in Momentum right now (only bring it up if it helps): ${c}`;
 }
 
+// Genesis: Momentum's shared relationship layer, sent by the app (on-device records and counted patterns only, never in guest mode).
+function genesisLine(g) {
+  if (!g || typeof g !== "object") return "";
+  const L = (a, n) => (Array.isArray(a) ? a : []).slice(0, n).map((x) => "- " + String(x).slice(0, 220)).join("\n");
+  const obs = L(g.observed, 14), rec = L(g.recent, 16), fix = L(g.corrections, 10);
+  if (!obs && !rec && !fix) return "";
+  return `\n\nGenesis (what Momentum has linked across his life; use when it helps, never recite it; "recorded" = logged by the app, "his words" = what he wrote; an association is not a cause):` +
+    (obs ? `\nPatterns by area:\n${obs}` : "") + (rec ? `\nRecent records:\n${rec}` : "") + (fix ? `\nHis corrections (these override your own reading):\n${fix}` : "");
+}
+
 // --- talking to the brains (streamed). Google and Groq take turns, so one slow or full service never stalls Rodger.
 // A model that hasn't started in 8s, or goes quiet for 10s mid-reply, is dropped for the next one.
 async function* gemini(system, turns, json = false) {
@@ -903,7 +913,7 @@ export async function handle(req) {
     const lcompany = companyCheck(lrecent);
     if (lcompany.on && !guest) mem = { profile: "(kept back for now - Sam is not alone)", moments: "", style: mem.style, grow: mem.grow };
     const sys = guest ? IDENTITY + `\n\nIt is ${londonNow()} (UK time).` + LIVE_STYLE + GUEST.replace(/- Log every reply[\s\S]*$/, "- Use the guest_note tool once you know who they are, and whenever they ask about Sam's private things.") :
-      IDENTITY + `\n\nIt is ${londonNow()} (UK time).` + contextLine(body.ctx) + `\n\nHis plan in Momentum:\n${plan}` +
+      IDENTITY + `\n\nIt is ${londonNow()} (UK time).` + contextLine(body.ctx) + (lcompany.on ? "" : genesisLine(body.genesis)) + `\n\nHis plan in Momentum:\n${plan}` +
       `\n\nWhat you know about Sam:\n${mem.profile || "(nothing stored yet)"}` + (mem.moments ? `\n\nRecent things he's told you:\n${mem.moments}` : "") +
       (lrecent.length ? `\n\nThe conversation so far today (newest last) - your short-term memory:\n${lrecent.map((m) => (m.role === "gary" ? "You: " : "Sam: ") + String(m.content).slice(0, 400)).join("\n")}` : "") +
       await pcState(token) + await guestReport(token) + LIVE_STYLE + (lp ? lp.live : "") + styleBlock(mem.style) + growBlock(mem.grow).replace(/\nIf you realise[\s\S]*$/, "") + (guest ? "" : feelBlock(feelNow(await feelFile(token)), true) + CONVO) + PRIVACY + companyBlock(lcompany);
@@ -953,6 +963,33 @@ a question you genuinely want answered, or a delightful little fact. Make it eas
     try { for await (const t of gemini(sys, [{ role: "user", parts: [{ text: "(He's been quiet for a while. Start a conversation.)" }] }])) out += t; } catch { /* fall back on the phone */ }
     out = out.replace(/\u27e6[\s\S]*$/, "").replace(/^\s*[(*][^)*]*[)*]\s*/, "").replace(/^[^()]*\)\s*/, "").replace(/\*[^*]*\*/g, "").replace(/^[\s.,;:!\u2014-]+/, "").trim().slice(0, 400);
     return new Response(JSON.stringify({ text: out }), { headers: { ...CORS, "Content-Type": "application/json" } });
+  }
+
+  // The Mirrors: Rodger reflects on one pillar of Sam's life, using only the records the app sends (Genesis evidence).
+  if (body.mode === "mirror") {
+    const J = (o, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { ...CORS, "Content-Type": "application/json" } });
+    if (body.guest === true) return J({ say: "" });
+    const pillar = String(body.pillar || "").replace(/[^A-Za-z]/g, "").slice(0, 20);
+    const ev = (Array.isArray(body.evidence) ? body.evidence : []).slice(0, 40).map((e) => `[${String(e.id).slice(0, 60)}] (${String(e.kind || "").slice(0, 20)}, ${String(e.date || "undated").slice(0, 10)}, ${String(e.src || "").slice(0, 20)}) ${String(e.text || "").slice(0, 240)}`).join("\n");
+    const seen = (Array.isArray(body.observed) ? body.observed : []).slice(0, 8).map((s) => "- " + String(s).slice(0, 240)).join("\n");
+    const fix = (Array.isArray(body.corrections) ? body.corrections : []).slice(0, 12).map((s) => "- " + String(s).slice(0, 240)).join("\n");
+    const sys = IDENTITY + `\n\nIt is ${londonNow()} (UK time).` +
+      `\n\nSam has opened his ${pillar} Mirror in Momentum: a quiet place to understand himself, not a dashboard or a score.` +
+      `\n\nRecords linked to ${pillar} (id, kind, date, source, text). "recorded" = logged by the app; "stated" = his own words:\n${ev || "(none yet)"}` +
+      (seen ? `\n\nPatterns the app has already counted:\n${seen}` : "") +
+      (fix ? `\n\nCorrections Sam has made (these override anything you would infer):\n${fix}` : "") +
+      `\n\nWrite a short reflection for this Mirror. Rules:
+- Use only the records above. Never invent events, numbers, feelings or measurements.
+- Keep facts and interpretations apart: say "you logged" / "you wrote" for facts, and "it looks like" / "maybe" for anything you infer. Never claim one thing caused another.
+- No scores, no productivity pressure. Rest, acceptance and changing direction count as development.
+- Plain adult British English, warm, no "sir" more than once, no stage directions.
+Reply with JSON only: {"say": "1-3 sentences: the most meaningful observation", "ask": "one gentle question to explore it, or empty", "next": "one small optional action (under 12 words), or empty", "cites": ["ids of the records you relied on"], "unsure": "what you can't tell from these records, or empty"}`;
+    let out = "";
+    try { for await (const t of gemini(sys, [{ role: "user", parts: [{ text: `(Reflect on my ${pillar} Mirror.)` }] }], true)) out += t; } catch { /* the app shows its own counted patterns instead */ }
+    let j = {};
+    try { j = JSON.parse(out.replace(/^[^{]*/, "").replace(/[^}]*$/, "")); } catch { j = {}; }
+    const s = (v, n) => String(v || "").replace(/⟦[\s\S]*$/, "").trim().slice(0, n);
+    return J({ say: s(j.say, 600), ask: s(j.ask, 240), next: s(j.next, 120), unsure: s(j.unsure, 240), cites: Array.isArray(j.cites) ? j.cites.map((x) => String(x).slice(0, 60)).slice(0, 12) : [] });
   }
 
   // Rodger's voice: text -> natural speech (raw 16-bit mono PCM). Google first, Groq next; the app falls back to the device voice.
@@ -1144,7 +1181,7 @@ a question you genuinely want answered, or a delightful little fact. Make it eas
   const company = companyCheck([...recentTalk.reverse(), { role: "user", content: text, created_at: new Date().toISOString() }]);
   if (company.on && !guest) mem = { profile: "(kept back for now - Sam is not alone)", moments: "", style: mem.style, grow: mem.grow };
   const system = guest ? IDENTITY + `\n\nIt is ${londonNow()} (UK time).` + GUEST : IDENTITY +
-    `\n\nIt is ${londonNow()} (UK time).` + contextLine(body.ctx) +
+    `\n\nIt is ${londonNow()} (UK time).` + contextLine(body.ctx) + (company.on ? "" : genesisLine(body.genesis)) +
     `\n\nHis plan in Momentum:\n${plan}` +
     `\n\nWhat you know about Sam:\n${mem.profile || "(nothing stored yet)"}` +
     (cinfo?.summary && past.length >= 30 ? `\n\nWhat this chat has covered so far (earlier than the messages you can see):\n${String(cinfo.summary).slice(0, 2500)}` : "") +
