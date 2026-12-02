@@ -968,6 +968,126 @@ html.qaon,html.qaon body{overflow:hidden}
 .tdeck [hidden],[hidden]{display:none!important}
 .tdeck button svg{aspect-ratio:60/96}
 @media (prefers-reduced-motion:reduce){.tpulse,.tai.tin,.tslot.tnew .tcard,.tdet.tnew{animation:none}}
+/* ===== Tarot dial and constellation seals ===== */
+.tseal{display:block;width:100%;height:auto;overflow:visible}
+.tsl0{fill:rgba(18,9,24,.75);stroke:#c9a25e;stroke-width:.45}
+.tsl1{fill:none;stroke:#c9a25e;stroke-width:.25;opacity:.7}
+.tslt path{stroke:#c9a25e;stroke-width:.25;opacity:.6}.tslp{stroke:#c9a25e;stroke-width:.35;opacity:.55}
+.tseal.empty .tsl0{fill:rgba(18,9,24,.35);stroke-opacity:.55}
+.tcons .tcl path{stroke:#e8cf98;stroke-width:.18;stroke-opacity:.45;fill:none}
+.tcons .tcs circle{fill:#fff3d2;filter:drop-shadow(0 0 .8px #f2d79a);animation:ttw 3.2s ease-in-out infinite}
+.tcons.rev{transform:rotate(180deg)}
+@keyframes ttw{0%,100%{opacity:1}50%{opacity:.55}}
+.g-three{grid-template-columns:repeat(3,88px)!important}.g-cross{grid-template-columns:repeat(3,80px)!important}.g-single{grid-template-columns:116px!important}
+.tcard{filter:none!important;transition:transform .2s}.tcard:active{transform:scale(.96)}
+.tslot.tnext .tsl0{stroke-opacity:1;animation:tnx 2.4s ease-in-out infinite}@keyframes tnx{0%,100%{stroke:#c9a25e}50%{stroke:#f6e2ae}}
+.tx2{position:absolute;top:-6px;right:-4px;width:22px;height:22px;border-radius:50%;background:#2a1636;border:1px solid rgba(214,182,128,.5);color:#e6c995;font-size:10px;line-height:1}
+.tslot .tturn{top:auto;bottom:44px;right:-4px;width:22px;height:22px;font-size:11px}
+.tcn{font:400 11.5px/1.25 "BkText",Georgia,serif;color:#e6c995;margin-top:2px}
+.tdw{position:relative;margin:22px -6px 4px;text-align:center}
+.tdwrap{width:min(92vw,330px);margin:0 auto;touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab}
+.tdial{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 24px rgba(0,0,0,.55))}
+.tdtick path{stroke:#e2c182;stroke-width:.6;opacity:.7}
+.tdr{transform-origin:0 0;transition:transform .55s cubic-bezier(.2,.9,.25,1.12)}
+.tdband{fill:rgba(36,22,14,.55);stroke:#c9a25e;stroke-width:.8}.tdo .tdband{fill:rgba(54,36,20,.6)}
+.tdband2{fill:none;stroke:#c9a25e;stroke-width:.6;opacity:.8}
+.tddiv{stroke:#c9a25e;stroke-width:.5;opacity:.55}
+.tdhit{fill:transparent}
+.tdsym .tdsg{fill:none;stroke:#e8cf98;stroke-width:.9;stroke-linecap:round;stroke-linejoin:round;opacity:.75}.tdsym.on .tdsg{opacity:1;stroke:#fff1c9}
+.tdnum text{font:400 10px "BkText",Georgia,serif;fill:#e3c78f;opacity:.72;letter-spacing:.02em}.tdnum.on text{opacity:1;fill:#fff1c9}
+.tdfield circle{fill:#f2e2bd}
+.tdc .tcl path{stroke-width:.1;stroke-opacity:.5}.tdc .tcs circle{filter:drop-shadow(0 0 .6px #ffe7a8)}
+.tdc.tdin{animation:tdi .6s ease both}@keyframes tdi{from{opacity:0;transform:scale(4.1)}to{opacity:1;transform:scale(4.4)}}
+.tdcap{margin-top:12px}.tdcap h3{margin:4px 0 2px;font:400 26px/1.15 "BkText",Georgia,serif;color:#e6c995}.tdcap small{color:#b9a487;font:400 13px "BkText",Georgia,serif}
+.tdctl{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 4px;color:#a8957a;font:500 8.5px var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.tdctl button{width:30px;height:30px;border-radius:50%;border:1px solid rgba(214,182,128,.35);color:#e6c995;font-size:16px;line-height:1}.tdctl i{width:18px}
+.tdact{display:flex;gap:10px;justify-content:center;margin:14px 8px 4px}
+.tdor{padding:12px 16px;border:1px solid rgba(214,182,128,.35);border-radius:24px;color:#e3d3b8;font:400 14px "BkText",Georgia,serif;min-width:104px}
+.tdor[aria-pressed=true]{border-color:#d9b97f;color:#e6c995}
+.tdgo{flex:1;max-width:220px;padding:12px 18px;border-radius:24px;background:linear-gradient(180deg,#e8cd92,#b88d4a);color:#24132f;font:400 15px "BkText",Georgia,serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.tdgo:disabled{background:none;border:1px solid rgba(214,182,128,.2);color:#8f7d64}
+.tdfind{display:block;margin:12px auto 0;color:#a8957a;font:400 12.5px "BkText",Georgia,serif;text-decoration:underline;text-underline-offset:3px}
+.tdeck button svg.tseal{width:78%;margin:0 auto}
+.tmini .tseal,.trc .tseal{width:100%}
+.tcbig{width:150px!important}
+.tfl{display:flex;flex-direction:column}.tfl button{display:flex;gap:12px;align-items:center;text-align:left;padding:9px 2px;border-bottom:1px solid rgba(214,182,128,.1);color:#d9b97f}.tfl button svg{width:38px;flex:none}.tfl b{display:block;font:400 15px "BkText",Georgia,serif;color:#e3d3b8}.tfl small{display:block;font:400 11.5px "BkText",Georgia,serif;color:#a8957a}
+@media (prefers-reduced-motion:reduce){.tdr{transition:none}.tcons .tcs circle,.tslot.tnext .tsl0,.tdc.tdin{animation:none}}
+
+.g-cross .tcn{font-size:10px}.g-cross .tpl{font-size:11.5px}.g-cross .tslot{min-width:0}.tpl,.tcn{overflow-wrap:anywhere}
+/* ===== Spellcraft: The Crucible ===== */
+#spc{position:fixed;inset:0;z-index:137;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#14091b;transform:translateX(100%);transition:transform .34s cubic-bezier(.2,.8,.2,1);padding:calc(env(safe-area-inset-top) + 8px) 10px calc(env(safe-area-inset-bottom) + 96px);color:#e9dcc6;font-family:"BkText",Georgia,serif}
+#spc.on{transform:none}
+#scsh{position:fixed;inset:0;z-index:138;background:rgba(8,3,12,.6);display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity .22s}#scsh.on{opacity:1;pointer-events:auto}#scsh.on .tshb{transform:none}
+.scin{position:relative;color:#bfae92;font:400 15px/1.6 "BkText",Georgia,serif;margin:4px 6px 16px}.scin.c,.c{text-align:center}
+.scrow{position:relative;display:block;width:100%;text-align:left;padding:15px 4px;border-bottom:1px solid rgba(214,182,128,.12);color:#e3d3b8}
+.scrow b{display:block;font:400 18px/1.25 "BkText",Georgia,serif;color:#e6c995;margin:3px 0}.scrow small{display:block;color:#a8957a;font:400 12.5px "BkText",Georgia,serif}.scrs{font:500 8.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#b9a487}
+.scints{position:relative;display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}.scints.c{justify-content:center}
+.scints button,.scints span,.scchips button{padding:7px 12px;border:1px solid rgba(214,182,128,.3);border-radius:16px;color:#e3d3b8;font:400 13px "BkText",Georgia,serif}.scints button.on{border-color:#d9b97f;color:#e6c995}
+.scints span{font:500 8.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#d9b97f;padding:5px 10px}
+.scchips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.scmk{display:block;margin:22px auto 6px;max-width:none;width:100%}
+.scttl{font-size:32px!important;line-height:1.15!important;margin:6px 4px 8px!important}
+.scname{position:relative;display:block;width:100%;resize:none;overflow:hidden;background:none!important;border:0!important;border-radius:0!important;border-bottom:1px solid rgba(214,182,128,.25);text-align:center;color:#e6c995!important;font:400 24px/1.25 "BkText",Georgia,serif!important;padding:6px 0!important;margin:6px 0 8px;outline:0;border-bottom:1px solid rgba(214,182,128,.25)!important}
+.sccw{position:relative;width:min(94vw,360px);margin:6px auto 0}
+.scc{display:block;width:100%;height:auto;overflow:visible}
+.scorb circle{fill:none;stroke:#c9a25e;stroke-opacity:.22;stroke-width:.7;stroke-dasharray:2 4}
+.scspin{transform-origin:0 0;animation:scsp 140s linear infinite}.scspin path,.scspin circle{stroke:#c9a25e;stroke-opacity:.35;stroke-dasharray:none;stroke-width:.6;fill:none}@keyframes scsp{to{transform:rotate(360deg)}}
+.scfield circle{fill:#f2e2bd}
+.sclinks path{fill:none;stroke:#e8cf98;stroke-width:.8;stroke-opacity:.5;stroke-dasharray:3 4;animation:scfl 6s linear infinite}.sclinks .sl-int{stroke-opacity:.75;stroke-width:1}@keyframes scfl{to{stroke-dashoffset:-70}}
+.scheart{color:#e6c995}.scheart circle{fill:rgba(20,10,28,.8);stroke:#c9a25e;stroke-width:.9}
+.scn{cursor:pointer;transform:translate(var(--x),var(--y));animation:scin .9s cubic-bezier(.2,.9,.25,1.1) both;animation-delay:var(--d)}
+@keyframes scin{from{transform:translate(0,0) scale(.2);opacity:0}to{transform:translate(var(--x),var(--y)) scale(1);opacity:1}}
+.scnb{fill:#1d1029;stroke:#c9a25e;stroke-width:.9}.scn.have .scnb{fill:#3a2448}.scn.on .scnb{stroke:#fff1c9;stroke-width:1.6;filter:drop-shadow(0 0 4px #e8cf98)}
+.scng{fill:none;stroke:#e8cf98;stroke-width:.9;stroke-linecap:round;stroke-linejoin:round}
+.scn text{font:400 9px "BkText",Georgia,serif;fill:#e3d3b8;paint-order:stroke;stroke:#14091b;stroke-width:3px}
+.scadd{cursor:pointer}.scadd circle{fill:#2a1636;stroke:#d9b97f}.scadd path{stroke:#e6c995;stroke-width:1.2}
+.scconn{position:relative;margin:10px 4px 0;font:400 13.5px/1.55 "BkText",Georgia,serif;color:#bfae92}.scconn b{color:#e3d3b8;font-weight:400}.scconn div{padding:3px 0}
+.sch{position:relative;margin:22px 4px 8px;font:400 19px "BkText",Georgia,serif;color:#e6c995}
+.scsteps{position:relative;margin:0 4px 0 22px;padding:0;color:#d8c8ae;font:400 15px/1.65 "BkText",Georgia,serif}.scsteps li{margin-bottom:8px}
+.scnote{position:relative;margin:12px 4px;color:#a8957a;font:italic 400 14px/1.55 "BkText",Georgia,serif}
+.scsafe{position:relative;margin:16px 4px 0;padding:12px 14px;border:1px solid rgba(214,182,128,.25);border-radius:6px;background:rgba(20,9,27,.35)}.scsafe p{margin:6px 0 0;color:#e3d3b8;font:400 14px/1.5 "BkText",Georgia,serif}
+#spc textarea{position:relative;display:block;width:100%;box-sizing:border-box;background:rgba(20,9,27,.35);border:1px solid rgba(214,182,128,.22);border-radius:4px;color:#e9dcc6;padding:12px;font:400 15px/1.55 "BkText",Georgia,serif}
+.sclog{position:relative;padding:8px 4px;border-bottom:1px solid rgba(214,182,128,.1)}.sclog small{color:#a8957a;font:400 12px "BkText",Georgia,serif}.sclog p{margin:4px 0 0;color:#d8c8ae;font:400 14.5px/1.5 "BkText",Georgia,serif}
+.scacts{position:relative;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px 0 6px}.scacts .tdgo{flex:1 1 100%;max-width:none}
+.sclink{color:#e6c995;text-decoration:underline;font:inherit}
+.scib{display:flex;justify-content:center;margin-top:6px}.scib .scnb{fill:#2a1636}
+.scsug{font:italic 400 11px "BkText",Georgia,serif;color:#d9b97f}
+.scperf{margin:12px 0}.scperf label{display:flex;gap:12px;align-items:flex-start;padding:10px 2px;border-bottom:1px solid rgba(214,182,128,.1);color:#e3d3b8;font:400 15px/1.5 "BkText",Georgia,serif}.scperf input{margin-top:5px;accent-color:#d9b97f;width:18px;height:18px;flex:none}
+#screfl{display:block;width:100%;box-sizing:border-box;background:rgba(20,9,27,.35);border:1px solid rgba(214,182,128,.22);border-radius:4px;color:#e9dcc6;padding:12px;font:400 15px "BkText",Georgia,serif;margin-top:10px}
+@media (prefers-reduced-motion:reduce){.scspin,.sclinks path,.scn{animation:none}}
+
+/* The Oracle in the Tarot reading */
+#torw{margin:10px -8px 0}.tor-frame{display:block;width:100%;height:560px;border:0;background:transparent;color-scheme:normal}
+.tsymc{aspect-ratio:1;max-width:100px;margin:0 auto;position:relative}
+.tsym{display:block;width:100%;height:100%;overflow:visible}
+.tsyg{fill:none;stroke:#f2d48a;stroke-width:.62;stroke-linecap:butt;stroke-linejoin:miter;filter:drop-shadow(0 0 2px #e6b450) drop-shadow(0 0 6px rgba(230,180,80,.55))}
+.tsyg path{marker-start:url(#tgth);marker-end:url(#tgth)}.tsyg text{fill:#f2d48a;stroke:none;font:600 6px "Baskerville","Times New Roman",serif}
+.tsym.rv .tsyg{transform:rotate(180deg);transform-box:fill-box;transform-origin:center}
+.temp{position:absolute;inset:18%;display:flex;align-items:center;justify-content:center;border:1px dashed rgba(230,194,110,.35);border-radius:50%;color:rgba(230,194,110,.55);font:400 16px "BkText",Georgia,serif}
+.tslot.tnext .temp{animation:tnx2 2.2s ease-in-out infinite}@keyframes tnx2{50%{border-color:rgba(242,220,166,.85);box-shadow:0 0 14px rgba(242,220,166,.35)}}
+.tslot .tcn{font-size:13.5px;margin-top:4px}.tslot .tpl{font:500 8.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#a8957a;margin-top:3px}
+.tslot .tor{margin-top:1px}
+.tslot .tx2{top:2px;right:2px}.tslot .tturn{top:2px;bottom:auto;left:2px;right:auto}
+.torg svg{width:100%;height:100%;overflow:visible}.torg .dust{display:none}
+.torg circle.lp{fill:#ffe8b0;opacity:.9}.torg circle.lp2{opacity:.7}.torg .sh{fill:url(#stH)}.torg .sg{fill:url(#stG)}.torg .sc{fill:#fff}.torg .spk path{fill:#fff6dc}.torg .spk2 path{opacity:.45}
+@media (prefers-reduced-motion:reduce){.tslot.tnext .temp{animation:none}}
+
+/* The Oracle page: header, intention, card spaces, resting constellations */
+#tar .tfr{padding-top:8px}#tar .ttop{margin-bottom:0}.tmom{margin-top:-4px}#tar .ttl{margin:2px 0 6px;font-size:42px}
+.tint.ttop2{margin:0 auto 8px;max-width:280px;padding-bottom:0;border-bottom:1px solid rgba(214,182,128,.55)}.tint.ttop2 input{margin-top:0;font-size:17px}
+#tar .tsp{margin-bottom:2px}#torw{margin-top:2px}
+.tsymc{aspect-ratio:5/8;width:86px;max-width:86px;border-radius:9px;border:1px solid rgba(230,194,110,.5);box-shadow:inset 0 0 0 3px rgba(20,9,27,.6),inset 0 0 0 4px rgba(230,194,110,.18);transition:border-color .9s,box-shadow .9s}
+.tsymc.on{border-color:transparent;box-shadow:none}
+.tslot.tarriving .tsymc{border-color:rgba(230,194,110,.5)}.tslot.tarriving .trest{opacity:0}
+.temp{inset:0;border:0;border-radius:0}.tslot.tnext .temp{animation:none}.tslot.tnext .tsymc{animation:tnxc 2.2s ease-in-out infinite}@keyframes tnxc{50%{border-color:rgba(242,220,166,.9);box-shadow:0 0 16px rgba(242,220,166,.3),inset 0 0 0 3px rgba(20,9,27,.6)}}
+.trest{position:absolute;inset:-14px;width:calc(100% + 28px);height:calc(100% + 28px);overflow:visible;transition:opacity .25s}
+.trest .tcl path{stroke:#ffe8b0;stroke-width:.32;stroke-opacity:.8}.trest .tcs circle{fill:#fffaf0;filter:drop-shadow(0 0 .9px #ffd88a)}
+.tslot.tlit .trest{animation:tlit 2.6s ease-out}@keyframes tlit{0%{filter:drop-shadow(0 0 6px #fff2c0) drop-shadow(0 0 16px #ffc850) brightness(1.6)}100%{filter:none}}
+.tslot .tx2,.tslot .tturn{background:none!important;border:0!important;box-shadow:none;width:26px;height:26px;color:#e6c995;opacity:.85}
+.tslot .tx2{top:-4px;right:calc(50% - 47px);left:auto;font-size:12px}.tslot .tturn{top:calc(86px * 8 / 5 - 24px);bottom:auto;right:calc(50% - 47px);left:auto;font-size:15px}
+.g-cross .tsymc{width:64px}.g-cross .tslot .tx2{right:calc(50% - 36px)}.g-cross .tslot .tturn{top:calc(64px * 8 / 5 - 24px);right:calc(50% - 36px)}
+.g-cross .trest{inset:-10px;width:calc(100% + 20px);height:calc(100% + 20px)}
+@media (prefers-reduced-motion:reduce){.tslot.tnext .tsymc,.tslot.tlit .trest{animation:none}}
 </style></head><body><script>if(/^1$/.test('__LAB__'))document.write('<div id="labtag">LAB · TEST DATA</div>')</script>
 <div id="app">
 <header><span class="lab" style="color:var(--fg);letter-spacing:.42em">Momentum<button id="brain" aria-label="What R.O.D.G.E.R. is running on"><i id="bwifi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 15.9a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19.2" r="1.3" fill="currentColor" stroke="none"/></svg></i><i id="bgo"></i><i id="bgq"></i><i id="bpc"></i><i id="bsrc"></i></button><button id="hmem" aria-label="Memory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button><button id="hfid" aria-label="Use Face ID"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9.5v1M15 9.5v1M12 9.5v3.5h-1M9.5 15.5a3.5 3.5 0 0 0 5 0"/></svg></button><i id="sync"></i></span><span class="lab" id="hdate"></span><button id="qabtn" aria-label="Quick Access" onclick="qaOpen()"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg></button></header>
@@ -1436,6 +1556,7 @@ function genRecords(){const R=[],T=today();
   M.slice(0,400).forEach(m=>{const t=m.title||mTitle(m),P=[GEN_MF[m.folder]].filter(Boolean).concat(genPill(t+' '+(m.summary||'')));if(!P.length)return;
    R.push({id:'mem:'+m.id,src:'Rodger’s memory',open:['mem',m.id],kind:'stated',date:(m.happened||m.updated_at||'').slice(0,10),text:t+(m.summary?' — '+String(m.summary).slice(0,160):''),p:P})})}
  try{tarLoad().saved.forEach(r=>R.push({id:'tarot:'+r.id,src:'Tarot',open:['tarot',r.id],kind:'recorded',date:new Date(r.ts).toISOString().slice(0,10),text:'Tarot reading'+(r.int?' on “'+r.int+'”':'')+': '+r.c.filter(Boolean).map(x=>TARM[x[0]].n+(x[1]?' reversed':'')).join(', '),p:['self','experience'].concat(genPill(r.int||''))}))}catch(e){}
+ try{scLoad().mine.concat(SCR).forEach(s=>(s.log||[]).forEach(l=>R.push({id:'spell:'+s.id+':'+l.ts,src:'Spellcraft',open:['spell',s.id],kind:l.r?'stated':'recorded',date:new Date(l.ts).toISOString().slice(0,10),text:'Performed “'+s.n+'”'+(l.r?': '+l.r.slice(0,160):''),p:['creation'].concat(genPill((s.int||[]).join(' ')+' '+(l.r||'')))})))}catch(e){}
  genLoad().notes.forEach(n=>R.push({id:'gn:'+n.id,src:'Mirror',open:['gn',n.id],kind:'stated',date:n.day,text:(n.t==='fix'?'Your correction: ':'You noted: ')+'“'+n.text+'”',p:[n.p]}));
  return R}
 function genFor(p){const C=genLoad().corr;return genRecords().filter(r=>{const c=C[p+'|'+r.id];return c==='yes'||(c!=='no'&&r.p.includes(p))}).sort((a,b)=>(b.date||'').localeCompare(a.date||''))}
@@ -1640,6 +1761,7 @@ function qaUnfinished(){const o=[],D=drAll();let L=null;try{L=libLoad()}catch(e)
   else if(p[0]==='mir'){t=MIRM[p[2]][1]+' note';go=()=>{mirOpen(p[2]);mirNote(p[2],p[1])}}
   else if(p[0]==='today'){t='Adding to Today';go=()=>{mirOpen(p[1]);mirToday(p[1],'')}}
   else continue;o.push({t,sub:txt.trim().slice(0,40),go})}
+ try{scLoad().mine.filter(s=>s.status==='draft').slice(-2).forEach(s=>o.push({t:'Spell: '+s.n,sub:s.ing.length+' ingredients',go:()=>{scOpen();SC.tab='mine';SC.view=s.id;scDraw()}}))}catch(e){}
  try{const td=tarLoad(),n=Object.keys(td.c).length;if(n)o.push({t:'Tarot reading',sub:(td.int||TAR_SP[td.sp].n)+' · '+n+' card'+(n>1?'s':''),go:()=>{tarOpen()}})}catch(e){}
  if((store('askDraft')||'').trim())o.push({t:'Message to Rodger',sub:store('askDraft').trim().slice(0,40),go:()=>go('gary')});
  return o}
@@ -1826,25 +1948,73 @@ function tarSpIcon(n){return '<span class="tsi">'+'<i></i>'.repeat(Math.min(n,3)
 /* ---- drawing ---- */
 function tarOpen(){let el=$('tar');if(!el){el=document.createElement('div');el.id='tar';document.body.appendChild(el);el.addEventListener('click',tarClick);el.addEventListener('input',tarInput);el.addEventListener('change',e=>{if(e.target.id==='tint'){tarSave();TS.keep=1;tarDraw()}});el.addEventListener('keydown',e=>{if(e.target.id==='tint'&&e.key==='Enter')e.target.blur()})}TS.open=true;TS.tab='reading';tarDraw();requestAnimationFrame(()=>el.classList.add('on'));el.scrollTop=0}
 function tarClose(){const el=$('tar');if(el)el.classList.remove('on');TS.open=false;tarSheet()}
-function tarFrame(inner){return '<div class="tfr"><svg class="tbg" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#c9a46a" stroke-opacity=".09" stroke-width=".8"><ellipse cx="200" cy="330" rx="190" ry="300"/><ellipse cx="200" cy="330" rx="120" ry="330"/><circle cx="200" cy="330" r="150"/></g></svg>'
+function tarBgLines(){if(tarBgLines.h)return tarBgLines.h;const R=bkRand(77);let g='';
+ g+='<ellipse cx="200" cy="330" rx="190" ry="300"/><ellipse cx="200" cy="330" rx="120" ry="330"/><circle cx="200" cy="330" r="150"/><circle cx="200" cy="330" r="176" stroke-dasharray="1 5"/><circle cx="200" cy="330" r="212"/><circle cx="200" cy="330" r="250" stroke-dasharray="2 7"/>';
+ for(let k=0;k<24;k++){const a=k*15*Math.PI/180;g+='<path d="M'+(200+Math.cos(a)*158).toFixed(1)+' '+(330+Math.sin(a)*158).toFixed(1)+'L'+(200+Math.cos(a)*(k%2?172:196)).toFixed(1)+' '+(330+Math.sin(a)*(k%2?172:196)).toFixed(1)+'"/>'}
+ g+='<path d="M0 640C120 600 280 600 400 640M0 668C120 628 280 628 400 668M0 40C120 80 280 80 400 40"/><path d="M200 0V20M200 760V800M30 330H8M370 330H392"/>';
+ [[38,64,14],[362,64,14],[38,610,11],[362,610,11],[200,720,9],[90,470,5],[310,470,5],[60,200,4],[340,200,4]].forEach(([x,y,r],i)=>g+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'"/><circle cx="'+x+'" cy="'+y+'" r="'+(r*.55).toFixed(1)+'"/>'+(i<4?'<circle cx="'+x+'" cy="'+y+'" r="'+(r*1.5).toFixed(1)+'" stroke-dasharray="1 3"/>':''));
+ let st='';for(let k=0;k<70;k++){st+='<circle cx="'+(R()*400).toFixed(1)+'" cy="'+(R()*800).toFixed(1)+'" r="'+(.4+R()*.8).toFixed(2)+'"/>'}
+ return tarBgLines.h='<g fill="none" stroke="#c9a46a" stroke-opacity=".1" stroke-width=".7">'+g+'</g><g fill="#e6c995" opacity=".18">'+st+'</g>'}
+function tarFrame(inner){return '<div class="tfr"><svg class="tbg" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true">'+tarBgLines()+'</svg>'
  +'<div class="ttop"><button data-a="close" class="tback">‹ Arcana</button><span class="tstar">'+(BK_SIGM&&BK_SIGM.tarot?bkSigArt('tarot',22):'✦')+'</span></div>'+inner
  +'<div role="tablist" class="ttabs">'+[['reading','Reading'],['deck','The Deck'],['record','Record']].map(([k,n])=>'<button data-tab="'+k+'" class="'+(TS.tab===k?'on':'')+'">'+n+'</button>').join('')+'</div></div>'}
 function tarDraw(){const el=$('tar'),d=tarLoad(),y=el.scrollTop;let h='';
- if(TS.tab==='reading'){const S=TAR_SP[d.sp],slot=(p,i)=>{const c=d.c[i];return '<div class="tslot'+(TS.fresh===i?' tnew':'')+'" style="grid-area:s'+i+'"><button class="tcard'+(c?' on':'')+'" data-slot="'+i+'" aria-label="'+p+(c?': '+TARM[c[0]].n:'')+'">'+(c?tarFace(TARM[c[0]],{rev:c[1]}):tarBack())+'</button>'+(c?'<button class="tturn" data-turn="'+i+'" aria-label="Turn the card">↻</button>':'')+'<div class="tpl">'+p+'</div>'+(c?'<div class="tor">'+(c[1]?'Reversed':'Upright')+'</div>':'')+'</div>'};
-  h='<div class="tlab c">Momentum</div><h1 class="ttl">Tarot</h1><button class="tsp" data-a="spread">'+tarSpIcon(S.ic)+tE(S.n)+' <small>⌄</small></button>'
-   +'<div class="tgrid g-'+d.sp+'">'+S.pos.map(slot).join('')+'</div>'
-   +'<div class="tint"><div class="tlab c">Intention</div><input id="tint" value="'+tE(d.int)+'" placeholder="What are you seeking?" autocomplete="off" enterkeyhint="done"></div>';
+ if(TS.tab==='reading'){const S=TAR_SP[d.sp],nx=TS.target!=null&&!d.c[TS.target]&&TS.target<S.pos.length?TS.target:S.pos.findIndex((p,i)=>!d.c[i]),slot=(p,i)=>{const c=d.c[i];return '<div class="tslot'+(TS.fresh===i?' tnew':'')+(!c&&i===nx?' tnext':'')+'" style="grid-area:s'+i+'"><button class="tcard tsymc'+(c?' on':'')+'" data-slot="'+i+'" aria-label="'+p+(c?': '+TARM[c[0]].n:' (empty)')+'">'+(c?tarRest(TARM[c[0]],c[1]):'<span class="temp">'+TAR_RN[i+1]+'</span>')+'</button>'+(c?'<button class="tx2" data-rm="'+i+'" aria-label="Remove '+tE(TARM[c[0]].n)+'">✕</button><button class="tturn" data-turn="'+i+'" aria-label="Turn">↻</button>':'')+(c?'<div class="tcn">'+tE(TARM[c[0]].n)+'</div>'+(c[1]?'<div class="tor">Reversed</div>':''):'')+'<div class="tpl">'+p+'</div></div>'};
+  h='<div id="tarA"><div class="tlab c tmom">Momentum</div><h1 class="ttl">The Oracle</h1><div class="tint ttop2"><input id="tint" value="'+tE(d.int)+'" placeholder="Your intention" aria-label="Your intention" autocomplete="off" enterkeyhint="done"></div><button class="tsp" data-a="spread">'+tarSpIcon(S.ic)+tE(S.n)+' <small>⌄</small></button>'
+   +'</div><div id="torw"></div><div id="tarB"><div class="tgrid g-'+d.sp+'">'+S.pos.map(slot).join('')+'</div>'
+   +'';
   const placed=S.pos.map((p,i)=>d.c[i]?[p,i]:null).filter(Boolean);
-  const AI=tarAI();placed.forEach(([p,i])=>{const c=TARM[d.c[i][0]],rv=d.c[i][1];h+='<section class="tdet'+(TS.fresh===i?' tnew':'')+'" id="tdet'+i+'"><div class="tlab">'+p+' · '+(rv?'Reversed':'Upright')+'</div><div class="tdh"><span class="tmini">'+tarFace(c,{rev:rv})+'</span><div><h3>'+tE(c.n)+'</h3><small>'+tE(c.k)+'</small></div></div><h4>The Meaning</h4>'+tarMeanHTML(c,rv)+'<h4>The Interpretation</h4><div class="tai" data-ai="'+i+'">'+tarAIhtml(AI,i)+'</div></section>'});
+  const AI=tarAI();placed.forEach(([p,i])=>{const c=TARM[d.c[i][0]],rv=d.c[i][1];h+='<section class="tdet'+(TS.fresh===i?' tnew':'')+'" id="tdet'+i+'"><div class="tlab">'+p+' · '+(rv?'Reversed':'Upright')+'</div><div class="tdh"><span class="tmini">'+tarSym(c,rv)+'</span><div><h3>'+tE(c.n)+'</h3><small>'+tE(c.k)+'</small></div></div><h4>The Meaning</h4>'+tarMeanHTML(c,rv)+'<h4>The Interpretation</h4><div class="tai" data-ai="'+i+'">'+tarAIhtml(AI,i)+'</div></section>'});
   if(placed.length>=2)h+='<section class="tthr"><div class="tlab c">The unfolding reading</div><h3>The Threads</h3>'+(d.int?'<div class="tq">“'+tE(d.int)+'”</div>':'')+'<div class="tai" data-ai="t">'+tarAIhtml(AI,'t')+'</div><div class="tlab">'+placed.length+' of '+S.pos.length+' cards placed</div></section>';
   if(placed.length)h+='<textarea id="tref" placeholder="Your reflection…" rows="3">'+tE(d.ref)+'</textarea><button class="tkeep" data-a="keep">Keep this reading ›</button>';
-  h+='<button class="tclear" data-a="clear">Clear table</button>'}
+  h+='<button class="tclear" data-a="clear">Clear table</button></div>'}
  if(TS.tab==='deck'){if(TS.col){setTimeout(()=>tarFilter('tdgrid',TS.q),0);const L=TAR.filter(c=>(TS.col==='major'?c.s==='major':c.s===TS.col));
    h='<div class="tsub"><button data-a="cols">‹ Collection</button></div><h2 class="tcol">'+(TS.col==='major'?'Major Arcana':TAR_SUIT[TS.col][0])+'</h2><input id="tq" class="tsearch" value="'+tE(TS.q||'')+'" placeholder="Search '+(TS.col==='major'?'Major Arcana':TAR_SUIT[TS.col][0])+'…" autocomplete="off">'
-    +'<div class="tdeck" id="tdgrid">'+L.map(c=>'<button data-card="'+c.id+'" data-n="'+tE(c.n.toLowerCase())+'">'+tarFace(c)+'<span>'+tE(c.n)+'</span></button>').join('')+'</div>'}
-  else h='<div class="tlab c">Momentum</div><h1 class="ttl">Tarot</h1>'+tarCols()}
- if(TS.tab==='record'){h='<div class="tlab c">Momentum</div><h1 class="ttl">Tarot</h1><div class="tlab c" style="margin-top:6px">Kept readings</div>'+(d.saved.length?d.saved.slice().reverse().map(r=>'<button class="trec" data-rec="'+r.id+'"><div class="trc">'+r.c.slice(0,5).map(x=>x?'<span>'+tarFace(TARM[x[0]],{rev:x[1]})+'</span>':'').join('')+'</div><div><b>'+tE(r.int||TAR_SP[r.sp].n)+'</b><small>'+tE(TAR_SP[r.sp].n)+' · '+new Date(r.ts).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'</small></div></button>').join(''):'<p class="tempty">Readings you keep will be gathered here.</p>')}
- el.innerHTML=tarFrame(h);el.scrollTop=TS.keep?y:0;TS.keep=0;TS.fresh=null;if(TS.tab==='reading')tarAsk()}
+    +'<div class="tdeck" id="tdgrid">'+L.map(c=>'<button data-card="'+c.id+'" data-n="'+tE(c.n.toLowerCase())+'">'+tarSeal(c)+'<span>'+tE(c.n)+'</span></button>').join('')+'</div>'}
+  else h='<div class="tlab c tmom">Momentum</div><h1 class="ttl">The Oracle</h1>'+tarCols()}
+ if(TS.tab==='record'){h='<div class="tlab c tmom">Momentum</div><h1 class="ttl">The Oracle</h1><div class="tlab c" style="margin-top:6px">Kept readings</div>'+(d.saved.length?d.saved.slice().reverse().map(r=>'<button class="trec" data-rec="'+r.id+'"><div class="trc">'+r.c.slice(0,5).map(x=>x?'<span>'+tarSeal(TARM[x[0]],{rev:x[1]},{ticks:false})+'</span>':'').join('')+'</div><div><b>'+tE(r.int||TAR_SP[r.sp].n)+'</b><small>'+tE(TAR_SP[r.sp].n)+' · '+new Date(r.ts).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'</small></div></button>').join(''):'<p class="tempty">Readings you keep will be gathered here.</p>')}
+ const fr=TS.tab==='reading'&&$('torf');if(fr&&$('tarA')&&$('tarB')){const t=document.createElement('div');t.innerHTML=h;$('tarA').replaceWith(t.querySelector('#tarA'));$('tarB').replaceWith(t.querySelector('#tarB'))}
+ else{el.innerHTML=tarFrame(h);if(TS.tab==='reading')$('torw').innerHTML='<iframe id="torf" class="tor-frame" src="oracle.html?embed" title="The Oracle" allowtransparency="true" loading="eager"></iframe>'}
+ el.scrollTop=TS.keep?y:0;TS.keep=0;TS.fresh=null;if(TS.tab==='reading'){tarOrSync();tarAsk()}}
+function tarRest(c,rev){return '<svg class="trest" viewBox="-14 -14 28 28" aria-hidden="true">'+tarConst(c,{rev})+'</svg>'}
+/* Stardust: the constellation dissolves into fine gold particles that stream down and re-form, exactly, in its place */
+function starDust(st,rev,src,dst0,done){const live=typeof dst0==='function',dst=live?dst0():dst0;
+ const M=matchMedia('(prefers-reduced-motion: reduce)').matches;if(M){done&&done();return}
+ const {S,L}=st,P=[],R=Math.random,sgn=rev?-1:1,map=(r,x,y)=>[r.x+r.w/2+sgn*x/28*r.w,r.y+r.h/2+sgn*y/28*r.h];
+ S.forEach(p=>{const n=p[2]>=1?14:8;for(let k=0;k<n;k++){const a=R()*6.283,d=Math.sqrt(R())*(p[2]>=1?.9:.55);P.push({x:p[0]+Math.cos(a)*d,y:p[1]+Math.sin(a)*d,s:p[2]>=1?1:.7})}});
+ L.forEach(([a,b])=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(4,Math.round(d*5));for(let k=0;k<n;k++){const t=R(),j=(R()-.5)*.35;P.push({x:a[0]+(b[0]-a[0])*t+j,y:a[1]+(b[1]-a[1])*t+j,s:.45})}});
+ const C=['255,250,238','255,236,180','255,214,128','244,190,96','255,242,208','232,196,138'];
+ P.forEach((p,i)=>{const s0=map(src,p.x,p.y),s1=map(dst,p.x,p.y),dx=s1[0]-s0[0],dy=s1[1]-s0[1],ang=R()*6.283,burst=6+R()*16;
+  p.a=[s0[0],s0[1]];p.b=[s0[0]+Math.cos(ang)*burst,s0[1]+Math.sin(ang)*burst];
+  const sway=(R()-.5)*Math.min(160,Math.abs(dy)*.45+40);p.c1=[s0[0]+dx*.25+sway,s0[1]+dy*.3];p.c2=[s1[0]-dx*.15-sway*.6,s1[1]-dy*.3];p.e=[s1[0],s1[1]];
+  p.d=R()*.32;p.r=(.4+R()*.8)*(p.s>.9?1.2:1);p.col=C[Math.floor(R()*C.length)];p.tw=R()*6.283});
+ const cv=document.createElement('canvas'),dpr=Math.min(2,devicePixelRatio||1);cv.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;z-index:2147483001;pointer-events:none';cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;document.body.appendChild(cv);
+ const g=cv.getContext('2d');g.scale(dpr,dpr);g.globalCompositeOperation='lighter';
+ const T0=performance.now(),D1=.55,D2=1.55,D3=.55,TOT=D1+.32+D2+D3,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,bz=(p,t)=>{const u=1-t;return [u*u*u*p.b[0]+3*u*u*t*p.c1[0]+3*u*t*t*p.c2[0]+t*t*t*p.e[0],u*u*u*p.b[1]+3*u*u*t*p.c1[1]+3*u*t*t*p.c2[1]+t*t*t*p.e[1]]};
+ let fired=false;
+ const fr=now=>{const t=(now-T0)/1000;g.clearRect(0,0,innerWidth,innerHeight);const dn=live?dst0():dst,ox=dn.x-dst.x,oy=dn.y-dst.y;
+  P.forEach(p=>{let x,y,al=1,rr=p.r;
+   if(t<D1){const k=ease(Math.min(1,t/D1));x=p.a[0]+(p.b[0]-p.a[0])*k;y=p.a[1]+(p.b[1]-p.a[1])*k}
+   else{const u=Math.max(0,Math.min(1,(t-D1-p.d)/D2)),k=ease(u);[x,y]=bz(p,k);if(u>=1){const f=Math.min(1,(t-D1-p.d-D2)/D3);al=1-f*.85;rr=p.r*(1-f*.3)}}
+   if(t>=D1){const u=Math.max(0,Math.min(1,(t-D1-p.d)/D2)),k=ease(u);x+=ox*k;y+=oy*k}
+   const tw=.65+.35*Math.sin(t*9+p.tw);g.fillStyle='rgba('+p.col+','+(al*tw*.9).toFixed(3)+')';g.beginPath();g.arc(x,y,rr,0,6.283);g.fill();
+   g.fillStyle='rgba('+p.col+','+(al*tw*.08).toFixed(3)+')';g.beginPath();g.arc(x,y,rr*2.6,0,6.283);g.fill()});
+  if(!fired&&t>D1+.32+D2-.05){fired=true;done&&done()}
+  if(t<TOT)requestAnimationFrame(fr);else cv.remove()};
+ requestAnimationFrame(fr)}
+
+/* ---------- The Oracle (oracle.html in a frame): it reports the chosen card; the reading lives here ---------- */
+function tarSym(c,rev){const rk=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV'][c.i]||'';return '<svg class="tsym'+(rev?' rv':'')+'" viewBox="-17 -17 34 34" aria-hidden="true"><defs><marker id="tgth" viewBox="-3 -3 6 6" markerWidth="3.6" markerHeight="3.6" orient="auto" markerUnits="strokeWidth"><path d="M-2.8 0L0 -1L2.8 0L0 1Z" fill="#f2d48a"/></marker></defs><g class="tsyg">'+(c.s==='major'?'<g transform="scale(1.15)">'+TAR_MSYM[c.i]+'</g>':'<g transform="translate(0 -3) scale(.95)">'+TAR_SYM[c.s]+'</g><text y="15" text-anchor="middle">'+rk+'</text>')+'</g></svg>'}
+function tarOrNext(){const d=tarLoad(),S=TAR_SP[d.sp];return TS.target!=null&&!d.c[TS.target]&&TS.target<S.pos.length?TS.target:S.pos.findIndex((p,i)=>!d.c[i])}
+function tarOrSync(){const f=$('torf');if(!f||!f.contentWindow)return;const d=tarLoad(),S=TAR_SP[d.sp],k=tarOrNext();try{f.contentWindow.postMessage({oracleApp:1,t:'state',used:S.pos.map((p,i)=>d.c[i]&&d.c[i][0]).filter(Boolean),full:k<0,next:k<0?'':S.pos[k]},'*')}catch(e){}}
+window.addEventListener('message',e=>{const m=e.data,f=$('torf');if(!m||!m.oracle||!f||e.source!==f.contentWindow)return;
+ if(m.t==='h'){f.style.height=m.h+'px';tarOrSync();return}
+ if(m.t==='place'){const d=tarLoad(),k=tarOrNext(),S=TAR_SP[d.sp];if(k<0||!TARM[m.id])return;const fr=f.getBoundingClientRect();
+  d.c[k]=[m.id,!!m.rev];TS.target=null;tarSave();buzz(10);TS.keep=1;tarDraw();
+  const slot=document.querySelector('#tar .tslot [data-slot="'+k+'"]'),rest=slot&&slot.querySelector('.trest'),bx=slot&&slot.closest('.tslot');if(!rest||!m.r)return;
+  bx.classList.add('tarriving');const tl=$('tar'),r0=rest.getBoundingClientRect();if(r0.bottom>innerHeight-40)tl.scrollTo({top:tl.scrollTop+r0.bottom-innerHeight*.62,behavior:'smooth'});
+  setTimeout(()=>{const f2=f.getBoundingClientRect(),r1=rest.getBoundingClientRect(),src={x:f2.left+m.r.x,y:f2.top+m.r.y,w:m.r.w,h:m.r.h};
+   const box=()=>{const r=rest.getBoundingClientRect(),q=Math.min(r.width,r.height);return {x:r.left+(r.width-q)/2,y:r.top+(r.height-q)/2,w:q,h:q}};starDust(tarStars(TARM[m.id]),!!m.rev,src,box,()=>{bx.classList.remove('tarriving');bx.classList.add('tlit');setTimeout(()=>bx.classList.remove('tlit'),2600)})},r0.bottom>innerHeight-40?520:0)}});
 function tarCols(){return '<div class="tcols">'+[['major','Major Arcana','Life lessons · 22 cards',TAR_MSYM[9]],...Object.entries(TAR_SUIT).map(([k,v])=>[k,v[0],v[1]+' · 14 cards',TAR_SYM[k]])].map(([k,n,s,ic])=>'<button data-col="'+k+'"><svg viewBox="-10 -10 20 20" width="22" height="22" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round">'+ic+'</svg><span><b>'+n+'</b><small>'+s+'</small></span><i>›</i></button>').join('')+'</div>'}
 /* placing: a sheet with search across all 78 cards and the collections */
 function tarSheet(html){let s=$('tarsh');if(!html){if(s)s.classList.remove('on');return}if(!s){s=document.createElement('div');s.id='tarsh';document.body.appendChild(s);s.addEventListener('click',tarClick);s.addEventListener('input',tarInput)}s.innerHTML='<div class="tshb">'+html+'</div>';s.classList.add('on')}
@@ -1854,15 +2024,22 @@ function tarPlaceDraw(){const d=tarLoad(),i=TS.slot,pos=TAR_SP[d.sp].pos[i];let 
  const used=Object.values(d.c).map(x=>x[0]);h+='<div class="tpbody"><div class="tdeck sm" id="tpgrid"'+(TS.pcol||TS.pq?'':' hidden')+'>'+TAR.filter(c=>(!TS.pcol||(TS.pcol==='major'?c.s==='major':c.s===TS.pcol))&&!used.includes(c.id)).map(c=>'<button data-put="'+c.id+'" data-n="'+tE(c.n.toLowerCase())+'">'+tarFace(c)+'<span>'+tE(c.n)+'</span></button>').join('')+'</div><div id="tpcols"'+(TS.pcol||TS.pq?' hidden':'')+'>'+tarCols().replace(/data-col=/g,'data-pcol=')+'</div>'+(d.c[i]?'<button class="tclear" data-a="remove">Remove this card</button>':'')+'</div></div>';
  tarSheet(h);tarFilter('tpgrid',TS.pq)}
 function tarFilter(id,q){const g=$(id);if(!g)return;q=(q||'').toLowerCase().trim();g.querySelectorAll('[data-n]').forEach(b=>b.hidden=!!q&&!b.dataset.n.includes(q))}
-function tarCard(id){const c=TARM[id];tarSheet('<button class="tx" data-a="shx" aria-label="Close">✕</button><div class="tcbig">'+tarFace(c,{big:1})+'</div><h2 class="tcol">'+tE(c.n)+'</h2><div class="tlab c">'+tE(c.k)+'</div><h4>Upright</h4>'+tarMeanHTML(c,false)+'<h4>Reversed</h4><p>'+tE(c.r)+'</p><p class="tsrc">'+(c.s==='major'?'Major Arcana':TAR_SUIT[c.s][0]+' · '+TAR_SUIT[c.s][1]+' · '+TAR_SUIT[c.s][2])+'</p>')}
+function tarFind(){tarSheet('<div class="tplace"><button class="tx" data-a="shx" aria-label="Close">✕</button><h2 class="tcol">Find by name</h2><input id="tfq" class="tsearch" placeholder="Search all 78…" autocomplete="off"><div class="tpbody"><div class="tfl" id="tflist">'+TAR.map(c=>'<button data-findc="'+c.id+'" data-n="'+tE(c.n.toLowerCase())+'">'+tarSeal(c,{ticks:false})+'<span><b>'+tE(c.n)+'</b><small>'+tE(c.k)+'</small></span></button>').join('')+'</div></div></div>')}
+function tarCard(id){const c=TARM[id];tarSheet('<button class="tx" data-a="shx" aria-label="Close">✕</button><div class="tcbig">'+tarSeal(c)+'</div><h2 class="tcol">'+tE(c.n)+'</h2><div class="tlab c">'+tE(c.k)+'</div><h4>Upright</h4>'+tarMeanHTML(c,false)+'<h4>Reversed</h4><p>'+tE(c.r)+'</p><p class="tsrc">'+(c.s==='major'?'Major Arcana':TAR_SUIT[c.s][0]+' · '+TAR_SUIT[c.s][1]+' · '+TAR_SUIT[c.s][2])+'</p>')}
 function tarClick(e){const b=e.target.closest('button');const sh=$('tarsh');if(e.target===sh){tarSheet();return}if(!b)return;const d=tarLoad(),A=b.dataset.a;
  if(A==='close')return tarClose();
  if(A==='retry')return tarAsk(true);
  if(b.dataset.tab){TS.tab=b.dataset.tab;TS.col=null;TS.q='';return tarDraw()}
  if(A==='spread')return tarSheet('<button class="tx" data-a="shx" aria-label="Close">✕</button><h2 class="tcol">Spread</h2>'+Object.entries(TAR_SP).map(([k,s])=>'<button class="tspo'+(d.sp===k?' on':'')+'" data-sp="'+k+'">'+tarSpIcon(s.ic)+'<span><b>'+s.n+'</b><small>'+s.pos.join(' · ')+'</small></span></button>').join(''));
- if(b.dataset.sp){if(b.dataset.sp!==d.sp){if(Object.keys(d.c).length&&!confirm('Changing the spread clears the cards on the table. Continue?'))return;d.sp=b.dataset.sp;d.c={};tarSave()}tarSheet();return tarDraw()}
+ if(b.dataset.sp){if(b.dataset.sp!==d.sp){const was=Object.keys(d.c).length,cards=Object.keys(d.c).map(Number).sort((a,b)=>a-b).map(k=>d.c[k]),n=TAR_SP[b.dataset.sp].pos.length;d.c={};cards.forEach((x,k)=>d.c[k]=x);d.sp=b.dataset.sp;TS.target=null;tarSave();if(was>n)toast((was-n)+' card'+(was-n>1?'s':'')+' set aside until you switch back')}tarSheet();TS.keep=1;return tarDraw()}
  if(A==='shx')return tarSheet();
- if(b.dataset.slot!=null)return tarPlace(+b.dataset.slot);
+ if(b.dataset.slot!=null){const i=+b.dataset.slot;if(d.c[i])return tarCard(d.c[i][0]);if(tarOrNext()===i)return tarPlace(i);TS.target=i;TS.keep=1;return tarDraw()}
+ if(b.dataset.rm!=null){delete d.c[+b.dataset.rm];tarSave();buzz(6);TS.keep=1;return tarDraw()}
+ if(A==='g-'||A==='g+')return tarDialStep('g',A==='g+'?1:-1);if(A==='r-'||A==='r+')return tarDialStep('r',A==='r+'?1:-1);
+ if(A==='orient'){TS.dial.rev=!TS.dial.rev;buzz(4);return tarDialPaint()}
+ if(A==='place'){const S=TAR_SP[d.sp],c=tarDialCard(),tg=TS.target!=null&&!d.c[TS.target]&&TS.target<S.pos.length?TS.target:S.pos.findIndex((p,i)=>!d.c[i]);if(tg<0)return;d.c[tg]=[c.id,TS.dial.rev];TS.target=null;tarSave();buzz(10);TS.keep=1;TS.fresh=tg;return tarDraw()}
+ if(A==='find')return tarFind();
+ if(b.dataset.findc){tarSheet();tarDialAt(b.dataset.findc);return}
  if(b.dataset.turn!=null){const c=d.c[b.dataset.turn];c[1]=!c[1];tarSave();buzz(6);TS.keep=1;return tarDraw()}
  if(b.dataset.pcol){TS.pcol=b.dataset.pcol;TS.pq='';return tarPlaceDraw()}
  if(A==='pcols'){TS.pcol=null;return tarPlaceDraw()}
@@ -1874,7 +2051,7 @@ function tarClick(e){const b=e.target.closest('button');const sh=$('tarsh');if(e
  if(A==='cols'){TS.col=null;return tarDraw()}
  if(b.dataset.card)return tarCard(b.dataset.card);
  if(b.dataset.rec){const r=d.saved.find(x=>x.id===b.dataset.rec);if(!r)return;return tarSheet('<button class="tx" data-a="shx" aria-label="Close">✕</button><h2 class="tcol">'+tE(r.int||'A reading')+'</h2><div class="tlab c">'+tE(TAR_SP[r.sp].n)+' · '+new Date(r.ts).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'</div>'
-   +TAR_SP[r.sp].pos.map((p,i)=>r.c[i]?'<div class="tdh"><span class="tmini">'+tarFace(TARM[r.c[i][0]],{rev:r.c[i][1]})+'</span><div><div class="tlab">'+p+' · '+(r.c[i][1]?'Reversed':'Upright')+'</div><h3>'+tE(TARM[r.c[i][0]].n)+'</h3></div></div>'+(r.mean&&r.mean[i]?'<h4>The Meaning</h4><p>'+tE(r.mean[i])+'</p>':'')+(r.interp&&r.interp[i]?'<h4>The Interpretation</h4><p>'+tE(r.interp[i])+'</p>':''):'').join('')
+   +TAR_SP[r.sp].pos.map((p,i)=>r.c[i]?'<div class="tdh"><span class="tmini">'+tarSeal(TARM[r.c[i][0]],{rev:r.c[i][1],ticks:false})+'</span><div><div class="tlab">'+p+' · '+(r.c[i][1]?'Reversed':'Upright')+'</div><h3>'+tE(TARM[r.c[i][0]].n)+'</h3></div></div>'+(r.mean&&r.mean[i]?'<h4>The Meaning</h4><p>'+tE(r.mean[i])+'</p>':'')+(r.interp&&r.interp[i]?'<h4>The Interpretation</h4><p>'+tE(r.interp[i])+'</p>':''):'').join('')
    +(r.threads?'<section class="tthr"><div class="tlab c">The unfolding reading</div><h3>The Threads</h3><p>'+tE(r.threads)+'</p></section>':'')+(r.ref?'<h4>Your reflection</h4><p>'+tE(r.ref).replace(/\n/g,'<br>')+'</p>':'')
    +'<button class="tclear" data-del="'+r.id+'">Delete this reading</button>')}
  if(b.dataset.del){if(!confirm('Delete this kept reading? This can’t be undone.'))return;d.saved=d.saved.filter(x=>x.id!==b.dataset.del);tarSave();tarSheet();return tarDraw()}}
@@ -1882,7 +2059,90 @@ function tarInput(e){const t=e.target,d=tarLoad();
  if(t.id==='tint'){d.int=t.value.slice(0,200);clearTimeout(tarInput.t);tarInput.t=setTimeout(tarSave,300)}
  if(t.id==='tref'){d.ref=t.value.slice(0,4000);clearTimeout(tarInput.r);tarInput.r=setTimeout(tarSave,400)}
  if(t.id==='tq'){TS.q=t.value;tarFilter('tdgrid',TS.q)}
+ if(t.id==='tfq')tarFilter('tflist',t.value);
  if(t.id==='tpq'){TS.pq=t.value;const g=$('tpgrid'),c=$('tpcols');if(!TS.pcol){g.hidden=!TS.pq.trim();c.hidden=!!TS.pq.trim()}tarFilter('tpgrid',TS.pq)}}
+
+
+/* ===== Tarot without cards: every card is a constellation of its sigil, chosen on a brass dial (after the alethiometer). ===== */
+const TAR_G=['major','wands','cups','swords','pentacles'];
+const TAR_RN=['0','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI'];
+const TAR_RK=['A','2','3','4','5','6','7','8','9','10','P','Kn','Q','K'];
+function tarGroupCards(g){return TAR.filter(c=>g==='major'?c.s==='major':c.s===g)}
+/* the sigil each constellation is drawn from */
+function tarSigil(c){if(c.s==='major')return TAR_MSYM[c.i];let m='<g transform="translate(0 -2.5) scale(.82)">'+TAR_SYM[c.s]+'</g>';
+ if(c.i<10){const n=c.i+1;for(let k=0;k<n;k++){const a=Math.PI*(.15+.7*(n===1?.5:k/(n-1)));m+='<circle cx="'+(Math.cos(a)*-10).toFixed(2)+'" cy="'+(Math.sin(a)*10.5+1).toFixed(2)+'" r=".01"/>'}}
+ else m+=['<path d="M-4 -10.5h8"/>','<path d="M-5 -11l2.5 2 2.5-3 2.5 3 2.5-2"/>','<path d="M-5.5 -9.5l2.7-3 2.8 2-2.8-2 2.8-3 2.7 3 2.8-2"/>','<path d="M-6 -9.5l2-4 2 2 2-3 2 3 2-2 2 4z"/>'][c.i-10];
+ return m}
+/* sample the sigil's lines into stars; computed once per card in an off-screen SVG */
+const TAR_CN={};
+function tarStars(c){if(TAR_CN[c.id])return TAR_CN[c.id];let host=$('tarmeasure');if(!host){host=document.createElementNS('http://www.w3.org/2000/svg','svg');host.id='tarmeasure';host.setAttribute('width','0');host.setAttribute('height','0');host.style.cssText='position:absolute;left:-99px;top:-99px;visibility:hidden';document.body.appendChild(host)}
+ host.innerHTML='<g>'+tarSigil(c)+'</g>';const S=[],L=[];
+ host.querySelectorAll('path,circle,ellipse,rect,line').forEach(el=>{let M=null;try{M=el.getCTM()}catch(e){}const tp=(x,y)=>M?[M.a*x+M.c*y+M.e,M.b*x+M.d*y+M.f]:[x,y];
+  if(el.tagName==='circle'&&+el.getAttribute('r')<.1){S.push(tp(+el.getAttribute('cx'),+el.getAttribute('cy')).concat([.7]));return}
+  let len=0;try{len=el.getTotalLength()}catch(e){}if(!len)return;const d=el.getAttribute('d')||'',closed=el.tagName!=='path'||/z\s*$/i.test(d.trim()),n=Math.max(2,Math.min(9,Math.round(len/3.4)));
+  const pts=[];for(let k=0;k<n;k++){const p=el.getPointAtLength(len*k/(closed?n:n-1));pts.push(tp(p.x,p.y))}
+  pts.forEach((p,k)=>{S.push(p.concat([k===0||k===Math.floor(n/2)?1:.62]));if(k)L.push([pts[k-1],p])});if(closed)L.push([pts[n-1],pts[0]])});
+ host.innerHTML='';return TAR_CN[c.id]={S,L}}
+function tarConst(c,o){o=o||{};const {S,L}=tarStars(c),f=n=>(+n).toFixed(2),sc=o.sc||1;
+ return '<g class="tcons'+(o.rev?' rev':'')+'" transform="scale('+sc+')"><g class="tcl">'+L.map(([a,b])=>'<path d="M'+f(a[0])+' '+f(a[1])+'L'+f(b[0])+' '+f(b[1])+'"/>').join('')+'</g><g class="tcs">'+S.map((p,k)=>'<circle cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="'+f(p[2]*.55)+'" style="animation-delay:'+((k*0.37)%3).toFixed(2)+'s"/>').join('')+'</g></g>'}
+/* a seal: the constellation in an engraved brass ring. Replaces every card image. */
+function tarSeal(c,o){o=o||{};return '<svg class="tseal" viewBox="-15 -15 30 30" aria-hidden="true"><circle r="14.2" class="tsl0"/><circle r="12.6" class="tsl1"/>'+(o.ticks===false?'':'<g class="tslt">'+Array.from({length:24},(_,k)=>'<path d="M0 -14.2v1.1" transform="rotate('+(k*15)+')"/>').join('')+'</g>')+tarConst(c,{rev:o.rev,sc:.95})+'</svg>'}
+function tarSealEmpty(){return '<svg class="tseal empty" viewBox="-15 -15 30 30" aria-hidden="true"><circle r="14.2" class="tsl0"/><circle r="12.6" class="tsl1" stroke-dasharray=".6 1.6"/><path d="M0 -3v6M-3 0h6" class="tslp"/></svg>'}
+/* ---- the dial ---- */
+TS.dial=TS.dial||{g:0,r:9,rev:false};
+function tarDialCard(){const D=TS.dial,L=tarGroupCards(TAR_G[D.g]);return L[Math.min(D.r,L.length-1)]}
+function tarDialSVG(){const D=TS.dial,g=TAR_G[D.g],L=tarGroupCards(g),n=L.length,f=n=>(+n).toFixed(2),c=tarDialCard();
+ const gsym=k=>k===0?TAR_MSYM[17]:TAR_SYM[TAR_G[k]];let s='<svg class="tdial" viewBox="-160 -160 320 320" role="img" aria-label="The dial">'
+  +'<defs><radialGradient id="tdglass" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#2a1d3a"/><stop offset=".7" stop-color="#140c1d"/><stop offset="1" stop-color="#07040a"/></radialGradient>'
+  +'<linearGradient id="tdbr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dca4"/><stop offset=".35" stop-color="#b88d4a"/><stop offset=".6" stop-color="#e8c983"/><stop offset="1" stop-color="#7a5626"/></linearGradient>'
+  +'<radialGradient id="tdring" cx="50%" cy="50%" r="50%"><stop offset=".55" stop-color="#3a2a1c"/><stop offset=".8" stop-color="#5b4128"/><stop offset="1" stop-color="#2a1c10"/></radialGradient></defs>'
+  // bezel
+  +'<circle r="158" fill="url(#tdring)" stroke="url(#tdbr)" stroke-width="2.4"/><circle r="151" fill="none" stroke="url(#tdbr)" stroke-width=".7" opacity=".8"/>'
+  +'<g class="tdtick">'+Array.from({length:72},(_,k)=>'<path d="M0 -158v'+(k%6?3.5:7)+'" transform="rotate('+(k*5)+')"/>').join('')+'</g>'
+  // outer ring: Major Arcana and the four suits
+  +'<g class="tdr tdo" data-ring="g" style="transform:rotate('+(-D.g*72)+'deg)"><circle r="148" class="tdband"/><circle r="118" class="tdband2"/>'
+  +TAR_G.map((x,k)=>'<g transform="rotate('+(k*72)+')"><path d="M0 -148V-118" transform="rotate(36)" class="tddiv"/><g class="tdsym'+(k===D.g?' on':'')+'" data-gi="'+k+'" transform="translate(0 -133)"><circle r="13" class="tdhit"/><g transform="rotate('+(-k*72+D.g*72)+') scale(1.05)" class="tdsg">'+gsym(k)+'</g></g></g>').join('')+'</g>'
+  // middle ring: the cards of that collection
+  +'<g class="tdr tdm" data-ring="r" style="transform:rotate('+(-D.r*360/n)+'deg)"><circle r="116" class="tdband"/><circle r="80" class="tdband2"/>'
+  +L.map((x,k)=>'<g transform="rotate('+f(k*360/n)+')"><path d="M0 -116V-80" transform="rotate('+f(180/n)+')" class="tddiv"/><g class="tdnum'+(k===D.r?' on':'')+'" data-ri="'+k+'" transform="translate(0 -98)"><circle r="'+(n>14?9:11)+'" class="tdhit"/><text text-anchor="middle" dy="3.4" transform="rotate('+f(-k*360/n+D.r*360/n)+')">'+(g==='major'?TAR_RN[k]:TAR_RK[k])+'</text></g></g>').join('')+'</g>'
+  // the glass, with the constellation
+  +'<circle r="78" fill="url(#tdglass)" stroke="url(#tdbr)" stroke-width="1.6"/><g class="tdfield">'+tarField()+'</g>'
+  +'<g class="tdc" transform="scale(4.4)">'+tarConst(c,{rev:D.rev})+'</g>'
+  +'<circle r="78" fill="none" stroke="#fff" stroke-opacity=".05" stroke-width="10"/>'
+  // the index at the top: a brass pointer across both rings
+  +'<g class="tdidx"><path d="M-9 -160L0 -146L9 -160Z" fill="url(#tdbr)"/><path d="M-11 -147A147 147 0 0 1 11 -147M-8 -117A117 117 0 0 1 8 -117" fill="none" stroke="url(#tdbr)" stroke-width="1.2"/><path d="M0 -146V-80" stroke="url(#tdbr)" stroke-width=".6" opacity=".55"/></g>'
+  +'</svg>';return s}
+function tarField(){if(tarField.h)return tarField.h;const R=bkRand(77);let h='';for(let k=0;k<46;k++){const a=R()*Math.PI*2,r=Math.sqrt(R())*72;h+='<circle cx="'+(Math.cos(a)*r).toFixed(1)+'" cy="'+(Math.sin(a)*r).toFixed(1)+'" r="'+(.25+R()*.5).toFixed(2)+'" opacity="'+(.15+R()*.4).toFixed(2)+'"/>'}return tarField.h=h}
+function tarDialBlock(){const d=tarLoad(),S=TAR_SP[d.sp],c=tarDialCard(),D=TS.dial,used=Object.entries(d.c).filter(([i])=>+i<S.pos.length).map(([i,x])=>x[0]);
+ const tgt=TS.target!=null&&!d.c[TS.target]&&TS.target<S.pos.length?TS.target:S.pos.findIndex((p,i)=>!d.c[i]);
+ return '<section class="tdw" id="tdw"><div class="tdwrap">'+tarDialSVG()+'</div>'
+  +'<div class="tdcap"><div class="tlab c">'+(c.s==='major'?TAR_RN[c.i]+' · Major Arcana':TAR_SUIT[c.s][0]+' · '+TAR_SUIT[c.s][1])+'</div><h3>'+tE(c.n)+'</h3><small>'+tE(c.k)+'</small></div>'
+  +'<div class="tdctl"><button data-a="g-" aria-label="Previous collection">‹</button><span>Collection</span><button data-a="g+" aria-label="Next collection">›</button><i></i><button data-a="r-" aria-label="Previous card">‹</button><span>Card</span><button data-a="r+" aria-label="Next card">›</button></div>'
+  +'<div class="tdact"><button class="tdor" data-a="orient" aria-pressed="'+D.rev+'">'+(D.rev?'Reversed':'Upright')+'</button>'
+  +(used.includes(c.id)?'<button class="tdgo" disabled>Already on the table</button>':tgt<0?'<button class="tdgo" disabled>The spread is full</button>':'<button class="tdgo" data-a="place">Place in '+tE(S.pos[tgt])+'</button>')+'</div>'
+  +'<button class="tdfind" data-a="find">Find by name</button></section>'}
+/* turn a ring: live while dragging, then settle on the nearest symbol */
+function tarDialWire(){const w=document.querySelector('#tar .tdwrap');if(!w||w.dataset.w)return;w.dataset.w=1;let st=null;
+ const ang=(e,r)=>{const b=r.getBoundingClientRect(),x=e.clientX-(b.left+b.width/2),y=e.clientY-(b.top+b.height/2);return {a:Math.atan2(y,x)*180/Math.PI,d:Math.hypot(x,y)/(b.width/2)*160}};
+ w.addEventListener('pointerdown',e=>{const svg=w.querySelector('svg'),p=ang(e,svg);let ring=p.d>118&&p.d<150?'g':p.d>80&&p.d<=118?'r':null;if(!ring)return;
+  const n=ring==='g'?5:tarGroupCards(TAR_G[TS.dial.g]).length,el=svg.querySelector('[data-ring="'+ring+'"]');st={ring,n,el,a0:p.a,base:-(ring==='g'?TS.dial.g:TS.dial.r)*360/n,rot:0,moved:false,last:ring==='g'?TS.dial.g:TS.dial.r,t:e.target};
+  el.style.transition='none';w.setPointerCapture(e.pointerId)});
+ w.addEventListener('pointermove',e=>{if(!st)return;const p=ang(e,w.querySelector('svg'));let da=p.a-st.a0;if(da>180)da-=360;if(da<-180)da+=360;st.a0=p.a;st.rot+=da;if(Math.abs(st.rot)>3)st.moved=true;
+  const deg=st.base+st.rot;st.el.style.transform='rotate('+deg+'deg)';const idx=((Math.round(-deg/(360/st.n))%st.n)+st.n)%st.n;if(idx!==st.last){st.last=idx;buzz(3);tarDialPreview(st.ring,idx)}});
+ const up=e=>{if(!st)return;const s=st;st=null;let idx;
+  if(!s.moved){const hit=s.t.closest('[data-gi],[data-ri]');if(!hit)return;idx=+(hit.dataset.gi||hit.dataset.ri)}else idx=s.last;
+  tarDialSet(s.ring,idx,s.base+s.rot)};
+ w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up)}
+/* while turning, only the glass and caption change, so the ring under the finger never redraws */
+function tarDialPreview(ring,idx){const D=Object.assign({},TS.dial);if(ring==='g'){D.g=idx;D.r=0}else D.r=idx;const L=tarGroupCards(TAR_G[D.g]),c=L[Math.min(D.r,L.length-1)];
+ const g=document.querySelector('#tar .tdc');if(g)g.innerHTML=tarConst(c,{rev:D.rev});const cap=document.querySelector('#tar .tdcap h3');if(cap)cap.textContent=c.n}
+function tarDialSet(ring,idx,fromDeg){const D=TS.dial,n=ring==='g'?5:tarGroupCards(TAR_G[D.g]).length;if(ring==='g'){if(D.g!==idx){D.g=idx;D.r=0}}else D.r=idx;
+ tarDialPaint(ring,fromDeg,-idx*360/n)}
+function tarDialPaint(ring,from,to){const box=$('tdw');if(!box)return;const tmp=document.createElement('div');tmp.innerHTML=tarDialBlock();box.replaceWith(tmp.firstChild);tarDialWire();
+ if(ring&&from!=null){const el=document.querySelector('#tar [data-ring="'+ring+'"]');if(el){let a=from;while(a-to>180)a-=360;while(to-a>180)a+=360;el.style.transition='none';el.style.transform='rotate('+a+'deg)';void el.getBoundingClientRect();el.style.transition='';el.style.transform='rotate('+to+'deg)'}}
+ const n=document.querySelector('#tar .tdc');if(n){n.classList.remove('tdin');void n.getBoundingClientRect();n.classList.add('tdin')}}
+function tarDialStep(ring,dir){const D=TS.dial,n=ring==='g'?5:tarGroupCards(TAR_G[D.g]).length,cur=ring==='g'?D.g:D.r,nx=(cur+dir+n)%n;buzz(4);tarDialSet(ring,nx,-cur*360/n)}
+function tarDialAt(id){const c=TARM[id];if(!c)return;TS.dial.g=TAR_G.indexOf(c.s==='major'?'major':c.s);TS.dial.r=c.i;tarDialPaint()}
 
 /* Central imagery of each card (original wording, following the Rider–Waite–Smith images), and what each number means within a suit. */
 const TAR_MAJ_Y=['A traveller steps towards a cliff edge with a small bag and a white rose, a dog at their heels and the sun behind them: innocence, trust and the open road.',
@@ -1942,6 +2202,183 @@ async function tarFetch(s){const k=tarKey(s);if(k!==tarKey())return;const S=TAR_
  if(seq!==tarFetch.n||k!==tarKey())return;   // the reading changed while Rodger was thinking: discard
  if(!j||j.error||!Array.isArray(j.cards)){TS.ai='err';return tarAIpaint()}
  const out={cards:{},threads:j.threads||''};j.cards.forEach(c=>{const real=idx[c.i];if(real!=null&&c.text)out.cards[real]=c.text});tarCachePut(k,out);TS.ai='ok';tarAIpaint()}
+
+
+/* ===== Spellcraft knowledge (original wording, drawn from common Western folk-magic correspondences) =====
+   Ingredient: [id, name, kind, element, planet, intentions, purpose, safety] */
+const SCI_RAW=[
+ ['mugwort','Mugwort','herb','Earth','Moon','dreams intuition protection','Opens the way to vivid dreams and inner sight.','Not to be taken in pregnancy. Burn only in a ventilated room.'],
+ ['lavender','Lavender','herb','Air','Mercury','calm dreams cleansing love','Soothes, purifies and invites restful sleep.',''],
+ ['rose','Rose petals','herb','Water','Venus','love self-love healing','Softens the heart and draws love, including love for yourself.',''],
+ ['jasmine','Jasmine','herb','Water','Moon','love dreams self-love','Sweetens, attracts and deepens night-time intuition.',''],
+ ['rosemary','Rosemary','herb','Fire','Sun','protection cleansing clarity','Guards, cleanses and sharpens memory and focus.','Burn only in a ventilated room.'],
+ ['basil','Basil','herb','Fire','Mars','prosperity love protection','Draws money and good fortune into the home.',''],
+ ['bay','Bay leaf','herb','Fire','Sun','success opportunity protection','Carries wishes; written on and burned or kept.','Burning bay smokes heavily: use a fireproof dish and open a window.'],
+ ['cinnamon','Cinnamon','herb','Fire','Sun','prosperity success love vitality','Speeds things up and warms whatever it touches.','Can irritate skin; do not rub it on directly.'],
+ ['thyme','Thyme','herb','Water','Venus','courage healing','Gives courage and steadies the nerves.',''],
+ ['peppermint','Peppermint','herb','Air','Mercury','eloquence clarity healing','Clears the head and quickens words.',''],
+ ['chamomile','Chamomile','herb','Water','Sun','calm luck prosperity','Calms, comforts and brings gentle luck.',''],
+ ['blackpepper','Black pepper','herb','Fire','Mars','banishing protection courage','Drives away what is unwanted.','Irritates eyes and skin.'],
+ ['orange','Orange peel','herb','Fire','Sun','vitality success love','Brings brightness, joy and good spirits.',''],
+ ['lemon','Lemon','other','Water','Moon','cleansing banishing clarity','Cuts through and clears stagnant energy.',''],
+ ['honey','Honey','other','Water','Venus','love eloquence prosperity','Sweetens people and situations towards you.',''],
+ ['salt','Salt','other','Earth','Saturn','protection cleansing','A boundary and a cleanser, the most traditional of protections.',''],
+ ['blacksalt','Black salt','other','Earth','Saturn','protection banishing','Salt blackened with ash: a stronger boundary that sends harm back.',''],
+ ['water','Water','other','Water','Moon','cleansing healing','Carries intention and washes things clean.',''],
+ ['moonwater','Moon water','other','Water','Moon','intuition cleansing new-beginnings','Water left under the moon to take on its light.','Only drink it if the water and container were clean and food-safe.'],
+ ['iron','Iron nail','tool','Fire','Mars','protection courage','Iron has guarded thresholds for centuries.',''],
+ ['redthread','Red thread','tool','Fire','Mars','protection love','Binds a charm and marks it as protected.',''],
+ ['coins','Coins','tool','Earth','Jupiter','prosperity luck','Money calls to money.',''],
+ ['key','Key','tool','Air','Mercury','opportunity success','Opens doors and roads that were closed.',''],
+ ['mirror','Mirror','tool','Water','Moon','self-love protection','Reflects back: kindness towards yourself, or harm away from you.',''],
+ ['bell','Bell','tool','Air','Mercury','cleansing protection','Its sound breaks up heavy or stale energy.',''],
+ ['paper','Paper and pen','tool','Air','Mercury','new-beginnings release banishing clarity','Makes an intention visible, to keep or to burn.','If burning paper, use a fireproof dish and keep water nearby.'],
+ ['jar','Jar','tool','Earth','Saturn','prosperity protection','Holds and keeps a working together over time.',''],
+ ['c-white','White candle','candle','Fire','Moon','cleansing new-beginnings healing protection','A blank, all-purpose light: purity and fresh starts.','Never leave a flame unattended. Use a stable holder away from anything that can catch.'],
+ ['c-black','Black candle','candle','Fire','Saturn','banishing protection release','Absorbs and ends: for letting go and boundaries.','Never leave a flame unattended. Use a stable holder away from anything that can catch.'],
+ ['c-red','Red candle','candle','Fire','Mars','courage love vitality','Passion, strength and drive.','Never leave a flame unattended. Use a stable holder away from anything that can catch.'],
+ ['c-pink','Pink candle','candle','Fire','Venus','self-love love healing','Gentle love, friendship and tenderness.','Never leave a flame unattended. Use a stable holder away from anything that can catch.'],
+ ['c-green','Green candle','candle','Fire','Venus','prosperity luck healing','Growth, money and good fortune.','Never leave a flame unattended. Use a stable holder away from anything that can catch.'],
+ ['c-yellow','Yellow candle','candle','Fire','Mercury','eloquence clarity success','Thought, speech and confidence.','Never leave a flame unattended. Use a stable holder away from anything that can catch.'],
+ ['c-orange','Orange candle','candle','Fire','Sun','opportunity success vitality','Momentum, opportunity and warmth.','Never leave a flame unattended. Use a stable holder away from anything that can catch.'],
+ ['c-purple','Purple candle','candle','Fire','Jupiter','intuition dreams success','Insight, spirit and wisdom.','Never leave a flame unattended. Use a stable holder away from anything that can catch.'],
+ ['amethyst','Amethyst','crystal','Water','Jupiter','calm dreams intuition','Quiets the mind and guards sleep.','Fades in strong sunlight.'],
+ ['rosequartz','Rose quartz','crystal','Water','Venus','self-love love healing calm','The stone of unconditional love.',''],
+ ['carnelian','Carnelian','crystal','Fire','Mars','courage vitality success','Fires up confidence and motivation.',''],
+ ['citrine','Citrine','crystal','Fire','Sun','prosperity success vitality','Bright, abundant and optimistic.','Fades in strong sunlight.'],
+ ['pyrite','Pyrite','crystal','Fire','Mars','prosperity protection courage','Fool’s gold: attracts wealth and shields.','Do not put in water: it can rust and release harmful compounds.'],
+ ['tourmaline','Black tourmaline','crystal','Earth','Saturn','protection banishing','Grounds and blocks unwanted energy.',''],
+ ['quartz','Clear quartz','crystal','Air','Sun','clarity healing new-beginnings','Amplifies whatever intention it is given.',''],
+ ['moonstone','Moonstone','crystal','Water','Moon','intuition new-beginnings dreams','Moon-light, cycles and new starts.',''],
+ ['selenite','Selenite','crystal','Air','Moon','cleansing release calm','Clears and charges other stones.','Do not put in water: it dissolves.'],
+ ['sodalite','Sodalite','crystal','Water','Mercury','eloquence clarity calm','Helps truth come out clearly and calmly.',''],
+ ['labradorite','Labradorite','crystal','Water','Moon','intuition protection','A shimmer of hidden sight and protection.','']];
+const SCI={};SCI_RAW.forEach(r=>SCI[r[0]]={id:r[0],n:r[1],k:r[2],el:r[3],pl:r[4],int:r[5].split(' '),use:r[6],safe:r[7]});
+const SC_INT={protection:'Protection',love:'Love','self-love':'Self-love',prosperity:'Prosperity',success:'Success',courage:'Courage',clarity:'Clarity',calm:'Calm',cleansing:'Cleansing',dreams:'Dreams',intuition:'Intuition',banishing:'Banishing',healing:'Healing',luck:'Luck',opportunity:'Opportunity',eloquence:'Eloquence',vitality:'Vitality',release:'Release','new-beginnings':'New beginnings'};
+/* everyday words that point to an intention */
+const SC_SYN={calm:'anxious anxiety stress stressed worry worried panic peace peaceful relax overwhelmed tense calm',prosperity:'money cash rent bills debt rich abundance wealth afford income savings broke prosperity',courage:'confidence confident brave fear scared nervous interview bold courage',dreams:'sleep dream dreams nightmare nightmares insomnia night',release:'ex breakup break-up move on letting go let go grief release past forgive',banishing:'habit quit smoking stop bad addiction rid banish cut',protection:'protect protected safe safety negative energy evil harm guard protection',love:'love partner romance date attract crush relationship love',
+ 'self-love':'self-esteem worth myself self love insecure self-love confidence body',clarity:'exam study focus decide decision confused clarity clear think',opportunity:'new job chance opportunity opening doors start road career',eloquence:'talk speech presentation conversation words speak say eloquence',vitality:'energy tired exhausted happy happiness joy vitality motivation',cleansing:'clean cleanse reset home house room space cleansing',luck:'luck lucky win chance',healing:'heal healing recover recovery ill sick hurt',intuition:'intuition psychic tarot sense gut instinct',success:'career promotion recognition win succeed success goal','new-beginnings':'new beginning fresh start begin new moon intention'};
+/* documented traditions: [library ritual id or '', name, intentions, ingredients, steps, note] */
+const SCR_RAW=[
+ ['ritual:monday-0','A dream-enhancing spell using mugwort','dreams intuition','mugwort lavender amethyst c-white','Brew a weak tea of mugwort and lavender, or place both in a small cloth bag.|Light the white candle and hold the amethyst, asking to remember your dreams.|Put the bag under your pillow and the amethyst beside the bed.|Snuff the candle before sleeping. Write down what you remember on waking.','Mugwort is traditionally used for dream work and divination.'],
+ ['ritual:monday-1','A self-love bath ritual with jasmine and rose','self-love healing','rose jasmine salt c-pink rosequartz','Run a warm bath and add a handful of salt.|Scatter the rose petals and jasmine on the water.|Light the pink candle somewhere safe and hold the rose quartz.|Soak, and name three things you value about yourself.','Bathing with flowers is one of the oldest ways of drawing love inward.'],
+ ['','A spell for courage and confidence','courage','thyme carnelian c-red bay','Write what you need courage for on the bay leaf.|Light the red candle and hold the carnelian while breathing slowly.|Sprinkle thyme around the candle as you say what you will do.|Keep the carnelian with you for the day.','Thyme has long been carried for bravery.'],
+ ['','A protection charm using iron and red thread','protection','iron redthread salt rosemary','Wrap the iron nail tightly in red thread, knotting it three times.|Roll it in salt and a pinch of rosemary.|Hold it and picture a boundary around you.|Keep it by your door or in your bag.','Iron and red thread are old folk protections across Europe.'],
+ ['','A spell for eloquence in conversations','eloquence clarity','c-yellow peppermint sodalite honey','Light the yellow candle and hold the sodalite.|Smell the peppermint and say clearly what you want to express.|Touch a little honey to your lips so your words land sweetly.|Carry the sodalite into the conversation.','Mercury rules speech; yellow and peppermint belong to him.'],
+ ['','A road-opening spell for new opportunities','opportunity success','key c-orange cinnamon bay','Hold the key and name the door you want to open.|Light the orange candle and dust a little cinnamon around its base.|Write the opportunity on the bay leaf and place the key on it.|Leave them together until the candle is safely put out; carry the key.','Keys and orange belong to opening ways.'],
+ ['ritual:thursday-0','A wealth-drawing spell with coins','prosperity luck','coins basil c-green jar pyrite','Put the coins, basil and pyrite in the jar.|Light the green candle beside it and say what you are working towards.|Close the jar and keep it somewhere you see daily.|Add a coin whenever you receive money.','A money jar is grown over time rather than finished in one sitting.'],
+ ['','A success spell for career and personal growth','success','bay citrine c-yellow cinnamon','Write your goal on the bay leaf.|Light the yellow candle and hold the citrine.|Dust the bay leaf with cinnamon and fold it towards you.|Keep it with the citrine on your desk.','Bay crowned victors in the ancient world.'],
+ ['','A self-love ritual with rose quartz','self-love','rosequartz mirror c-pink rose','Light the pink candle in front of a mirror.|Hold the rose quartz and look at yourself kindly.|Say aloud what you forgive yourself for and what you appreciate.|Keep the rose petals and stone together by your bed.','Mirror work turns attention gently back to yourself.'],
+ ['','An attraction spell using honey and cinnamon','love','honey cinnamon c-red rose','Mix a little honey and cinnamon in a dish.|Light the red candle and scatter rose petals around it.|Say the qualities of the love you want, not a person’s name.|Let the candle burn while you watch it, then put it out safely.','Traditions agree that love spells should never aim at a particular person’s will.'],
+ ['','A protection spell with black salt','protection banishing','blacksalt c-black rosemary jar','Fill the jar with black salt and rosemary.|Light the black candle and picture anything harmful being stopped at your door.|Seal the jar and keep it near the entrance.|Renew it each season.','Black salt is a stronger, returning form of the salt boundary.'],
+ ['ritual:saturday-0','A banishing ritual for breaking bad habits','banishing release','c-black paper blackpepper salt','Write the habit on the paper.|Light the black candle and sprinkle black pepper over the paper.|Fold it away from you and burn it in a fireproof dish, or tear it up.|Scatter the ashes or pieces outside and rinse your hands in salt water.','Banishing is done on a waning moon in most traditions.'],
+ ['ritual:sunday-1','A solar blessing ritual for vitality and happiness','vitality success','c-orange citrine orange bay','At midday, light the orange candle in sunlight.|Hold the citrine and the orange peel and breathe in their brightness.|Name what you want more energy for.|Keep the citrine where the sun reaches it.','The Sun rules vitality, joy and visibility.'],
+ ['','New moon intentions','new-beginnings clarity','c-white paper moonstone bay','On the new moon, light the white candle.|Write one to three intentions on the paper as if already true.|Fold the bay leaf inside it with the moonstone on top.|Keep it until the full moon, then read it again.','The new moon is the traditional time for beginnings.'],
+ ['','Full moon release','release cleansing','paper c-white selenite lavender','On the full moon, write what you are ready to let go of.|Light the white candle and hold the selenite.|Burn the paper safely in a fireproof dish, or tear it up.|Bathe or wash with lavender afterwards.','The full moon marks completion and letting go.'],
+ ['','Cleansing your space','cleansing protection','rosemary salt bell water','Open the windows.|Sprinkle a little salt water in the corners of the room.|Ring the bell in each corner and doorway.|Waft rosemary (fresh, or safely smouldering) through the room, then close the windows.','Sound, salt and smoke are the three oldest ways of clearing a space.']];
+const SCR=SCR_RAW.map((r,i)=>({id:'t'+i,lib:r[0],n:r[1],int:r[2].split(' '),ing:r[3].split(' '),steps:r[4].split('|'),note:r[5],src:'tradition'}));
+
+/* ===== Spellcraft: The Crucible (Arcana › Practice). Collection · Discover · Create · My Spells.
+   Device only: 'spells' {mine:[...], inv:{ingredientId:1}}. Documented traditions are never altered: adapting makes your own copy. ===== */
+const SC={tab:'collection',view:null,sel:null,q:''};
+function scLoad(){if(scLoad.d)return scLoad.d;let d={};try{d=JSON.parse(store('spells')||'{}')}catch(e){}d.mine=d.mine||[];d.inv=d.inv||{};return scLoad.d=d}
+function scSave(){try{store('spells',JSON.stringify(scLoad()))}catch(e){toast('Couldn’t save on this phone')}}
+function scSpell(id){return SCR.find(s=>s.id===id)||scLoad().mine.find(s=>s.id===id)}
+function scLib(s){if(s.libId!==undefined)return s.libId;let R={};try{R=spRef()}catch(e){}const f=Object.values(R).find(x=>x.type==='rituals'&&x.name.toLowerCase()===s.n.toLowerCase());return s.libId=f?f.id:''}
+function scIngLib(i){let R={};try{R=spRef()}catch(e){}const nm=i.n.toLowerCase().replace(/ petals| leaf| peel/,'');const f=Object.values(R).find(x=>(x.type==='herbs'||x.type==='crystals')&&x.name.toLowerCase()===nm);return f?f.id:''}
+const SC_SRC={tradition:'Documented tradition',adapted:'Your adaptation',original:'Your own spell'};
+/* understanding a sentence: which intentions it points to */
+function scIntents(q){const s=' '+String(q||'').toLowerCase().replace(/[^a-z\- ]/g,' ')+' ',sc={};for(const k in SC_SYN)SC_SYN[k].split(' ').forEach(w=>{if(w&&(w.length>3?s.includes(' '+w):s.includes(' '+w+' ')))sc[k]=(sc[k]||0)+(w.length>4?2:1)});
+ Object.keys(SC_INT).forEach(k=>{if(s.includes(' '+k.replace('-',' ')+' ')||s.includes(' '+k+' '))sc[k]=(sc[k]||0)+3});return Object.entries(sc).sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
+/* meaningful connections: shared intention first, then element or planet */
+function scLinks(ing,int){const L=[];for(let a=0;a<ing.length;a++)for(let b=a+1;b<ing.length;b++){const A=SCI[ing[a]],B=SCI[ing[b]];if(!A||!B)continue;
+ const sh=A.int.filter(x=>B.int.includes(x)&&(!int||!int.length||int.includes(x)));if(sh.length){L.push([a,b,SC_INT[sh[0]],'int']);continue}if(A.pl===B.pl){L.push([a,b,A.pl,'pl']);continue}if(A.el===B.el&&A.k!==B.k)L.push([a,b,A.el,'el'])}return L}
+function scAlts(id,int){const A=SCI[id];return Object.values(SCI).filter(x=>x.id!==id&&x.k===A.k).map(x=>[x,x.int.filter(t=>A.int.includes(t)).length*2+(x.el===A.el?1:0)+(x.pl===A.pl?1:0)+(int&&x.int.some(t=>int.includes(t))?2:0)]).filter(x=>x[1]>=2).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x[0])}
+function scSafety(ing){const s=[...new Set(ing.map(i=>SCI[i]&&SCI[i].safe).filter(Boolean))];return s}
+/* ---- The Crucible: a celestial formation. Each spell keeps its own arrangement (seeded by the spell). ---- */
+const SC_ORB={crystal:52,herb:92,other:92,tool:128,candle:128};
+const SC_GL={herb:'<path d="M0 4C-4 1 -4 -4 0 -6C4 -4 4 1 0 4ZM0 4V-4"/>',crystal:'<path d="M0 -6L4 -1L0 6L-4 -1Z M-4 -1H4"/>',candle:'<path d="M-2 6V-1H2V6ZM0 -2C-1.5 -3.5 -.5 -5.5 0 -6.5C.5 -5.5 1.5 -3.5 0 -2Z"/>',tool:'<circle r="3.2"/><path d="M0 -5V-3.2M0 3.2V5M-5 0H-3.2M3.2 0H5"/>',other:'<circle r="3.6"/><circle r="1" fill="currentColor"/>'};
+function scPos(s){const R=bkRand([...String(s.id)].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7)),by={};s.ing.forEach((id,i)=>{const k=(SCI[id]||{}).k||'other',o=SC_ORB[k];(by[o]=by[o]||[]).push(i)});
+ const P=[];Object.entries(by).forEach(([o,ix])=>{const off=R()*Math.PI*2;ix.forEach((i,k)=>{const a=off+k*Math.PI*2/ix.length+(R()-.5)*.35;P[i]=[Math.cos(a)*o,Math.sin(a)*o]})});return P}
+function scCrucible(s,edit){const P=scPos(s),L=scLinks(s.ing,s.int),f=n=>(+n).toFixed(1),inv=scLoad().inv;
+ let h='<svg class="scc" viewBox="-160 -160 320 320" role="img" aria-label="The Crucible"><defs><radialGradient id="scg"><stop offset="0" stop-color="#3a2454"/><stop offset=".7" stop-color="#1d1029"/><stop offset="1" stop-color="#110918" stop-opacity="0"/></radialGradient></defs><circle r="158" fill="url(#scg)"/>'
+  +'<g class="scorb">'+[52,92,128].map(r=>'<circle r="'+r+'"/>').join('')+'<g class="scspin">'+Array.from({length:36},(_,k)=>'<path d="M0 -150v'+(k%3?3:6)+'" transform="rotate('+k*10+')"/>').join('')+'<circle r="150"/></g></g>'
+  +'<g class="scfield">'+tarField()+'</g>'
+  +'<g class="sclinks">'+L.map(([a,b,lab,t])=>{const A=P[a],B=P[b],mx=(A[0]+B[0])/2*.55,my=(A[1]+B[1])/2*.55;return '<path class="sl-'+t+'" d="M'+f(A[0])+' '+f(A[1])+'Q'+f(mx)+' '+f(my)+' '+f(B[0])+' '+f(B[1])+'"><title>'+tE(lab)+'</title></path>'}).join('')+'</g>'
+  +'<g class="scheart"><circle r="22"/><g transform="scale(1.5)">'+(BK_SIGM&&BK_SIGM.spellcraft?'<g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">'+BK_SIGM.spellcraft.art+'</g>':'')+'</g></g>'
+  +s.ing.map((id,i)=>{const x=SCI[id];if(!x)return '';const p=P[i];return '<g class="scn'+(SC.sel===i?' on':'')+(inv[id]?' have':'')+'" data-ing="'+i+'" style="--x:'+f(p[0])+'px;--y:'+f(p[1])+'px;--d:'+(i*70)+'ms"><circle r="15" class="scnb"/><g class="scng">'+SC_GL[x.k]+'</g><text y="27" text-anchor="middle">'+tE(x.n)+'</text></g>'}).join('')
+  +(edit?'<g class="scadd" data-a="addIng" transform="translate(0 150)"><circle r="11"/><path d="M0 -5v10M-5 0h10"/></g>':'')+'</svg>';
+ return '<div class="sccw">'+h+'</div>'+(L.length?'<div class="scconn"><div class="tlab">Connections</div>'+L.map(([a,b,lab,t])=>'<div><b>'+tE(SCI[s.ing[a]].n)+'</b> and <b>'+tE(SCI[s.ing[b]].n)+'</b> share '+(t==='int'?'the intention of '+tE(lab.toLowerCase()):t==='pl'?'the planet '+tE(lab):'the element '+tE(lab.toLowerCase()))+'</div>').join('')+'</div>':'')}
+/* ---- pages ---- */
+function scOpen(){let el=$('spc');if(!el){el=document.createElement('div');el.id='spc';document.body.appendChild(el);el.addEventListener('click',scClick);el.addEventListener('input',scInput)}SC.view=null;SC.sel=null;scDraw();requestAnimationFrame(()=>el.classList.add('on'));el.scrollTop=0}
+function scClose(){const el=$('spc');if(el)el.classList.remove('on');scSheet()}
+function scFrame(inner){return '<div class="tfr scfr"><svg class="tbg" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#c9a46a" stroke-opacity=".08" stroke-width=".8"><circle cx="200" cy="300" r="170"/><circle cx="200" cy="300" r="110"/><ellipse cx="200" cy="300" rx="190" ry="90"/></g></svg>'
+ +'<div class="ttop"><button data-a="'+(SC.view?'back':'close')+'" class="tback">‹ '+(SC.view?({collection:'Collection',discover:'Discover',create:'Create',mine:'My Spells'})[SC.tab]:'Arcana')+'</button><span class="tstar">'+(BK_SIGM&&BK_SIGM.spellcraft?bkSigArt('spellcraft',22):'✦')+'</span></div>'+inner
+ +'<div role="tablist" class="ttabs">'+[['collection','Collection'],['discover','Discover'],['create','Create'],['mine','My Spells']].map(([k,n])=>'<button data-tab="'+k+'" class="'+(SC.tab===k&&!SC.view?'on':'')+'">'+n+'</button>').join('')+'</div></div>'}
+function scRow(s){return '<button class="scrow" data-open="'+s.id+'"><span class="scrs">'+(s.int||[]).slice(0,2).map(t=>SC_INT[t]).join(' · ')+'</span><b>'+tE(s.n)+'</b><small>'+(s.src==='tradition'?'Documented tradition':SC_SRC[s.src])+(s.status==='draft'?' · unfinished':'')+' · '+s.ing.length+' ingredients</small></button>'}
+function scDraw(){const el=$('spc'),y=el.scrollTop,d=scLoad();let h='';
+ if(SC.view)h=scSpellPage(scSpell(SC.view));
+ else if(SC.tab==='collection')h='<div class="tlab c">Momentum</div><h1 class="ttl">Spellcraft</h1><p class="scin">Documented practices from folk magic, each one a formation in the Crucible. Open one to see how its ingredients work together.</p>'+SCR.map(scRow).join('');
+ else if(SC.tab==='discover'){const I=scIntents(SC.q);h='<div class="tlab c">Discover</div><h1 class="ttl">What do you need?</h1><input id="scq" class="tsearch" value="'+tE(SC.q)+'" placeholder="e.g. I’m anxious about a job interview" autocomplete="off"><div id="scres">'+scDiscover(I)+'</div>'}
+ else if(SC.tab==='create')h='<div class="tlab c">Create</div><h1 class="ttl">A new working</h1><p class="scin">Start from an intention. The Crucible suggests ingredients, and you choose what goes in.</p><div class="scints">'+Object.entries(SC_INT).map(([k,n])=>'<button data-new="'+k+'">'+n+'</button>').join('')+'</div>';
+ else h='<div class="tlab c">Momentum</div><h1 class="ttl">My Spells</h1>'+(d.mine.length?d.mine.slice().reverse().map(scRow).join(''):'<p class="tempty">Spells you create or adapt, and unfinished workings, are kept here.</p>');
+ el.innerHTML=scFrame(h);el.scrollTop=SC.keep?y:0;SC.keep=0}
+function scDiscover(I){if(!SC.q.trim())return '<p class="scin">Write it how you would say it. Nothing here needs any magical knowledge.</p>';if(!I.length)return '<p class="scin">I couldn’t find an intention in that yet. Try saying what you want to feel or change.</p>';
+ const sp=SCR.concat(scLoad().mine).filter(s=>s.int.some(t=>I.includes(t))).sort((a,b)=>I.indexOf(a.int.find(t=>I.includes(t)))-I.indexOf(b.int.find(t=>I.includes(t)))),ing=Object.values(SCI).filter(x=>x.int.includes(I[0])).slice(0,8);
+ return '<div class="tlab">This sounds like</div><div class="scints">'+I.slice(0,4).map(t=>'<button data-new="'+t+'" class="on">'+SC_INT[t]+'</button>').join('')+'</div>'
+  +(sp.length?'<div class="tlab" style="margin-top:18px">Spells for this</div>'+sp.slice(0,6).map(scRow).join(''):'')
+  +'<div class="tlab" style="margin-top:18px">Ingredients for '+SC_INT[I[0]].toLowerCase()+'</div><div class="scchips">'+ing.map(x=>'<button data-info="'+x.id+'">'+tE(x.n)+'</button>').join('')+'</div>'
+  +'<button class="tdgo scmk" data-new="'+I[0]+'">Create a '+SC_INT[I[0]].toLowerCase()+' working</button>'}
+function scSpellPage(s){if(!s){SC.view=null;return ''}const mine=s.src!=='tradition',safe=scSafety(s.ing),from=s.from&&scSpell(s.from);
+ return '<div class="tlab c">'+(s.src==='tradition'?'Documented tradition':SC_SRC[s.src])+(s.status==='draft'?' · unfinished':'')+'</div>'
+  +(mine?'<textarea id="scname" class="scname" rows="2" aria-label="Spell name">'+tE(s.n)+'</textarea>':'<h1 class="ttl scttl">'+tE(s.n)+'</h1>')
+  +'<div class="scints c">'+s.int.map(t=>'<span>'+SC_INT[t]+'</span>').join('')+'</div>'
+  +(from?'<p class="scin c">Adapted from <button class="sclink" data-open="'+from.id+'">'+tE(from.n)+'</button>. The original stays as it was.</p>':'')
+  +scCrucible(s,mine)+(s.ing.length?'':'<p class="scin c">Tap + to add the first ingredient.</p>')
+  +'<h4 class="sch">Method</h4>'+(mine?'<textarea id="scsteps" rows="6" placeholder="One step per line">'+tE((s.steps||[]).join('\n'))+'</textarea>':'<ol class="scsteps">'+s.steps.map(x=>'<li>'+tE(x)+'</li>').join('')+'</ol>')
+  +(s.note&&!mine?'<p class="scnote">'+tE(s.note)+'</p>':'')
+  +(safe.length?'<div class="scsafe"><div class="tlab">Safety</div>'+safe.map(x=>'<p>'+tE(x)+'</p>').join('')+'</div>':'')
+  +(mine?'<h4 class="sch">Notes</h4><textarea id="scnotes" rows="3" placeholder="Anything you want to remember">'+tE(s.notes||'')+'</textarea>':'')
+  +((s.log||[]).length?'<h4 class="sch">Workings</h4>'+s.log.slice().reverse().map(l=>'<div class="sclog"><small>'+new Date(l.ts).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'</small><p>'+tE(l.r||'No reflection written.')+'</p></div>').join(''):'')
+  +'<div class="scacts"><button class="tdgo" data-a="perform">Perform</button>'+(mine?'':'<button class="tdor" data-a="adapt">Adapt</button>')+'<button class="tdor" data-a="rodger">Ask Rodger</button></div>'
+  +(scLib(s)&&!mine?'<button class="tdfind" data-libr="'+scLib(s)+'">Open in the Library</button>':'')+(mine?'<button class="tclear" data-a="delspell">Delete this spell</button>':'')}
+/* the ingredient sheet: properties, associations, purpose and alternatives */
+function scIng(i){const s=scSpell(SC.view),id=s?s.ing[i]:i,x=SCI[id];if(!x)return;const mine=s&&s.src!=='tradition',inv=scLoad().inv,lib=scIngLib(x),alts=scAlts(id,s?s.int:null);
+ scSheet('<button class="tx" data-a="shx" aria-label="Close">✕</button><div class="scib"><svg viewBox="-16 -16 32 32" width="54" height="54"><circle r="15" class="scnb"/><g class="scng">'+SC_GL[x.k]+'</g></svg></div><h2 class="tcol">'+tE(x.n)+'</h2><div class="tlab c">'+{herb:'Herb',crystal:'Crystal',candle:'Candle',tool:'Tool',other:'Ingredient'}[x.k]+' · '+x.el+' · '+x.pl+'</div>'
+  +'<h4>Purpose</h4><p>'+tE(x.use)+'</p><h4>Associations</h4><p>'+x.int.map(t=>SC_INT[t]).join(', ')+'</p>'+(x.safe?'<h4>Safety</h4><p>'+tE(x.safe)+'</p>':'')
+  +(alts.length?'<h4>Alternatives</h4><div class="scchips">'+alts.map(a=>'<button '+(mine?'data-swap="'+a.id+'" data-i="'+i+'"':'data-info="'+a.id+'"')+'>'+tE(a.n)+(mine?' ⇄':'')+'</button>').join('')+'</div>':'')
+  +'<div class="scacts"><button class="tdor" data-inv="'+id+'" aria-pressed="'+!!inv[id]+'">'+(inv[id]?'✓ I have this':'I have this')+'</button>'+(mine&&typeof i==='number'?'<button class="tdor" data-rmi="'+i+'">Remove</button>':'')+'</div>'+(lib?'<button class="tdfind" data-libr="'+lib+'">Read about it in the Library</button>':''))}
+function scAddIng(){const s=scSpell(SC.view);scSheet('<div class="tplace"><button class="tx" data-a="shx" aria-label="Close">✕</button><h2 class="tcol">Add an ingredient</h2><input id="scfq" class="tsearch" placeholder="Search herbs, crystals, candles…" autocomplete="off"><div class="tpbody"><div class="tfl" id="scflist">'
+ +Object.values(SCI).filter(x=>!s.ing.includes(x.id)).sort((a,b)=>(b.int.some(t=>s.int.includes(t))-a.int.some(t=>s.int.includes(t)))).map(x=>'<button data-addi="'+x.id+'" data-n="'+tE((x.n+' '+x.k+' '+x.int.join(' ')).toLowerCase())+'"><svg viewBox="-16 -16 32 32" width="34" height="34"><circle r="15" class="scnb"/><g class="scng">'+SC_GL[x.k]+'</g></svg><span><b>'+tE(x.n)+(x.int.some(t=>s.int.includes(t))?' <i class="scsug">suits this</i>':'')+'</b><small>'+x.int.map(t=>SC_INT[t]).join(' · ')+'</small></span></button>').join('')+'</div></div></div>')}
+function scNew(int,from){const d=scLoad(),s=from?{id:'m'+Date.now().toString(36),src:'adapted',from:from.id,n:from.n+' (my version)',int:from.int.slice(),ing:from.ing.slice(),steps:from.steps.slice(),notes:'',status:'draft',ts:Date.now(),log:[]}
+ :{id:'m'+Date.now().toString(36),src:'original',n:'A '+SC_INT[int].toLowerCase()+' working',int:[int],ing:[],steps:[],notes:'',status:'draft',ts:Date.now(),log:[]};d.mine.push(s);scSave();SC.tab='mine';SC.view=s.id;SC.sel=null;scDraw();$('spc').scrollTop=0;return s}
+function scPerform(){const s=scSpell(SC.view);scSheet('<button class="tx" data-a="shx" aria-label="Close">✕</button><h2 class="tcol">'+tE(s.n)+'</h2><div class="tlab c">Performing</div>'+(scSafety(s.ing).length?'<div class="scsafe"><p>'+scSafety(s.ing).map(tE).join('</p><p>')+'</p></div>':'')
+ +'<div class="scperf">'+(s.steps||[]).filter(Boolean).map((x,i)=>'<label><input type="checkbox"><span>'+tE(x)+'</span></label>').join('')+'</div><textarea id="screfl" rows="3" placeholder="How did it go? What did you notice?"></textarea><button class="tdgo scmk" data-a="logit">Record this working</button>')}
+function scClick(e){const b=e.target.closest('button,[data-ing],[data-a]');if(e.target.id==='scsh'){scSheet();return}if(!b)return;const A=b.dataset.a,d=scLoad(),s=SC.view&&scSpell(SC.view);
+ if(A==='close')return scClose();if(A==='back'){SC.view=null;SC.sel=null;return scDraw()}if(A==='shx')return scSheet();
+ if(b.dataset.tab){SC.tab=b.dataset.tab;SC.view=null;return scDraw()}
+ if(b.dataset.open){SC.view=b.dataset.open;SC.sel=null;scSheet();scDraw();$('spc').scrollTop=0;return}
+ if(b.dataset.new){scNew(b.dataset.new);return}
+ if(b.dataset.ing!=null){SC.sel=+b.dataset.ing;buzz(4);document.querySelectorAll('#spc .scn').forEach(n=>n.classList.toggle('on',n===b));return scIng(+b.dataset.ing)}
+ if(b.dataset.info)return scIng(b.dataset.info);
+ if(A==='addIng')return scAddIng();
+ if(b.dataset.addi){s.ing.push(b.dataset.addi);s.ts=Date.now();scSave();scSheet();buzz(8);SC.keep=1;return scDraw()}
+ if(b.dataset.rmi!=null){s.ing.splice(+b.dataset.rmi,1);scSave();scSheet();SC.keep=1;return scDraw()}
+ if(b.dataset.swap){s.ing[+b.dataset.i]=b.dataset.swap;scSave();scSheet();buzz(6);SC.keep=1;return scDraw()}
+ if(b.dataset.inv){const k=b.dataset.inv;d.inv[k]?delete d.inv[k]:d.inv[k]=1;scSave();b.setAttribute('aria-pressed',!!d.inv[k]);b.textContent=d.inv[k]?'✓ I have this':'I have this';SC.keep=1;const y=$('spc').scrollTop;scDraw();$('spc').scrollTop=y;return}
+ if(b.dataset.libr){const id=b.dataset.libr;scSheet();scClose();setTimeout(()=>libOpenSubject(id,()=>{bkOpenVol('arcana');setTimeout(scOpen,80)}),120);return}
+ if(A==='adapt'){scNew(null,s);toast('Your copy is in My Spells');return}
+ if(A==='perform')return scPerform();
+ if(A==='logit'){s.log=s.log||[];s.log.push({ts:Date.now(),r:($('screfl')||{}).value||''});if(s.src!=='tradition'){s.status='ready'}else{let m=d.mine.find(x=>x.from===s.id&&x.src==='adapted');}scSave();scSheet();toast('Working recorded');SC.keep=1;return scDraw()}
+ if(A==='rodger'){scClose();bkClose&&bkClose();go('gary');setTimeout(()=>{const a=$('ask');if(a){a.value='About my spell “'+s.n+'” ('+s.ing.map(i=>SCI[i]?SCI[i].n:i).join(', ')+'): ';a.focus()}},450);return}
+ if(A==='delspell'){if(!confirm('Delete this spell? This can’t be undone.'))return;d.mine=d.mine.filter(x=>x.id!==s.id);scSave();SC.view=null;return scDraw()}}
+function scInput(e){const t=e.target,s=SC.view&&scSpell(SC.view);
+ if(t.id==='scq'){SC.q=t.value;clearTimeout(scInput.q);scInput.q=setTimeout(()=>{const r=$('scres');if(r)r.innerHTML=scDiscover(scIntents(SC.q))},250)}
+ if(t.id==='scfq')tarFilter('scflist',t.value);
+ if(!s||s.src==='tradition')return;
+ if(t.id==='scname')s.n=t.value.slice(0,120);if(t.id==='scsteps')s.steps=t.value.split('\n').map(x=>x.trim()).slice(0,40);if(t.id==='scnotes')s.notes=t.value.slice(0,4000);
+ s.ts=Date.now();clearTimeout(scInput.t);scInput.t=setTimeout(scSave,400)}
+function scSheet(html){let s=$('scsh');if(!html){if(s)s.classList.remove('on');return}if(!s){s=document.createElement('div');s.id='scsh';document.body.appendChild(s);s.addEventListener('click',scClick);s.addEventListener('input',scInput)}s.innerHTML='<div class="tshb">'+html+'</div>';s.classList.add('on')}
 
 // ---------- YOU
 $('yset').onclick=()=>{buzz(5);sheet('ysh',true);youPart('set',$('ysetb'))};$('yshx').onclick=()=>sheet('ysh',false);new MutationObserver(()=>{if(!$('ysh').classList.contains('on')&&GVP.v)gvStop()}).observe($('ysh'),{attributes:true,attributeFilter:['class']});
@@ -3411,7 +3848,7 @@ async function poll(){if(!hasPC())return setTimeout(poll,20000);try{const j=awai
 setTimeout(poll,4000);
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.)/.test(location.hostname)))navigator.serviceWorker.register(STATIC?'./sw.js':'/sw.js').catch(()=>{});
 // stay up to date: when a newer Momentum is published, switch to it by itself at a quiet moment (never mid-call or mid-typing)
-const BUILD='20261202181308';let UPD=false;
+const BUILD='20261202233347';let UPD=false;
 async function updCheck(){if(!STATIC||BUILD.startsWith('__')||!navigator.onLine)return;try{const t=await (await fetch('sw.js?'+Date.now(),{cache:'no-store'})).text();const m=t.match(/momentum-(\d+)/);if(m&&m[1]!==BUILD)UPD=true}catch(e){}updApply()}
 function updApply(){if(!UPD)return;const busy=(typeof LV!=='undefined'&&LV.on)||talking||($('ask')&&$('ask').value)||document.querySelector('.sheet.on')||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName));
  if(busy){setTimeout(updApply,15000);return}UPD=false;try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})}catch(e){}setTimeout(()=>location.reload(),400)}
@@ -5273,7 +5710,8 @@ function arcDiscover(){const T=bkToday(),seen=libLoad().seen||{},out=[];const ca
  return out.slice(0,3)}
 function arcShow(read,title,list){read.classList.add('said');read.style.opacity=0;setTimeout(()=>{read.innerHTML='<div class="arsh">'+bkE(title)+'</div>'+(list.length?list.map(x=>'<button class="arfind" data-go="'+bkE(x.id)+'"><b>'+bkE(x.t)+'</b><small>'+bkE(x.why)+'</small></button>').join(''):'<p>Nothing in the Library touches this yet.</p>');
  read.querySelectorAll('[data-go]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const el=bk$('bkvol'),y=el.scrollTop;libOpenSubject(b.dataset.go,()=>{bkOpenVol('arcana');const r=bk$('bkvol').querySelector('.bkread');arcShow(r,title,list);setTimeout(()=>{bk$('bkvol').scrollTop=y},bkRM()?0:260)})});read.style.opacity=1},bkRM()?0:200)}
-function arcPractice(k){if(k==='tarot')return tarOpen();const P={spellcraft:['Spellcraft','Creating original spells, discovering existing practices, exploring ingredients and alternatives, and working with Rodger.'],tarot:['Tarot','Interactive readings, recording physical readings, exploring card meanings and revisiting past readings.'],dreams:['Dreams','Recording dreams, exploring possible symbolic and psychological meanings, and noticing recurring imagery.']}[k];
+const SC_LIVE=false; /* Spellcraft is on hold until Sam's design is ready */
+function arcPractice(k){if(k==='tarot')return tarOpen();if(k==='spellcraft'&&SC_LIVE)return scOpen();const P={spellcraft:['Spellcraft','Creating original spells, discovering existing practices, exploring ingredients and alternatives, and working with Rodger.'],tarot:['Tarot','Interactive readings, recording physical readings, exploring card meanings and revisiting past readings.'],dreams:['Dreams','Recording dreams, exploring possible symbolic and psychological meanings, and noticing recurring imagery.']}[k];
  const el=bk$('bkvol');el.className='bkv bkvol bkrdr bksubj v-arcana';el.onclick=null;el.onscroll=null;
  el.innerHTML='<div class="lbbar"><button class="bkback" id="bkback" aria-label="Return">'+bkRet()+'</button><b>Practice</b><span style="width:34px"></span></div><div class="bkin sjin"><div class="sjhero" style="width:120px">'+bkSigArt(k,110)+'</div><h3 class="sjname">'+P[0]+'</h3><p class="sjsub" style="margin:14px auto;max-width:300px">'+P[1]+'</p><p class="lbempty" style="text-align:center">This workspace is still being designed. Its readings, entries and unfinished work will be kept here.</p></div>';
  bk$('bkback').onclick=()=>bkOpenVol('arcana');el.scrollTop=0;bkFlip(el)}

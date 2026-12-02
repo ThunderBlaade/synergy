@@ -1,0 +1,696 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>The Oracle (prototype)</title><style>*{box-sizing:border-box}html,body{margin:0;background:#0c0611;color:#e9dcc6;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;background:none;border:0;color:inherit;cursor:pointer;padding:0}
+.page{max-width:440px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 12px 60px;background:radial-gradient(120% 60% at 50% 18%,#3a2149 0%,#22122c 50%,#0f0716 100%);min-height:100vh;position:relative;overflow:hidden}
+.page:before{content:"";position:absolute;inset:8px;border:1px solid rgba(214,182,128,.22);border-radius:30px;pointer-events:none}
+.top{display:flex;justify-content:space-between;align-items:center;padding:6px 10px}.top a{color:#d8c4a2;font-size:14px;text-decoration:none}
+.lab{font:500 9px/1.4 -apple-system,system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#b9a487}
+h1{font-weight:400;text-align:center;color:#e6c995;font-size:42px;margin:0 0 4px}
+.views{display:none!important;display:flex;justify-content:center;gap:6px;margin:8px 0 6px}.views button{padding:6px 14px;border:1px solid rgba(214,182,128,.3);border-radius:14px;font-size:13px;color:#cdb894}.views .on{border-color:#e6c995;color:#f2dca6;background:rgba(214,182,128,.08)}
+#stage{position:relative;width:min(94vw,390px);aspect-ratio:1;margin:8px auto 0;perspective:900px}
+.face{position:absolute;inset:0;touch-action:none;-webkit-user-select:none;user-select:none;transform-style:preserve-3d}
+.face.flipping{animation:fa .45s ease-in forwards}.face.flipped{animation:fb .5s ease-out}@keyframes fa{to{transform:rotateX(90deg)}}@keyframes fb{from{transform:rotateX(-90deg)}to{transform:none}}
+.face.rev>.oracle,.face.rev>.sph{transform:rotate(180deg)}
+.oracle{display:block;width:100%;height:100%;filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
+.knurl path{stroke:#6e4b1d;stroke-width:1.4;opacity:.55}
+.bandO{fill:url(#enamel);stroke:url(#gold);stroke-width:1}.bandI{fill:none}.div{stroke:#c99d55;stroke-width:.6;opacity:.45}
+.rg{transform-origin:0 0;transition:transform .6s cubic-bezier(.2,.9,.3,1.15)}
+.rg .hit{fill:transparent}
+.sy{fill:none;stroke:#c9a25e;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;opacity:.78}
+.rg text,.sr text{font:400 12px "Iowan Old Style",Palatino,Georgia,serif;fill:#c9a25e;opacity:.8;letter-spacing:.02em}
+.rg.locked{opacity:.38}.rg.act .bandO{stroke-width:1.8;animation:act 2.2s ease-in-out infinite}@keyframes act{50%{stroke:#fff0c2}}
+.it.lit .sy,.it.lit text{stroke:#fff0c2;fill:none;opacity:1;filter:url(#glow)}.it.lit text{fill:#fff0c2;stroke:none}
+.it.al .sy,.it.al text{animation:al 1.6s ease-in-out infinite}@keyframes al{50%{opacity:.6}}
+.it.hintx .sy,.it.hintx text{animation:hx 1.8s ease-in-out infinite}@keyframes hx{50%{opacity:1;stroke:#f2dca6;fill:#f2dca6}}
+.cw{opacity:.92}.cwf path{fill:none;stroke:#b8904a;stroke-width:.6;opacity:.5}.cwf circle{fill:none;stroke:#c9a25e;stroke-width:.7;opacity:.6}
+.g1 path,.g2 path,.g3 path{fill:rgba(201,162,94,.16);stroke:#d9b26a;stroke-width:.8}.g1 circle,.g2 circle,.g3 circle{fill:none;stroke:#d9b26a;stroke-width:.6}
+.spinA{animation:sp 40s linear infinite}.spinB{animation:sp 28s linear infinite reverse}@keyframes sp{to{transform:rotate(360deg)}}
+.cwa path{stroke:#e2c182;stroke-width:.6;opacity:.6}.cwa ellipse{fill:none;stroke:#c9a25e;stroke-width:.4;opacity:.35}
+.hands path{fill:url(#gold);opacity:.9;transform-origin:0 0}.hands .h1{animation:sw1 9s ease-in-out infinite alternate}.hands .h2{animation:sw2 7s ease-in-out infinite alternate}.hands .h3{animation:sw3 11s ease-in-out infinite alternate}
+@keyframes sw1{from{transform:rotate(-40deg)}to{transform:rotate(70deg)}}@keyframes sw2{from{transform:rotate(120deg)}to{transform:rotate(200deg)}}@keyframes sw3{from{transform:rotate(-150deg)}to{transform:rotate(-60deg)}}
+.hands.al path{animation:none;transform:none;transition:transform 1s}
+.consw{position:absolute;left:30%;top:30%;width:40%;height:40%;pointer-events:none}
+.cons{width:100%;height:100%;overflow:visible}.cons.rev{transform:rotate(180deg)}
+.cons circle{fill:#fff6dc;filter:drop-shadow(0 0 1px #ffe3a0) drop-shadow(0 0 2.5px #e8c47a);animation:pin 1.3s cubic-bezier(.2,.8,.2,1) both,tw 3s ease-in-out 1.6s infinite}
+.cons circle.dust{fill:#f7e2b0;filter:none;animation:dust 2.4s ease-out both}
+@keyframes pin{from{transform:translate(var(--fx),var(--fy));opacity:0}to{transform:none;opacity:1}}@keyframes tw{50%{opacity:.6}}@keyframes dust{0%{opacity:0}30%{opacity:.8}100%{opacity:0;transform:scale(2)}}
+.cons .cl path{stroke:#f2dca6;stroke-width:.14;opacity:0;animation:ln .8s ease forwards}@keyframes ln{to{opacity:.55}}
+.crown{position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:22px;height:46px;border-radius:6px;background:linear-gradient(90deg,#6e4b1d,#f0d38c 45%,#a87a35);box-shadow:0 2px 8px rgba(0,0,0,.6)}
+.crown i{position:absolute;inset:6px 4px;background:repeating-linear-gradient(0deg,rgba(60,40,15,.6) 0 2px,transparent 2px 4px);border-radius:3px}
+/* caption, placements, information */
+#cap{text-align:center;min-height:118px;margin-top:10px;padding:0 10px}#cap h2{font-weight:400;color:#e6c995;font-size:28px;margin:6px 0 2px}#cap h2.dim{color:#cdb894}#cap h2 small{font-size:14px;color:#b9a487}#cap p{margin:2px 0 8px;color:#b9a487;font-size:14px}
+.choose{padding:12px 34px;border-radius:24px;background:linear-gradient(180deg,#f0d390,#b88d4a);color:#24132f;font-size:16px;box-shadow:0 0 18px rgba(232,200,130,.35);animation:ch 2s ease-in-out infinite}@keyframes ch{50%{box-shadow:0 0 30px rgba(232,200,130,.6)}}
+#slots{display:flex;justify-content:center;gap:14px;margin:18px 0 6px}
+.slot{width:96px;text-align:center}
+.frame{position:relative;aspect-ratio:3/4.6;border-radius:6px;padding:7px;background:linear-gradient(135deg,#f3dca4,#a87a35 40%,#f0d38c 60%,#6e4b1d);box-shadow:0 0 0 1px #3a2810,0 6px 16px rgba(0,0,0,.5),0 0 14px rgba(232,200,130,.22)}
+.frame:before{content:"";position:absolute;inset:4px;border-radius:4px;background:radial-gradient(circle at 50% 40%,#3a2149,#160b20 80%);box-shadow:inset 0 0 0 1px rgba(255,240,200,.4)}
+.frame:after{content:"";position:absolute;inset:8px;border:1px solid rgba(232,200,130,.45);border-radius:3px;background:radial-gradient(circle at 0 0,#e8c983 1.5px,transparent 2px),radial-gradient(circle at 100% 0,#e8c983 1.5px,transparent 2px),radial-gradient(circle at 0 100%,#e8c983 1.5px,transparent 2px),radial-gradient(circle at 100% 100%,#e8c983 1.5px,transparent 2px)}
+.seal{position:absolute;left:12%;top:20%;width:76%;z-index:1}.sr0{fill:none;stroke:#d9b26a;stroke-width:.4;opacity:.7}.scl path{stroke:#f2dca6;stroke-width:.16;opacity:.55}.sst{fill:#fff3d2;filter:drop-shadow(0 0 .7px #ffe3a0)}
+.emp{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;color:#c9a25e;opacity:.55;font-size:18px}
+.slot.next .frame{animation:nx 2.2s ease-in-out infinite}@keyframes nx{50%{box-shadow:0 0 0 1px #3a2810,0 6px 16px rgba(0,0,0,.5),0 0 26px rgba(242,220,166,.55)}}
+.slot.land .frame{animation:land .7s cubic-bezier(.2,.9,.3,1.2)}@keyframes land{from{transform:translateY(-60px) scale(.6);opacity:0}}
+.x{position:absolute;top:-8px;right:-8px;z-index:2;width:22px;height:22px;border-radius:50%;background:#2a1636;border:1px solid #c9a25e;color:#f2dca6;font-size:10px}
+.pn{margin-top:8px;color:#f2dca6;font-size:14px;text-shadow:0 0 10px rgba(242,220,166,.55)}.cn{font-size:11.5px;color:#cdb894;margin-top:2px}
+#info{margin:18px 6px 0}.hint{text-align:center;color:#a8957a;font-style:italic}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;text-align:left;padding:8px 12px;border:1px solid rgba(214,182,128,.25);border-radius:10px}.tabs b{display:block;font:500 8.5px -apple-system,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#b9a487}.tabs span{display:block;font-size:14px;color:#e3d3b8;margin-top:3px}.tabs .on{border-color:#e6c995;background:rgba(214,182,128,.08)}
+.sec{margin-top:16px;padding:18px 16px;border:1px solid rgba(214,182,128,.18);border-radius:12px;background:rgba(18,9,24,.45)}
+.sec h3{font-weight:400;color:#e6c995;font-size:28px;margin:6px 0 8px}.sec h4{font-weight:400;color:#e6c995;font-size:18px;margin:18px 0 8px}
+.kw{display:flex;flex-wrap:wrap;gap:6px}.kw span{font:500 8.5px -apple-system,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#d9b97f;border:1px solid rgba(214,182,128,.3);border-radius:12px;padding:5px 9px}
+dl{margin:0;display:grid;grid-template-columns:88px 1fr;gap:10px 12px}dt{font:500 8.5px -apple-system,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#a8957a;padding-top:4px}dd{margin:0;color:#d8c8ae;font-size:15px;line-height:1.55}
+.rod{color:#a8957a;font-style:italic;font-size:15px;line-height:1.55}
+#msg{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);opacity:0;transition:.3s;background:#2a1636;border:1px solid #c9a25e;padding:10px 16px;border-radius:12px;font-size:14px;pointer-events:none}#msg.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* worn Oracle */
+.knurl path{stroke:#2a1a08;stroke-width:1.3;opacity:.5}
+.en{fill:none;stroke:#141009;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.it.lit .en{stroke:#fff4cf;stroke-width:2.1;filter:drop-shadow(0 0 1.5px #000) drop-shadow(0 0 4px #ffd77a)}
+.rg.r1 text{font:500 11px "Hoefler Text","Baskerville","Times New Roman",serif;fill:#2e1f0e;opacity:.88;letter-spacing:.06em}
+.rg.r1 .it.lit text{fill:#b07a1c;filter:url(#glow);opacity:1}
+.burn{fill:none;stroke:#1e1008;stroke-width:1.6;stroke-linecap:round;opacity:.85}.it.lit .burn{stroke:#f2d28a;filter:url(#glow);opacity:1}
+.d0{stroke:#2a1a08;stroke-width:.8;opacity:.45}.d1{stroke:#6b5030;stroke-width:.5;opacity:.5}.d2{stroke:#1e1008;stroke-width:.6;opacity:.5}
+.rg.locked{filter:brightness(.62) saturate(.8);opacity:1}.rg.act .bandO{animation:none}
+.rg.act{filter:drop-shadow(0 0 3px rgba(242,214,150,.35))}
+.it.al .en,.it.al text,.it.al .burn{animation:al 1.6s ease-in-out infinite}
+.it.hintx .en,.it.hintx .burn{animation:hx2 1.8s ease-in-out infinite}.it.hintx text{animation:hx3 1.8s ease-in-out infinite}
+@keyframes hx2{50%{stroke:#d9b36a}}@keyframes hx3{50%{fill:#b07a1c}}
+.spin{animation-name:sp;animation-timing-function:linear;animation-iteration-count:infinite}
+.balance{animation:bal 1.1s ease-in-out infinite alternate}@keyframes bal{from{transform:rotate(-140deg)}to{transform:rotate(140deg)}}
+.hair{animation:hs 1.1s ease-in-out infinite alternate;transform-origin:0 0}@keyframes hs{from{transform:rotate(-20deg) scale(.96)}to{transform:rotate(20deg) scale(1.04)}}
+.hands path{fill:url(#mGold);stroke:#2a1a08;stroke-width:.5}
+.oracle{filter:drop-shadow(0 18px 30px rgba(0,0,0,.7)) sepia(.08)}
+.crown{background:linear-gradient(90deg,#3e2c12,#b8975a 45%,#6b4f22)!important}
+#slots:empty,#info:empty{display:none}
+
+.carveL{fill:none;stroke:#d39a5e;stroke-opacity:.45;stroke-width:1.5;stroke-linecap:round}
+.burn{stroke:#160904!important;stroke-width:1.9!important}
+.pallet{animation:pal .5s ease-in-out infinite alternate;transform-origin:0 -26px}@keyframes pal{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.hands path{stroke:#1e1206;stroke-width:.7;filter:drop-shadow(1px 2px 1px rgba(0,0,0,.6))}
+
+.lace path{fill:none;stroke:#f2d68e;stroke-width:1.3;stroke-linecap:round;opacity:.55}
+.knurl path{stroke:#3a2810;stroke-width:1;opacity:.55}
+.en{stroke:#0d0905;stroke-width:1.8}
+
+.consw:not(:empty)::before{content:"";position:absolute;inset:-22%;border-radius:50%;background:radial-gradient(circle,rgba(14,6,22,.82) 0%,rgba(14,6,22,.6) 45%,rgba(14,6,22,0) 70%);animation:veil 1.2s ease both}
+@keyframes veil{from{opacity:0}to{opacity:1}}
+.cons{position:relative}.cons circle{filter:drop-shadow(0 0 1.2px #ffe7a8) drop-shadow(0 0 3px #e8c47a)}
+
+.knurl path{stroke:#2a1406;stroke-width:1.1;opacity:.6}
+.lay3{opacity:.78;filter:brightness(.72)}.lay2{opacity:.92;filter:brightness(.88)}
+.rg.r1 text{fill:#2a1a0a}
+
+.etch path{fill:none;stroke:#3a2410;stroke-width:.32;opacity:.55}
+.etch2 path{fill:none;stroke:#2a1406;stroke-width:.4;opacity:.6}
+.dv path{fill:none;stroke-width:.4}.dv .lz{stroke-width:.35}
+.dv0 path{stroke:#2a1a08;opacity:.6}.dv0 .lz{fill:#d9bf86;opacity:.7}
+.dv1 path{stroke:#8a7246;opacity:.65}.dv1 .lz{fill:#b89a5a;opacity:.6}
+.dv2 path{stroke:#1e1008;opacity:.6}.dv2 .lz{fill:#c48a52;opacity:.5}
+
+/* v: crown, tiles, bone, bronze */
+#stage{margin-top:46px;margin-bottom:34px}
+.face{touch-action:manipulation}
+.crown{position:absolute;left:50%;top:-44px;right:auto;transform:translateX(-50%);width:54px;height:62px;background:none!important;box-shadow:none;border-radius:0;touch-action:none;cursor:grab;z-index:2}
+.crown svg,.rvk svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 4px rgba(0,0,0,.6))}
+.crown.held{cursor:grabbing}.crown .kn,.rvk .kn{transform-origin:0 0}
+.crown.held .kn{filter:brightness(1.12)}
+.rvk{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);width:34px;height:34px;z-index:2}
+.rvk .kn{transition:transform .5s}.face.rev~.rvk .kn{transform:rotate(180deg)}
+.rg.r1 text{font:700 13px "Baskerville","Hoefler Text","Times New Roman",serif;letter-spacing:.02em;opacity:1}
+.rg.r1 text.cvH{fill:#fffaf0;opacity:.8}.rg.r1 text.cvS{fill:#4a361c;opacity:.55}
+.rg.r1 text.cvD{fill:#3a2612;stroke:#2a1a0a;stroke-width:.25}
+.rg.r1 .it.lit text.cvH,.rg.r1 .it.lit text.cvS{filter:none;fill-opacity:1}.rg.r1 .it.lit text.cvD{fill:#a8741c;stroke:#5a3a0c}
+.it.hintx text.cvH,.it.hintx text.cvS{animation:none}
+.rg.locked{filter:brightness(.78) saturate(.9)}
+.lay3{opacity:1;filter:brightness(.62) saturate(.9)}.lay2{opacity:1;filter:brightness(.82)}
+.dv0 path{stroke:#4a3210;opacity:.75}
+
+#stage{margin-top:8px;margin-bottom:0;width:min(88vw,370px)}
+.crown{left:auto;right:-26px;top:50%;transform:translateY(-50%);width:30px;height:54px;cursor:ns-resize}
+.crown svg,.rvk svg{filter:drop-shadow(1px 2px 2px rgba(0,0,0,.6))}
+.rvk{left:-19px;right:auto;top:50%;bottom:auto;transform:translateY(-50%) scaleX(-1);width:23px;height:34px}
+.en{stroke:#2e2010;stroke-width:1.65;opacity:.82}
+
+.oracle{overflow:visible}
+.crown{left:98.9%;right:auto;top:50%;transform:translateY(-50%);width:5.1%;height:15.2%;z-index:2}
+.crown svg{filter:drop-shadow(1px 1px 1.5px rgba(0,0,0,.7))}
+.crown{left:97.2%;height:15%}
+.crown{left:97.6%;width:7.4%;height:14.6%}
+
+/* the box, after the alethiometer */
+#stage{width:min(92vw,380px);aspect-ratio:486/504;margin:10px auto 0}
+.face.rev>.oracle{transform:none}
+.oracle{filter:drop-shadow(0 14px 24px rgba(0,0,0,.6))}
+.consw{left:31.9%;top:34.3%;width:32.5%;height:31.3%}
+.ribs path{stroke:#b8bac0;stroke-width:.75;opacity:.9}
+.fan{cursor:grab;touch-action:none}.fan .fw{transform-origin:0 0}
+.en{stroke:#6a3418;stroke-width:1.5;opacity:.9}
+.it.lit .en{stroke:#b05a1c;stroke-width:1.9;filter:drop-shadow(0 0 3px #ffb070)}
+.rg.r1 text.cvD{fill:#26262c;stroke:#1a1a1e}.rg.r1 text.cvH{fill:#fff;opacity:.75}.rg.r1 text.cvS{fill:#1a1a1e;opacity:.35}
+.rg.r1 .it.lit text.cvD{fill:#7a3a10;stroke:#4a200a}
+.burn{stroke:#3a1406!important;stroke-width:1.9!important}.carveL{stroke:#ffc08a;stroke-opacity:.5}
+.it.lit .burn{stroke:#fff0d0!important;filter:url(#glow)}
+.dv1 path{stroke:#4a4c52;opacity:.7}.dv1 .lz{fill:#e8e9ec;opacity:.7}
+.dv2 path{stroke:#4a200c;opacity:.7}.dv2 .lz{fill:#f0a676;opacity:.6}
+.hands path{stroke:#1a1a1e;stroke-width:.6;filter:drop-shadow(1.5px 2.5px 1.5px rgba(0,0,0,.6))}
+.hands .h1{fill:#c8663a}.hands .h2{fill:#d8b878}.hands .h3{fill:#c4c6cc}
+.nm{font:italic 600 6.2px "Snell Roundhand","Apple Chancery",cursive,serif;fill:#4a3a18;letter-spacing:.04em}
+.rg.locked{filter:brightness(.8)}
+#stage{aspect-ratio:486/524}.consw{top:34.9%;height:30.2%}.ribs path{stroke:#d8dade;stroke-width:.85}
+.fanhit{cursor:grab;touch-action:none}
+
+#stage{aspect-ratio:490/472}.consw{left:32.06%;width:32.2%;top:33.25%;height:33.5%}
+.ribs path{stroke:#ecd08a;stroke-width:.85}
+.rg.r1 text.cvD{fill:#3a2414;stroke:#2a1608}.rg.r1 text.cvH{fill:#fff;opacity:.6}.rg.r1 text.cvS{fill:#2a1608;opacity:.25}
+.burn{stroke:#160904!important;stroke-width:1.9!important}.carveL{stroke:#d39a5e;stroke-opacity:.45}
+.hands .h1{fill:#d0d2d8}.hands .h2{fill:#b0362a}.hands .h3{fill:#dcb460}
+
+.hands .h1,.hands .h2,.hands .h3{transition:transform 1.1s cubic-bezier(.3,.9,.3,1.1)}
+.hands .set{animation:none!important;transform:rotate(0deg)}
+.k1{color:#e4e6ea}.k2{color:#e0675a}.k3{color:#e6c26e}
+#cap .lab .k1,#cap .lab .k2,#cap .lab .k3{font-weight:600}
+#stage{aspect-ratio:504/472}.consw{left:31.15%;width:31.35%}
+.rg.r1 text.cvD{fill:#24242a;stroke:#141418;stroke-width:.35}.rg.r1 text.cvH{fill:#fff;opacity:.85}.rg.r1 text.cvS{fill:#000;opacity:.45}
+.rg.r1 .it.lit text.cvD{fill:#7a1e14;stroke:#4a0e08}
+.lay3{filter:brightness(.7) saturate(1.05)}.lay2{filter:brightness(.9)}
+.burn{stroke:#1e0c04!important;stroke-width:1.15!important;opacity:.9}.carveS{fill:none;stroke:#140702;stroke-width:2.3;stroke-linecap:round;opacity:.55}.carveL{stroke:#d89a62;stroke-opacity:.5;stroke-width:1}
+.it.lit .burn{stroke:#f6d48a!important}.it.lit .carveS{stroke:#3a1a04}
+
+.it.pend .en,.it.pend text.cvD,.it.pend .burn{animation:pd 1s ease-in-out infinite}@keyframes pd{50%{opacity:.35}}
+.hint{position:absolute;left:94.6%;top:64%;height:34%;width:16px;margin-left:-8px;opacity:0;transition:opacity .8s;pointer-events:none}
+.hint.on{opacity:1}.hint svg{width:12px;height:100%;display:block;margin:0 auto;filter:drop-shadow(0 0 3px rgba(230,194,110,.6))}
+.hint span{position:absolute;left:13px;top:30%;writing-mode:vertical-rl;font:500 8.5px -apple-system,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#e6c26e;white-space:nowrap}
+.hint.on svg{animation:hb 1.6s ease-in-out infinite}@keyframes hb{50%{transform:translateY(-6px)}}
+.rg.r1 text.cvD{fill:#1e1e24}
+
+
+.hint{position:absolute;inset:0;left:0;top:0;width:100%;height:100%;margin:0;overflow:visible;opacity:0;pointer-events:none;filter:drop-shadow(0 0 3px rgba(230,194,110,.7));transition:none}
+.hint.on{animation:hint 10s ease-in-out infinite}.hint.on svg,.hint svg{animation:none}
+@keyframes hint{0%{opacity:0}5%{opacity:1}10%{opacity:0}15%{opacity:1}20%,100%{opacity:0}}
+
+/* selecting: a bright flash that settles */
+.it.flash .en,.it.flash .burn{animation:flash 1.6s ease-out both}.it.flash text.cvD{animation:flashT 1.6s ease-out both}
+@keyframes flash{0%{stroke:#fff8d8;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 8px #ffd270) drop-shadow(0 0 14px #ffb840)}100%{filter:drop-shadow(0 0 1.5px #000) drop-shadow(0 0 4px #ffd77a)}}
+@keyframes flashT{0%{fill:#fff8d8;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 10px #ffc850)}100%{}}
+/* aligned: everything fills with gold light */
+.bloom{opacity:0;mix-blend-mode:screen;transition:opacity 1s}
+.face.glow .bloom{opacity:.35}.face.glowin .bloom{animation:bloom 1.6s ease-out both}@keyframes bloom{0%{opacity:0}30%{opacity:1}100%{opacity:.35}}
+.mvbg{fill:#ffcc66;opacity:0}.face.glow .mvbg{opacity:.55}.face.glowin .mvbg{animation:mvg 1.6s ease-out both}@keyframes mvg{0%{opacity:0}30%{opacity:1}100%{opacity:.55}}
+.face.glow .en{stroke:#d08a1a;filter:drop-shadow(0 0 2.5px #ffcf6a)}
+.face.glow .rg.r1 text.cvD{fill:#9a5a0c;filter:drop-shadow(0 0 2px #ffd27a)}
+.face.glow .burn{stroke:#ffd27a!important;filter:drop-shadow(0 0 2px #ffb840)}
+.face.glow .etc{stroke:#ffd77a;stroke-opacity:1;color:#ffd77a;filter:drop-shadow(0 0 1.5px #ffc850)}
+.face.glowin .etc,.face.glowin .en,.face.glowin .burn{animation:ein 1.6s ease-out both}@keyframes ein{0%{opacity:.3}30%{opacity:1}}
+.consw.tap{pointer-events:auto;cursor:pointer}
+.ghost circle,.ghost path{animation:none!important;opacity:1}.ghost .cl path{opacity:.55}.ghost circle.dust{display:none}
+.slot.landed .frame{animation:landed .8s ease-out}@keyframes landed{0%{box-shadow:0 0 0 rgba(255,210,120,0)}30%{box-shadow:0 0 28px rgba(255,210,120,.8)}100%{box-shadow:0 0 0 rgba(255,210,120,0)}}
+
+/* placements: just the symbol and its name */
+.slot{width:100px}
+.frame,.slot .frame{aspect-ratio:1;background:none!important;box-shadow:none!important;padding:0;border-radius:50%;animation:none}
+.frame:before,.frame:after{display:none}
+.slot .seal{width:100%;height:100%;overflow:visible;display:block}
+.seal.rv .csy,.seal.rv .crk{transform-box:fill-box;transform-origin:center;rotate:180deg}
+.csy{fill:none;stroke:#f2d48a;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 2px #e6b450) drop-shadow(0 0 6px rgba(230,180,80,.55))}
+.crk{font:600 6px "Baskerville","Times New Roman",serif;fill:#f2d48a;letter-spacing:.04em}
+.slot .emp{position:absolute;inset:18%;display:flex;align-items:center;justify-content:center;border:1px dashed rgba(230,194,110,.35);border-radius:50%;color:rgba(230,194,110,.5);font-size:16px}
+.slot.next .emp{animation:nx2 2.2s ease-in-out infinite}@keyframes nx2{50%{border-color:rgba(242,220,166,.8);box-shadow:0 0 14px rgba(242,220,166,.35)}}
+.slot .cn{margin-top:4px;font-size:15px;color:#e6c995;line-height:1.2}.slot .cn i{display:block;font-size:11px;color:#b9a487}
+.slot .pn{margin-top:3px;font:500 8.5px -apple-system,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#a8957a}
+.slot .x{position:absolute;top:-2px;right:-2px}
+.slot.landed .frame{animation:none}
+
+/* gothic sigils: fine strokes, sharp joins, lozenge terminals */
+.en{stroke:#5a2a10;stroke-width:.95;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:6;opacity:.95}
+.en path{marker-start:url(#gth);marker-end:url(#gth)}
+.it.lit .en{stroke-width:1.15}
+.csy{stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter}
+.csy path{marker-start:url(#gthG);marker-end:url(#gthG)}
+/* constellations: bolder and brighter */
+.cons .cl path{stroke:#ffe8b0;stroke-width:.32;stroke-linecap:round}@keyframes ln{to{opacity:.85}}
+.cons circle{fill:#fffaf0}
+.cons circle.halo{fill:#ffd88a;opacity:.18;filter:blur(.6px)}
+.cons .glint{stroke:#fff6dc;stroke-width:.14;opacity:0;animation:gl 3.2s ease-in-out infinite}@keyframes gl{0%,100%{opacity:0}40%,60%{opacity:.85}}
+.csy{stroke-width:.62}
+#cap .cue{font:500 9px -apple-system,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#e6c26e;margin-top:10px;animation:cue 2.4s ease-in-out infinite}@keyframes cue{50%{opacity:.45}}
+
+#stage{aspect-ratio:536/472;width:min(97vw,400px)}.consw{left:35.26%;width:29.48%;top:33.26%;height:33.5%}
+.cons circle.lp{fill:#ffe8b0;opacity:0;filter:drop-shadow(0 0 .6px #ffd88a);animation:lpin .5s ease-out forwards,lptw 3s ease-in-out infinite}
+@keyframes lpin{to{opacity:.9}}@keyframes lptw{0%,100%{opacity:.9}50%{opacity:.45}}
+.ghost circle.lp{opacity:.9}
+#stage{width:min(100%,400px)}
+
+.cons circle.lp2{opacity:0;filter:none;animation:lpin2 .6s ease-out forwards,glis 1.4s ease-in-out infinite}
+@keyframes lpin2{to{opacity:.75}}@keyframes glis{0%,100%{opacity:.25}45%{opacity:1}55%{opacity:.9}}
+.ghost circle.lp2{opacity:.7}
+
+/* stars: white core, warm glow, soft halo, tapered spikes that breathe */
+.cons g.st circle{animation:none;filter:none}
+.cons .stin{animation:pin 1.3s cubic-bezier(.2,.8,.2,1) both}
+.cons .sh{fill:url(#stH)}.cons .sg{fill:url(#stG)}.cons .sc{fill:#fff;filter:drop-shadow(0 0 .4px #fff)}
+.cons .spk path{fill:#fff6dc}.cons .spk2 path{opacity:.45}
+.cons .spk{transform-box:fill-box;transform-origin:center;animation:spk 3.4s ease-in-out infinite;opacity:.9}
+@keyframes spk{0%,100%{transform:scale(.7);opacity:.55}50%{transform:scale(1.08) rotate(4deg);opacity:1}}
+.ghost .stin,.ghost .spk{animation:none!important}
+
+/* embedded in the app: only the Oracle and its caption, on a clear background */
+html.emb,html.emb body{background:transparent}
+html.emb .page{background:none;padding:0 4px;min-height:0;max-width:none}html.emb .page:before{display:none}
+html.emb .top,html.emb .page>.lab,html.emb h1,html.emb #slots,html.emb #info{display:none!important}
+html.emb #stage{margin-top:4px}html.emb #cap{min-height:0;padding-bottom:6px}
+/* family rings and court sigils */
+.crt{fill:none;stroke-linecap:butt;stroke-linejoin:miter}.crH{stroke:#fff;stroke-opacity:.8;stroke-width:1.3}.crD{stroke:#1e1e24;stroke-width:1.25}
+.crD path{marker-start:none}
+.rg.r1 .it.lit .crD{stroke:#7a1e14}.it.flash .crD{animation:flash 1.6s ease-out both}.face.glow .crD{stroke:#9a5a0c;filter:drop-shadow(0 0 2px #ffd27a)}
+.it.pend .en,.it.pend text.cvD,.it.pend .crD{animation:pd 1.2s ease-in-out infinite}
+/* the pusher and the turning constellation */
+#psh .pbtn{transition:transform .12s ease-out}#psh .pbtn.press{animation:pbp .32s ease-out}@keyframes pbp{40%{transform:translateX(-3.4px)}100%{transform:none}}
+.cons{transition:transform .9s cubic-bezier(.45,0,.2,1)}
+#cap .mean{font-size:14px;color:#cdb894;max-width:300px;margin:4px auto 0;line-height:1.45;font-style:italic}
+#cap .rv{display:inline-block;margin-left:6px;font:500 8.5px -apple-system,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#a8957a}
+.en{stroke-width:.85}.crD{stroke-width:1}.crH{stroke-width:1}
+
+/* reverse label and silver pusher */
+.rvlab text{font:600 7px -apple-system,system-ui,sans-serif;letter-spacing:.22em;fill:#3a2a10;opacity:.8}.rvlab path{stroke:#3a2a10;stroke-width:.9;opacity:.8}
+.oracle.rv .rvlab text{fill:#2a2a30}.oracle.rv .rvlab path{stroke:#2a2a30}
+#psh .pbtn.press{animation:pbp .32s ease-out}@keyframes pbp{40%{transform:translateX(-3.4px)}100%{transform:none}}
+/* reversing: the centre turns over, a band of light passes, the metals trade places */
+.mvflip{transform-box:fill-box;transform-origin:center}
+.face.turning .mvflip{animation:mvt .42s cubic-bezier(.5,0,.75,0) forwards}.face.turn2 .mvflip{animation:mvt2 .5s cubic-bezier(.25,1,.5,1) forwards}
+@keyframes mvt{to{transform:scaleX(.02)}}@keyframes mvt2{from{transform:scaleX(.02)}to{transform:none}}
+.face.turning .oracle{animation:sheen .9s ease-in-out}@keyframes sheen{50%{filter:drop-shadow(0 14px 24px rgba(0,0,0,.6)) brightness(1.25)}}
+.oracle.rv .en{stroke:#e8c87a}.oracle.rv .rg.r1 text.cvD{fill:#3a2408;stroke:#2a1806}.oracle.rv .crD{stroke:#3a2408}
+.oracle.rv .hands .h1{fill:#e2c27a}.oracle.rv .hands .h3{fill:#d4d6dc}
+.oracle.rv .burn{stroke:#f2e4c0!important}
+.hands path{transition:transform .5s cubic-bezier(.3,.9,.3,1.15)}
+</style></head><body>
+<div class="page"><div class="top"><a>‹ Arcana</a><span class="lab">Prototype</span></div>
+<div class="lab" style="text-align:center">Momentum</div><h1>The Oracle</h1>
+
+<div id="stage"></div><div id="cap"></div>
+<div id="slots"></div><div id="info"></div></div><div id="msg"></div>
+<script>
+/* ===== Tarot: 78 cards. Original short wording, following the Rider–Waite–Smith tradition. [name, keywords, upright, reversed] ===== */
+const TAR_MAJ=[
+ ['The Fool','Beginnings · Trust · Spontaneity','A leap into something new, taken with an open heart before every answer is known.','Hesitation or recklessness; a step taken without looking, or not taken at all.'],
+ ['The Magician','Willpower · Manifestation','The tools on the table represent resources already available to you. Focused intention and practical action bring an idea into existence.','Unused abilities, scattered energy or manipulation.'],
+ ['The High Priestess','Intuition · Mystery · Inner knowing','A quieter knowledge beneath the surface; what you sense may matter more than what you are told.','Ignoring your intuition, or secrets kept from yourself.'],
+ ['The Empress','Nurture · Abundance · Creativity','Growth that comes from care, comfort and making room for things to flourish.','Neglecting your own needs, or smothering what needs space to grow.'],
+ ['The Emperor','Structure · Authority · Stability','Order, boundaries and steady leadership that make security possible.','Rigidity, control, or a lack of the structure you need.'],
+ ['The Hierophant','Tradition · Learning · Belonging','Established ways, teachers and shared beliefs that offer guidance.','Questioning convention, or following rules that no longer fit.'],
+ ['The Lovers','Union · Choice · Alignment','A meaningful bond or decision that asks you to act in line with your values.','Disharmony, imbalance or a choice made against yourself.'],
+ ['The Chariot','Determination · Direction · Control','Moving forward by holding opposing forces together with resolve.','Losing direction, or forcing progress that will not hold.'],
+ ['Strength','Courage · Patience · Gentle power','Quiet, steady courage; strength that works through compassion rather than force.','Self-doubt, or energy spent fighting yourself.'],
+ ['The Hermit','Introspection · Solitude · Inner guidance','A period of inward discovery. His lantern illuminates only the next few steps, reminding you that understanding comes gradually rather than all at once.','Isolation that has gone on too long, or avoiding reflection.'],
+ ['The Wheel of Fortune','Cycles · Change · Turning points','Circumstances shifting; a turn of the wheel that is larger than any single choice.','Resisting change, or feeling stuck in a repeating pattern.'],
+ ['Justice','Fairness · Truth · Consequence','Clear seeing, honest accounting and accepting the results of choices.','Unfairness, avoidance of responsibility or a truth not yet faced.'],
+ ['The Hanged Man','Pause · Surrender · New perspective','Letting go and seeing things differently by stopping, rather than pushing.','Stalling, or a sacrifice that brings no new insight.'],
+ ['Death','Endings · Transition · Release','Something closing so that something else can begin; transformation rather than loss alone.','Holding on to what has already ended, or fearing change.'],
+ ['Temperance','Balance · Moderation · Healing','Blending opposites patiently; a middle way that restores.','Excess, imbalance or impatience.'],
+ ['The Devil','Attachment · Restriction · Dependency','The Devil represents attachments that restrict our freedom. Its traditional imagery depicts chains that can be removed, suggesting limitations that persist through habits, fears and beliefs rather than an absence of choice.','Releasing a hold, recognising a pattern, beginning to break free.'],
+ ['The Tower','Upheaval · Revelation · Sudden change','A structure built on shaky ground falling away, revealing what was hidden.','Avoiding a necessary collapse, or change happening slowly from within.'],
+ ['The Star','Hope · Renewal · Faith','Calm after difficulty; trust and healing returning, a sense of direction restored.','Discouragement, or losing sight of what gives you hope.'],
+ ['The Moon','Uncertainty · Dreams · Illusion','A path through half-light, where feelings and imagination colour what you see.','Confusion clearing, or fears losing their hold.'],
+ ['The Sun','Joy · Clarity · Vitality','Warmth, confidence and things seen plainly in full light.','Joy dimmed for a while, or optimism that needs grounding.'],
+ ['Judgement','Awakening · Reckoning · Calling','A moment of honest review and a call to rise into a new chapter.','Self-criticism, or ignoring a call you already hear.'],
+ ['The World','Completion · Wholeness · Integration','A cycle fulfilled; things coming together before a new journey.','Something left unfinished, or a lack of closure.']];
+const TAR_SUIT={wands:['Wands','Fire','Energy, ambition and creative drive'],cups:['Cups','Water','Feelings, relationships and intuition'],swords:['Swords','Air','Thought, truth and conflict'],pentacles:['Pentacles','Earth','Work, money, body and the material world']};
+const TAR_RANK=['Ace','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Page','Knight','Queen','King'];
+const TAR_MIN={
+ wands:[['Inspiration · New spark','A burst of inspiration or a new venture ready to begin.','Delays, or a spark that has not yet caught.'],['Planning · Decision','Looking beyond what you know and planning your next move.','Fear of the unknown, or plans that stay plans.'],['Expansion · Foresight','Early efforts paying off; your view opening outwards.','Obstacles to growth, or plans returning slowly.'],['Celebration · Home','A happy milestone, harmony and a stable foundation.','Tension at home, or a celebration postponed.'],['Competition · Conflict','Clashing energies and competing ideas.','Avoiding conflict, or the struggle easing.'],['Recognition · Success','Public success and confidence after effort.','Self-doubt, or recognition that has not yet come.'],['Perseverance · Defence','Standing your ground and protecting what matters.','Feeling overwhelmed, or giving up a position.'],['Speed · Momentum','Things moving fast; news and swift progress.','Delays, frustration or rushing.'],['Resilience · Persistence','Wary but still standing; one more push.','Exhaustion, or defensiveness that no longer helps.'],['Burden · Responsibility','Carrying too much; success that has become heavy.','Putting something down, or delegating.'],['Curiosity · Discovery','An eager explorer with a new idea.','Lack of direction, or enthusiasm without follow-through.'],['Adventure · Passion','Bold, impulsive energy charging ahead.','Haste, frustration or scattered energy.'],['Confidence · Warmth','Courageous, determined and generous.','Self-doubt, or jealousy.'],['Vision · Leadership','A visionary who turns ideas into reality.','Impulsiveness, or high expectations.']],
+ cups:[['New feelings · Openness','An overflowing of love, compassion or creativity.','Feelings held back or emptied.'],['Partnership · Connection','A mutual bond, attraction and respect.','Imbalance, or a connection under strain.'],['Friendship · Celebration','Community, friendship and shared joy.','Overindulgence, or feeling left out.'],['Apathy · Contemplation','Withdrawal; not seeing what is offered.','Re-engaging, or noticing a new chance.'],['Loss · Grief','Focusing on what has been lost.','Acceptance, and turning to what remains.'],['Nostalgia · Innocence','Memories, childhood and simple kindness.','Living in the past, or moving on.'],['Choices · Imagination','Many options, some of them illusions.','Clarity, or a choice finally made.'],['Walking away · Searching','Leaving behind what no longer satisfies.','Fear of leaving, or aimless drifting.'],['Contentment · Satisfaction','A wish fulfilled; emotional comfort.','Smugness, or a wish that does not satisfy.'],['Harmony · Belonging','Lasting happiness and family closeness.','Disconnection, or ideals not yet met.'],['Sensitivity · Creative message','An intuitive, imaginative new feeling.','Emotional immaturity, or creative blocks.'],['Romance · Following the heart','Acting from feeling; an offer or invitation.','Moodiness, or unrealistic ideals.'],['Compassion · Emotional security','Caring, intuitive and calm.','Insecurity, or giving too much.'],['Emotional balance · Diplomacy','Steady feelings and generous understanding.','Manipulation, or bottled emotion.']],
+ swords:[['Clarity · Breakthrough','A clear idea or truth that cuts through.','Confusion, or force without clarity.'],['Stalemate · Avoidance','A difficult choice postponed.','Indecision ending, or information revealed.'],['Heartbreak · Sorrow','Painful truth and emotional hurt.','Healing, and releasing pain.'],['Rest · Recovery','Stillness and recovery after strain.','Restlessness, or burnout.'],['Conflict · Winning at a cost','Victory that leaves damage behind.','Reconciliation, or making amends.'],['Transition · Moving on','Leaving difficulty for calmer water.','Resistance to change, or unfinished business.'],['Strategy · Deception','Acting alone, cleverly or secretly.','Coming clean, or a change of plan.'],['Restriction · Self-limitation','Feeling trapped by your own thinking.','Release, and new perspective.'],['Anxiety · Worry','Sleepless worry and fearful thoughts.','Hope returning, or reaching out.'],['Ending · Rock bottom','A painful ending that has run its course.','Recovery, and the worst being over.'],['Curiosity · New ideas','A sharp, questioning mind.','Gossip, or ideas without action.'],['Ambition · Action','Driven, fast and determined.','Recklessness, or burnout.'],['Clear judgement · Independence','Honest, perceptive and direct.','Coldness, or bitterness.'],['Intellect · Truth','Clear thinking and principled authority.','Misuse of power, or harshness.']],
+ pentacles:[['Opportunity · Prosperity','A new practical opportunity, a seed of growth.','A missed chance, or poor planning.'],['Balance · Adaptability','Juggling priorities with flexibility.','Overcommitment, or disorganisation.'],['Collaboration · Craft','This card brings attention to collaboration: skilled people working together and building something that lasts.','Poor teamwork, or work going unnoticed.'],['Security · Control','Holding on to what you have.','Letting go, or overspending.'],['Hardship · Exclusion','Struggle, worry and feeling left out in the cold.','Recovery, and help being found.'],['Generosity · Sharing','Giving and receiving fairly.','Debt, or strings attached.'],['Patience · Investment','Waiting for long-term results.','Impatience, or effort without reward.'],['Skill · Dedication','Learning a craft through practice.','Perfectionism, or lack of focus.'],['Independence · Self-sufficiency','Enjoying what you have built.','Over-reliance on work, or setbacks.'],['Legacy · Family wealth','Lasting security and inheritance.','Financial strain, or family disputes.'],['Study · Ambition','A student with a practical plan.','Lack of progress, or procrastination.'],['Routine · Reliability','Steady, methodical effort.','Boredom, or feeling stuck.'],['Nurturing · Practical care','Grounded, caring and resourceful.','Imbalance between work and home.'],['Abundance · Security','Success, discipline and stability.','Greed, or stubbornness.']]};
+const TAR=[];TAR_MAJ.forEach((c,i)=>TAR.push({id:'maj-'+i,n:c[0],k:c[1],u:c[2],r:c[3],s:'major',i}));
+Object.keys(TAR_MIN).forEach(s=>TAR_MIN[s].forEach((c,i)=>TAR.push({id:s+'-'+i,n:TAR_RANK[i]+' of '+TAR_SUIT[s][0],k:c[0],u:c[1],r:c[2],s,i})));
+const TARM=Object.fromEntries(TAR.map(c=>[c.id,c]));
+
+const TAR_SYM={wands:'<path d="M0 -9V9"/><path d="M0 -6l-2.4-1.6M0 -2l2.4-1.6M0 2l-2.4-1.6"/>',cups:'<path d="M-4.5 -6h9c0 5-2 7-4.5 7S-4.5 -1-4.5 -6z"/><path d="M0 1v5M-3 6h6"/>',
+ swords:'<path d="M0 -9V5M-3.5 3h7M0 5v4"/>',pentacles:'<circle r="5.5"/><path d="M0 -4.2L1.25 -1.3 4.1 -1.2 1.9 .8 2.6 3.6 0 2 -2.6 3.6 -1.9 .8 -4.1 -1.2 -1.25 -1.3Z"/>'};
+const TAR_MSYM=['<circle cx="0" cy="-3" r="3"/><path d="M-7 7Q0 1 7 7"/>','<path d="M-6 -4c2-3 4-3 6 0s4 3 6 0-4-3-6 0-4 3-6 0z" transform="translate(0 -1)"/><path d="M0 2v7M-3.5 5.5h7"/>','<path d="M-5 -8V8M5 -8V8"/><path d="M1.5 -3.5a3.5 3.5 0 1 0 0 7a2.6 2.6 0 1 1 0-7z"/>','<circle cy="-2.5" r="4"/><path d="M0 1.5V8M-3 5h6"/>','<path d="M-6 -6H6V6H-6z"/><path d="M-6 -6L-8.5 -9M6 -6L8.5 -9"/>','<path d="M0 -8V8M-4 -4.5h8M-5 -1h10M-6 2.5h12"/>','<circle cx="-2.6" r="4.6"/><circle cx="2.6" r="4.6"/>','<path d="M-6 -4H6V3H-6z"/><circle cx="-4" cy="6" r="2"/><circle cx="4" cy="6" r="2"/>',
+ '<path d="M-6 0c2-3 4-3 6 0s4 3 6 0-4-3-6 0-4 3-6 0z" transform="translate(0 -5)"/><circle cy="3.5" r="4.5"/>','<path d="M0 -8L1.6 -1.6 8 0 1.6 1.6 0 8 -1.6 1.6 -8 0 -1.6 -1.6Z"/><path d="M-3 9h6"/>','<circle r="7.5"/><circle r="2.5"/><path d="M0 -7.5v5M0 2.5v5M-7.5 0h5M2.5 0h5M-5.3 -5.3l3.5 3.5M1.8 1.8l3.5 3.5M5.3 -5.3l-3.5 3.5M-1.8 1.8l-3.5 3.5"/>','<path d="M0 -8V8M-7 -4h14M-7 -4l-2 5h4zM7 -4l-2 5h4z"/>','<path d="M-6 -7H6M0 -7V8M0 8l-4-6M0 8l4-6"/>',
+ '<path d="M-3 -8V8M-3 -8L5 -6 -3 -3"/>','<path d="M-6 -6l12 12M-6 6L6 -6"/><circle r="3"/>','<path d="M-6 6Q0 -10 6 6"/><path d="M-6 6h12"/><path d="M-3.5 -1L0 3 3.5 -1"/>','<path d="M-4 9V-5h8V9M-5 -5L0 -9 5 -5"/><path d="M2 -8l-3 5 3-1-2 5"/>','<path d="M0 -8l1.6 5.4L7 -3l-4.4 3.2L4.6 6 0 2.6 -4.6 6 -2.6 .2 -7 -3l5.4 -.6z"/>','<path d="M2.5 -8a8 8 0 1 0 0 16a6 6 0 1 1 0-16z"/>','<circle r="4.5"/><path d="M0 -8v2M0 6v2M-8 0h2M6 0h2M-5.7 -5.7l1.4 1.4M4.3 4.3l1.4 1.4M5.7 -5.7l-1.4 1.4M-4.3 4.3l-1.4 1.4"/>','<path d="M-6 2l12-6M-6 2l3 4M6 -4L9 -6"/><path d="M-2 8h4"/>','<ellipse rx="6" ry="8.5"/><path d="M0 -8.5V-6M0 6v2.5"/>'];
+const TAR_PIP=[[[0,0]],[[0,-18],[0,18]],[[0,-22],[0,0],[0,22]],[[-10,-15],[10,-15],[-10,15],[10,15]],[[-10,-18],[10,-18],[0,0],[-10,18],[10,18]],[[-10,-20],[10,-20],[-10,0],[10,0],[-10,20],[10,20]],[[-10,-22],[10,-22],[0,-11],[-10,0],[10,0],[-10,22],[10,22]],[[-10,-24],[10,-24],[-10,-8],[10,-8],[-10,8],[10,8],[-10,24],[10,24]],[[-10,-24],[10,-24],[-10,-8],[10,-8],[0,0],[-10,8],[10,8],[-10,24],[10,24]],[[-10,-26],[10,-26],[0,-17],[-10,-8],[10,-8],[-10,8],[10,8],[0,17],[-10,26],[10,26]]];
+
+
+/* Central imagery of each card (original wording, following the Rider–Waite–Smith images), and what each number means within a suit. */
+const TAR_MAJ_Y=['A traveller steps towards a cliff edge with a small bag and a white rose, a dog at their heels and the sun behind them: innocence, trust and the open road.',
+ 'A figure raises a wand to the sky and points to the earth, with a cup, sword, pentacle and wand laid on the table and an infinity sign overhead: “as above, so below”, the power to turn will into reality.',
+ 'A veiled priestess sits between a dark and a light pillar holding a scroll, a crescent moon at her feet: knowledge that is held back, intuitive and not yet spoken.',
+ 'A crowned woman rests among ripening wheat and a flowing stream, a heart-shaped shield bearing the symbol of Venus beside her: fertility, comfort and the abundance of nature.',
+ 'A ruler sits on a stone throne carved with rams, holding an ankh and an orb before bare mountains: order, protection and earned authority.',
+ 'A religious teacher blesses two followers, crossed keys at his feet: shared tradition, teaching and the institutions that pass knowledge on.',
+ 'Two figures stand beneath an angel, a tree of fruit and a serpent behind one, a tree of flames behind the other: love, temptation and the choice that defines what we value.',
+ 'A charioteer stands in a chariot drawn by a black and a white sphinx, holding no reins: victory through willpower that holds opposing forces in line.',
+ 'A woman gently closes a lion’s jaws, an infinity sign above her head: courage and influence that come from calm and compassion rather than force.',
+ 'An old man stands alone on a snowy peak holding up a lantern with a star inside: the solitary search for wisdom, lighting only the next step.',
+ 'A great wheel turns in the sky, marked with letters and alchemical signs, creatures rising and falling around it: fate, cycles and the turning of fortune.',
+ 'A figure holds an upright sword and balanced scales between two pillars: truth, fairness and the law of cause and effect.',
+ 'A man hangs calmly by one foot from a living tree, a halo around his head: surrender, suspension and insight gained by seeing the world upside down.',
+ 'A skeleton in armour rides a white horse carrying a black banner with a white rose, a sun rising between two towers: endings that make way for renewal.',
+ 'An angel pours water between two cups, one foot on land and one in a pool, a path leading to a distant crown: patience, moderation and the blending of opposites.',
+ 'A horned figure crouches over two chained people, the chains loose enough to lift off: the attachments, habits and fears that hold us by our own consent.',
+ 'Lightning strikes a tall tower, its crown blown off as two figures fall: sudden revelation that breaks down false structures.',
+ 'A woman kneels by a pool beneath a great star and seven smaller ones, pouring water onto land and back into the water: hope, healing and quiet renewal.',
+ 'A moon shines over a path between two towers, a dog and a wolf howl and a crayfish crawls from the water: the uncertain ground of dreams, fear and imagination.',
+ 'A child rides a white horse beneath a radiant sun, sunflowers behind a wall: joy, vitality and things seen clearly in full light.',
+ 'An angel sounds a trumpet as people rise from their graves with open arms: awakening, reckoning and answering a call.',
+ 'A dancer floats inside a laurel wreath, the four living creatures at the corners: completion, wholeness and a cycle brought to fulfilment.'];
+const TAR_MIN_Y={
+ wands:['A hand reaches from a cloud holding a sprouting wand above a castle on a hill.','A figure holds a globe and looks out from a castle wall, one wand fixed beside them.','A figure on a cliff watches ships sail out, three wands planted around them.','Four wands hold a garland of flowers as people celebrate beneath a castle.','Five people clash with raised wands, more in play than in harm.','A rider wears a laurel wreath and carries a wand crowned with another, a crowd walking alongside.','A figure on high ground fends off six wands rising from below.','Eight wands fly through open sky over a calm landscape.','A wounded figure leans on a wand, watchful, eight more standing behind.','A figure struggles forward bent under the weight of ten wands.','A young figure studies a sprouting wand in a desert landscape.','A knight charges on a rearing horse, wand held high.','A queen sits with a sunflower and a black cat at her feet, wand in hand.','A king sits forward on his throne, decorated with salamanders and lions, wand in hand.'],
+ cups:['A hand holds an overflowing cup above a lily pond as a dove descends.','Two people exchange cups beneath a winged lion’s head.','Three women raise their cups together in a dance.','A figure sits under a tree, arms folded, ignoring a cup offered from a cloud.','A cloaked figure mourns three spilled cups, not yet seeing the two still standing.','A child offers a cup of flowers to another in an old courtyard.','A figure gazes at seven cups in the clouds, each holding a different vision.','A figure walks away by moonlight from eight carefully stacked cups.','A contented figure sits before nine cups arranged on display.','A family stands beneath a rainbow of ten cups, children dancing.','A young figure looks at a fish rising out of a cup.','A knight rides slowly forward, holding out a cup.','A queen gazes into an ornate closed cup at the water’s edge.','A king sits calmly on a throne floating on a rough sea, cup in hand.'],
+ swords:['A hand holds an upright sword crowned with a wreath, mountains below.','A blindfolded figure sits holding two crossed swords, the sea behind.','A heart is pierced by three swords beneath grey clouds and rain.','A knight lies at rest on a tomb, one sword beneath him and three above.','A figure gathers swords from two defeated people walking away.','A ferryman carries passengers across water towards a calmer shore.','A figure creeps away from a camp carrying five swords, leaving two behind.','A bound and blindfolded figure stands among eight swords, the way out open.','A figure sits up in bed, head in hands, nine swords on the wall behind.','A figure lies face down pierced by ten swords as dawn breaks.','A young figure stands alert on high ground, sword raised, wind in the clouds.','A knight charges into the wind, sword drawn.','A queen sits with her sword upright and one hand extended, clouds below.','A king sits facing forward, sword raised, butterflies on his throne.'],
+ pentacles:['A hand holds a pentacle from a cloud above a garden with an arched gateway.','A figure juggles two pentacles linked by an infinity loop, ships tossing behind.','A craftsman works in a cathedral while two others consult the plans.','A figure holds tightly to one pentacle, with one under each foot and one on the head.','Two people walk through snow past a lit church window.','A merchant weighs coins on scales and gives to those kneeling.','A farmer leans on a hoe looking at pentacles growing on a vine.','An apprentice carefully carves pentacles at a workbench.','A woman stands in a flourishing vineyard, a hooded bird on her hand.','Generations of a family and their dogs gather in an archway, ten pentacles around them.','A young figure holds a pentacle up in a green field.','A knight sits still on a heavy horse, holding a pentacle.','A queen cradles a pentacle in a garden of roses, a rabbit nearby.','A king sits among grapevines with a bull-decorated throne, pentacle on his knee.']};
+const TAR_NUM=['the Ace, a seed of the suit’s energy and pure potential','the Two, balance, partnership and choice','the Three, growth and first results','the Four, stability and foundations','the Five, conflict, loss or disruption','the Six, harmony restored and moving on','the Seven, assessment, strategy and testing','the Eight, movement and mastery through effort','the Nine, near-completion and its rewards or strain','the Ten, completion, and sometimes the weight of too much','the Page, a learner and messenger','the Knight, action and pursuit','the Queen, the suit’s energy held inwardly and nurtured','the King, the suit’s energy mastered and directed outwards'];
+function tarMeaning(c,rev){const y=c.s==='major'?TAR_MAJ_Y[c.i]:TAR_MIN_Y[c.s][c.i];
+ const sig=c.s==='major'?'As card '+c.i+' of the Major Arcana, it speaks of a larger life lesson rather than a passing event.':'In the suit of '+TAR_SUIT[c.s][0]+' ('+TAR_SUIT[c.s][1].toLowerCase()+': '+TAR_SUIT[c.s][2].toLowerCase()+'), this is '+TAR_NUM[c.i]+'.';
+ return {what:rev?c.r:c.u,sym:y,sig,orient:rev?'Reversed, its energy is more likely held back, delayed or turned inward than simply opposite. The upright meaning of '+c.k.toLowerCase().replace(/ · /g,', ')+' is still present, just harder to reach.':''}}
+
+function tarSigil(c){if(c.s==='major')return TAR_MSYM[c.i];let m='<g transform="translate(0 -2.5) scale(.82)">'+TAR_SYM[c.s]+'</g>';
+ if(c.i<10){const n=c.i+1;for(let k=0;k<n;k++){const a=Math.PI*(.15+.7*(n===1?.5:k/(n-1)));m+='<circle cx="'+(Math.cos(a)*-10).toFixed(2)+'" cy="'+(Math.sin(a)*10.5+1).toFixed(2)+'" r=".01"/>'}}
+ else m+=['<path d="M-4 -10.5h8"/>','<path d="M-5 -11l2.5 2 2.5-3 2.5 3 2.5-2"/>','<path d="M-5.5 -9.5l2.7-3 2.8 2-2.8-2 2.8-3 2.7 3 2.8-2"/>','<path d="M-6 -9.5l2-4 2 2 2-3 2 3 2-2 2 4z"/>'][c.i-10];
+ return m}
+
+const TAR_CN={};
+function tarStars(c){if(TAR_CN[c.id])return TAR_CN[c.id];let host=$('tarmeasure');if(!host){host=document.createElementNS('http://www.w3.org/2000/svg','svg');host.id='tarmeasure';host.setAttribute('width','0');host.setAttribute('height','0');host.style.cssText='position:absolute;left:-99px;top:-99px;visibility:hidden';document.body.appendChild(host)}
+ host.innerHTML='<g>'+tarSigil(c)+'</g>';const S=[],L=[];
+ host.querySelectorAll('path,circle,ellipse,rect,line').forEach(el=>{let M=null;try{M=el.getCTM()}catch(e){}const tp=(x,y)=>M?[M.a*x+M.c*y+M.e,M.b*x+M.d*y+M.f]:[x,y];
+  if(el.tagName==='circle'&&+el.getAttribute('r')<.1){S.push(tp(+el.getAttribute('cx'),+el.getAttribute('cy')).concat([.7]));return}
+  let len=0;try{len=el.getTotalLength()}catch(e){}if(!len)return;const d=el.getAttribute('d')||'',closed=el.tagName!=='path'||/z\s*$/i.test(d.trim()),n=Math.max(2,Math.min(9,Math.round(len/3.4)));
+  const pts=[];for(let k=0;k<n;k++){const p=el.getPointAtLength(len*k/(closed?n:n-1));pts.push(tp(p.x,p.y))}
+  pts.forEach((p,k)=>{S.push(p.concat([k===0||k===Math.floor(n/2)?1:.62]));if(k)L.push([pts[k-1],p])});if(closed)L.push([pts[n-1],pts[0]])});
+ host.innerHTML='';return TAR_CN[c.id]={S,L}}
+function tarConst(c,o){o=o||{};const {S,L}=tarStars(c),f=n=>(+n).toFixed(2),sc=o.sc||1;
+ return '<g class="tcons'+(o.rev?' rev':'')+'" transform="scale('+sc+')"><g class="tcl">'+L.map(([a,b])=>'<path d="M'+f(a[0])+' '+f(a[1])+'L'+f(b[0])+' '+f(b[1])+'"/>').join('')+'</g><g class="tcs">'+S.map((p,k)=>'<circle cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="'+f(p[2]*.55)+'" style="animation-delay:'+((k*0.37)%3).toFixed(2)+'s"/>').join('')+'</g></g>'}
+
+
+/* ===== The Oracle (prototype): three rings - symbol, numeral, element - turned in order ===== */
+const $=id=>document.getElementById(id),tE=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function bkRand(s){return()=>{s=(s*16807)%2147483647;return (s-1)/2147483646}}
+const EL=['Fire','Water','Air','Earth'];
+const EL_SYM={Fire:'<path d="M0 -7L7 6H-7Z"/>',Water:'<path d="M0 7L7 -6H-7Z"/>',Air:'<path d="M0 -7L7 6H-7Z"/><path d="M-4.5 1.5H4.5"/>',Earth:'<path d="M0 7L7 -6H-7Z"/><path d="M-4.5 -1.5H4.5"/>'};
+const MAJ_EL=['Air','Air','Water','Earth','Fire','Earth','Air','Water','Fire','Earth','Fire','Air','Water','Water','Fire','Earth','Fire','Air','Water','Fire','Fire','Earth'];
+const SUIT_EL={wands:'Fire',cups:'Water',swords:'Air',pentacles:'Earth'};
+const RN=['0','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI'];
+/* ring I: the 22 Major Arcana symbols with the four suits set among them */
+/* ring I: the five Tarot families, repeated four times round */
+const FAM=['major','wands','cups','swords','pentacles'],FAMN={major:'Major Arcana',wands:'Wands',cups:'Cups',swords:'Swords',pentacles:'Pentacles'};
+const R1=[];for(let k=0;k<20;k++)R1.push({t:'fam',f:FAM[k%5]});
+const PENT=(()=>{const P=k=>{const a=(-90+k*144)*Math.PI/180;return (Math.cos(a)*7.6).toFixed(2)+' '+(Math.sin(a)*7.6).toFixed(2)};return 'M'+P(0)+'L'+P(1)+'L'+P(2)+'L'+P(3)+'L'+P(4)+'Z'})();
+const FAMSYM={major:'<path d="M0 -10L7.5 0L0 10L-7.5 0Z"/><circle r="3.8"/><path d="M-3.8 0H3.8M0 -3.8V3.8"/>',
+ wands:'<path d="M-5 9L3.5 -4.5"/><path d="M3.5 -4.5C3.2 -8.6 6.4 -10.6 9.6 -10.4C9.6 -7.2 7.4 -4.6 3.5 -4.5Z"/><path d="M-.6 2.4C-3.8 2 -6.4 -.6 -6.4 -3.6C-3.4 -3.4 -.8 -1 -.6 2.4Z"/>',
+ cups:'<path d="M-7.5 -8H7.5C7.5 -2 4.4 1.6 0 1.6C-4.4 1.6 -7.5 -2 -7.5 -8Z"/><path d="M-6.4 -5.6Q0 -3.6 6.4 -5.6"/><path d="M0 1.6V7.6M-4.4 7.6H4.4"/>',
+ swords:'<path d="M0 -11L2.2 0L0 3L-2.2 0Z"/><path d="M-5.6 3H5.6M0 3V8.4"/><circle cy="9.8" r="1.4"/>',
+ pentacles:'<circle r="8.6"/><path d="'+PENT+'"/>'};
+/* the four court ranks, as sigils (Page, Knight, Queen, King) */
+const COURT={P:'<path d="M0 -7L3.2 -4.6L0 -2.2L-3.2 -4.6Z"/><path d="M0 .4V6.6"/>',Kn:'<path d="M-4.6 -1L0 -5L4.6 -1"/><path d="M-4.6 3.4L0 -.6L4.6 3.4"/>',Q:'<path d="M-5.4 -.6V-5.6L0 -2.4L5.4 -5.6V-.6Z"/><circle cy="4.4" r="1.8"/>',K:'<path d="M-5.6 .2V-5.4L-2.8 -2.4L0 -6.4L2.8 -2.4L5.6 -5.4V.2Z"/><path d="M0 2.6V7.8M-2.8 5.2H2.8"/>'};
+const R3=[];for(let k=0;k<12;k++)R3.push(EL[k%4]);
+const O={a:0,idx:[0,0,0],lit:[false,false,false],rev:false,aligned:null,miss:0,view:'flat',slots:[null,null,null],sel:null};
+const POS=['Past','Present','Future'];
+const EMB=/[?&]embed/.test(location.search),EX={used:[],full:false,next:'Past'};if(EMB)document.documentElement.classList.add('emb');
+function toApp(m){try{parent.postMessage(Object.assign({oracle:1},m),'*')}catch(e){}}
+function sendH(){if(!EMB)return;const h=Math.ceil(document.querySelector('.page').getBoundingClientRect().height);if(h===sendH.l)return;sendH.l=h;toApp({t:'h',h})}
+window.addEventListener('message',e=>{const m=e.data;if(!m||!m.oracleApp)return;if(m.t==='state'){const k=JSON.stringify([m.used,m.full,m.next]);if(k===EX.k)return;Object.assign(EX,m,{k});if(O.aligned)drawCap()}});
+window.addEventListener('resize',sendH);
+function r2(){const x=R1[O.idx[0]];return x.f==='major'?RN:['I','II','III','IV','V','VI','VII','VIII','IX','X','P','Kn','Q','K']}
+function cardNow(){const x=R1[O.idx[0]];return x.f==='major'?TAR.find(c=>c.s==='major'&&c.i===O.idx[1]):TAR.find(c=>c.s===x.f&&c.i===O.idx[1])}
+function elOf(c){return c.s==='major'?MAJ_EL[c.i]:SUIT_EL[c.s]}
+function r1sym(x){return FAMSYM[x.f]}
+function handA(r){const n=rings()[r],i=O.cur&&O.cur.ring===r?O.cur.idx:O.idx[r];return (i*360/n).toFixed(2)}
+function rings(){return [R1.length,r2().length,R3.length]}
+/* ---------- the Oracle: tarnished brass, enamel, worn paper, wood, and a working movement ---------- */
+function gearPath(r,n,prof){const P=(rr,aa)=>(Math.cos(aa)*rr).toFixed(2)+' '+(Math.sin(aa)*rr).toFixed(2);let d='';const w=Math.PI/n;
+ for(let k=0;k<n;k++){const a=k/n*Math.PI*2;
+  if(prof==='tri')d+=(k?'L':'M')+P(r-3,a-w)+'L'+P(r+2.4,a)+'L'+P(r-3,a+w);
+  else if(prof==='sq')d+=(k?'L':'M')+P(r-3,a-w*.6)+'L'+P(r+1.8,a-w*.45)+'L'+P(r+1.8,a+w*.45)+'L'+P(r-3,a+w*.6)+'L'+P(r-3,a+w);
+  else if(prof==='rnd')d+=(k?'L':'M')+P(r-2.6,a-w*.7)+'Q'+P(r+3.2,a)+' '+P(r-2.6,a+w*.7)+'L'+P(r-2.6,a+w);
+  else if(prof==='esc')d+=(k?'L':'M')+P(r-4,a-w)+'L'+P(r+2.6,a+w*.2)+'L'+P(r+1.2,a+w*.55)+'L'+P(r-4,a+w*.4);
+  else d+=(k?'L':'M')+P(r-2.2,a-w*.5)+'L'+P(r+1.2,a-w*.25)+'L'+P(r+1.2,a+w*.25)+'L'+P(r-2.2,a+w*.5)}return d+'Z'}
+/* scrollwork inside a wheel: curling S-scrolls, petals, or a rose window */
+function scroll(r,k,style){const R=r-6;let g='';
+ if(style==='scroll')for(let q=0;q<k;q++)g+='<path transform="rotate('+(q*360/k)+')" d="M0 -'+(R*.22).toFixed(1)+'C'+(R*.32).toFixed(1)+' -'+(R*.3).toFixed(1)+' '+(R*.34).toFixed(1)+' -'+(R*.7).toFixed(1)+' 0 -'+(R*.8).toFixed(1)+'C-'+(R*.26).toFixed(1)+' -'+(R*.86).toFixed(1)+' -'+(R*.3).toFixed(1)+' -'+(R*.58).toFixed(1)+' -'+(R*.08).toFixed(1)+' -'+(R*.56).toFixed(1)+'C'+(R*.08).toFixed(1)+' -'+(R*.55).toFixed(1)+' '+(R*.08).toFixed(1)+' -'+(R*.68).toFixed(1)+' -'+(R*.04).toFixed(1)+' -'+(R*.68).toFixed(1)+'"/>';
+ else if(style==='petal')for(let q=0;q<k;q++)g+='<path transform="rotate('+(q*360/k)+')" d="M0 -'+(R*.2).toFixed(1)+'C'+(R*.36).toFixed(1)+' -'+(R*.45).toFixed(1)+' '+(R*.2).toFixed(1)+' -'+(R*.9).toFixed(1)+' 0 -'+(R*.95).toFixed(1)+'C-'+(R*.2).toFixed(1)+' -'+(R*.9).toFixed(1)+' -'+(R*.36).toFixed(1)+' -'+(R*.45).toFixed(1)+' 0 -'+(R*.2).toFixed(1)+'Z"/>';
+ else if(style==='rose')for(let q=0;q<k;q++)g+='<circle transform="rotate('+(q*360/k)+')" cy="-'+(R*.55).toFixed(1)+'" r="'+(R*.42).toFixed(1)+'"/>';
+ else for(let q=0;q<k;q++)g+='<path transform="rotate('+(q*360/k)+')" d="M-1.4 -'+(R*.25).toFixed(1)+'L-.8 -'+R.toFixed(1)+'H.8L1.4 -'+(R*.25).toFixed(1)+'Z"/>';
+ return g}
+function bkOrb(cx,cy,r,k){const f=v=>v.toFixed(1);let s='<circle cx="'+f(cx)+'" cy="'+f(cy)+'" r="'+f(r)+'"/>';
+ const kind=k%7;
+ if(kind===0)s+='<circle cx="'+f(cx)+'" cy="'+f(cy)+'" r="'+f(r*.72)+'"/><circle cx="'+f(cx)+'" cy="'+f(cy)+'" r="'+f(r*.38)+'"/>';
+ if(kind===1)s+='<circle cx="'+f(cx+r*.3)+'" cy="'+f(cy-r*.12)+'" r="'+f(r*.74)+'"/><path d="M'+f(cx-r)+' '+f(cy)+'H'+f(cx+r)+'"/>';
+ if(kind===2){for(let i=0;i<3;i++)s+='<circle cx="'+f(cx)+'" cy="'+f(cy+r*(.18+i*.2))+'" r="'+f(r*(.8-i*.22))+'"/>';}
+ if(kind===3)s+='<path d="M'+f(cx-r*.7)+' '+f(cy-r*.7)+'L'+f(cx+r*.7)+' '+f(cy+r*.7)+'M'+f(cx)+' '+f(cy-r)+'V'+f(cy+r)+'"/><circle cx="'+f(cx)+'" cy="'+f(cy)+'" r="'+f(r*.25)+'"/>';
+ if(kind===4)s+='<circle cx="'+f(cx)+'" cy="'+f(cy)+'" r="'+f(r*.82)+'" stroke-dasharray="1 2.4"/><path d="M'+f(cx-r*.82)+' '+f(cy)+'A'+f(r*.82)+' '+f(r*.82)+' 0 0 0 '+f(cx+r*.82)+' '+f(cy)+'"/>';
+ if(kind===5)s+='<path d="M'+f(cx-r*.9)+' '+f(cy+r*.3)+'A'+f(r)+' '+f(r)+' 0 0 1 '+f(cx+r*.9)+' '+f(cy+r*.3)+'M'+f(cx-r*.6)+' '+f(cy+r*.55)+'A'+f(r*.7)+' '+f(r*.7)+' 0 0 1 '+f(cx+r*.6)+' '+f(cy+r*.55)+'"/><circle cx="'+f(cx)+'" cy="'+f(cy-r*.35)+'" r="'+f(r*.18)+'"/>';
+ if(kind===6)s+='<circle cx="'+f(cx-r*.28)+'" cy="'+f(cy)+'" r="'+f(r*.5)+'"/><circle cx="'+f(cx+r*.28)+'" cy="'+f(cy)+'" r="'+f(r*.5)+'"/><circle cx="'+f(cx)+'" cy="'+f(cy)+'" r="'+f(r*.08)+'" fill="currentColor"/>';
+ return s}
+function etchOrbs(){const C=[0,0],R=52;let g='<circle r="'+R+'"/><circle r="'+(R+10)+'" stroke-dasharray="1 3"/><circle r="'+(R-8)+'"/><circle r="22"/>';
+ [-150,-110,-70,-30,10,50,90,130,170].forEach((a,i)=>{const t=a*Math.PI/180;g+=bkOrb(Math.cos(t)*R,Math.sin(t)*R,[9,6,11,5,8,6,10,5,7][i],i*3+1)});
+ g+=bkOrb(-30,-30,6,5)+bkOrb(34,30,7,2)+bkOrb(-36,34,5,6)+bkOrb(30,-36,6,0);
+ g+='<path d="M-74 40C-50 20 -40 0 -22 -6M74 40C50 20 40 0 22 -6M-60 -46C-30 -66 30 -66 60 -46"/>';
+ for(let i=0;i<9;i++)g+='<path d="M0 30L'+(-70+i*17.5)+' 80"/>';
+ return '<g fill="none" stroke-linecap="round"><g stroke="#fff2c8" stroke-opacity=".32" stroke-width=".55" transform="translate(.35 .45)">'+g+'</g><g stroke="#2a1804" stroke-opacity=".75" stroke-width=".6">'+g+'</g></g>'}
+let GEARN=0;
+function gear(r,n,metal,deco,dir,o){o=o||{};const s=(o.dur||n*1.9).toFixed(1),prof=o.prof||'std',id='gc'+(GEARN++);
+ const face='<path d="'+gearPath(r,n,prof)+'M0 -'+(r-6)+'A'+(r-6)+' '+(r-6)+' 0 1 0 0 '+(r-6)+'A'+(r-6)+' '+(r-6)+' 0 1 0 0 -'+(r-6)+'Z" fill-rule="evenodd"/>';
+ const sp='<g class="spin'+(o.tick?' tick':'')+'" style="animation-duration:'+s+'s;animation-direction:'+(dir>0?'normal':'reverse')+(o.tick?';animation-timing-function:steps('+o.tick+')':'')+'">';
+ let g='<g transform="translate(2.2 3.2)" opacity=".9">'+sp+'<g fill="#0e0702">'+face+'<g stroke="#0e0702" stroke-width="2.4" fill="none">'+scroll(r,deco[1],deco[0])+'</g><circle r="'+(r*.2+1.5).toFixed(1)+'"/></g></g></g>'+sp
+  +'<g fill="url(#'+metal+')" stroke="#2a1a08" stroke-width=".55">'+face+'</g>'
+  +'<path d="'+gearPath(r,n,prof)+'" fill="none" stroke="#fff1c8" stroke-opacity=".22" stroke-width=".5" transform="translate(-.4 -.5)"/>'
+  +'<g fill="none" stroke="url(#'+metal+')" stroke-width="2.1" stroke-linecap="round">'+scroll(r,deco[1],deco[0])+'</g>'
+  +'<g fill="none" stroke="#2a1a08" stroke-width=".35" stroke-opacity=".6">'+scroll(r,deco[1],deco[0])+'</g>'
+  +'<circle r="'+(r-6).toFixed(1)+'" fill="none" stroke="url(#'+metal+')" stroke-width="1.6"/>'
+  +'<circle r="'+(r*.2+1.5).toFixed(1)+'" fill="url(#'+metal+')" stroke="#2a1a08" stroke-width=".5"/>';
+ return g+'<circle r="'+(r*.2+.4).toFixed(1)+'" fill="none" stroke="#fff3cc" stroke-opacity=".35" stroke-width=".4"/><circle r="1.9" fill="#8a1424" stroke="#f0d38c" stroke-width=".6"/><circle r=".6" cx="-.6" cy="-.7" fill="#ffd8dc"/></g><circle r="'+(r-1).toFixed(1)+'" fill="url(#gsheen)" pointer-events="none"/><circle r="'+(r-2.2).toFixed(1)+'" fill="none" stroke="url(#rimL)" stroke-width="1.6" pointer-events="none"/><circle r="'+(r*.2+1.5).toFixed(1)+'" fill="none" stroke="url(#rimL)" stroke-width=".9" pointer-events="none"/>'}
+/* a train of meshing wheels: each one's centre sits exactly where its teeth meet the last, turning the other way at its own speed */
+function gearLayer(seed,count,rmin,rmax,metals,decos,profs){const Q=bkRand(seed),G=[];let tries=0;while(G.length<count&&tries++<900){const r=rmin+Q()*(rmax-rmin),a=Q()*Math.PI*2,d=Math.sqrt(Q())*(76-r),x=Math.cos(a)*d,y=Math.sin(a)*d;if(G.some(g=>Math.hypot(g[0]-x,g[1]-y)<g[2]+r-2.6))continue;G.push([x,y,r])}
+ let s='';G.forEach(([x,y,r],k)=>{s+='<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+')">'+gear(r,Math.max(8,Math.round(r*1.32)),metals[k%metals.length],decos[k%decos.length],k%2?1:-1,{prof:profs[k%profs.length],dur:r*1.32*2.2})+'</g>'});return s}
+function movement(){GEARN=0;const T=[[0,0,30,40,'mBrass',['scroll',5],1,'std']];const add=(from,ang,r,metal,deco,prof)=>{const p=T[from],d=p[2]+r,a=ang*Math.PI/180;T.push([p[0]+Math.cos(a)*d,p[1]+Math.sin(a)*d,r,Math.round(r*1.32),metal,deco,-p[6],prof])};
+ add(0,-38,18,'mGold',['petal',6],'rnd');add(1,10,11,'mSteel',['spoke',4],'sq');add(2,60,7,'mCopper',['spoke',3],'tri');add(0,150,21,'mCopper',['rose',6],'std');add(4,205,12,'mGold',['scroll',4],'tri');add(5,150,8,'mSteel',['spoke',4],'sq');add(0,92,14,'mDull',['petal',5],'rnd');add(7,40,9,'mBrass',['spoke',3],'std');add(1,-100,9,'mCopper',['petal',4],'tri');add(4,95,10,'mBrass',['scroll',3],'sq');add(3,-20,6,'mGold',['spoke',3],'std');
+ let ring='';{const n=72,ri=70,ro=76;let d='';for(let k=0;k<n;k++){const a=k/n*Math.PI*2,w=Math.PI/n,P=(rr,aa)=>(Math.cos(aa)*rr).toFixed(2)+' '+(Math.sin(aa)*rr).toFixed(2);d+=(k?'L':'M')+P(ro,a-w*.55)+'L'+P(ri,a-w*.3)+'L'+P(ri,a+w*.3)+'L'+P(ro,a+w*.55)}ring='<g class="spin" style="animation-duration:160s"><path d="'+d+'ZM0 -79A79 79 0 1 0 0 79A79 79 0 1 0 0 -79Z" fill="url(#mDull)" fill-rule="evenodd" stroke="#2a1a08" stroke-width=".5"/>'+Array.from({length:12},(_,k)=>'<circle r="1.1" cy="-77.5" fill="#2a1a08" transform="rotate('+k*30+')"/>').join('')+'</g>'}
+ let lace='';{const Q=bkRand(41);for(let k=0;k<26;k++){const a=Q()*Math.PI*2,r=12+Q()*62,sz=5+Q()*7;lace+='<g transform="translate('+(Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r).toFixed(1)+') rotate('+(Q()*360).toFixed(0)+') scale('+(sz/10).toFixed(2)+')"><path d="M0 0C4 -6 10 -4 9 2C8 6 3 6 3 2C3 0 5 -1 6 0M0 0C-4 6 -10 4 -9 -2C-8 -6 -3 -6 -3 -2C-3 0 -5 1 -6 0"/></g>'}}
+ let s='<g class="mv"><circle r="80" fill="#2a2214"/><circle r="80" class="mvbg"/><circle r="80" fill="url(#plate)" opacity=".55"/><circle r="80" fill="url(#guill)" opacity=".35"/>'+'<circle r="80" fill="url(#perlage)" opacity=".35"/>'
+  +'<g class="lay3">'+gearLayer(17,12,12,30,['mDull','mBrass','mCopper'],[['rose',8],['scroll',6],['petal',7],['spoke',6]],['sq','std','rnd'])+'</g><circle r="80" fill="#000" opacity=".3"/>'
+  +'<g class="lay2">'+gearLayer(29,14,8,22,['mGold','mBrass','mSteel','mCopper'],[['scroll',4],['petal',5],['spoke',5],['rose',6]],['tri','std','rnd','sq'])+'</g><circle r="80" fill="#000" opacity=".14"/>';
+ T.forEach(([x,y,r,n,m,deco,dir,prof],k)=>{if(Math.hypot(x,y)+r>72)return;s+='<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+')">'+gear(r,n,m,deco,dir,{prof})+'</g>'});
+ // escapement: a hooked escape wheel that ticks round a tooth at a time, and the pallet rocking over it
+ s+='<g transform="translate(36 -44)">'+gear(12,15,'mSteel',['spoke',5],1,{prof:'esc',dur:15,tick:15})+'<g class="pallet"><path d="M-12 -14L0 -6L12 -14L10 -16L0 -9L-10 -16Z" fill="url(#mGold)" stroke="#2a1a08" stroke-width=".5"/><path d="M0 -6V-26" stroke="url(#mGold)" stroke-width="2.2"/><circle cy="-6" r="1.6" fill="#9c1e2c"/></g></g>';
+ [[0,0],[T[1][0],T[1][1]],[T[4][0],T[4][1]]].forEach(([x,y])=>s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="2.6" fill="#9c1e2c" stroke="#f0d38c" stroke-width=".8"/><circle cx="'+(x-.7).toFixed(1)+'" cy="'+(y-.8).toFixed(1)+'" r=".7" fill="#ffd1d6" opacity=".8"/>');
+ s+='<g transform="translate(-36 -42)"><g class="balance"><circle r="16" fill="none" stroke="#140b04" stroke-width="3" transform="translate(1 1.5)"/><circle r="16" fill="none" stroke="url(#mGold)" stroke-width="2.6"/><path d="M-16 0H16M0 -16V16" stroke="url(#mGold)" stroke-width="1.3"/>'+[0,60,120,180,240,300].map(a=>'<circle r="1.4" cx="16" fill="url(#mBrass)" stroke="#2a1a08" stroke-width=".3" transform="rotate('+a+')"/>').join('')+'</g><path class="hair" d="M0 0'+Array.from({length:44},(_,k)=>{const a=k*.55,r=1+k*.22;return 'L'+(Math.cos(a)*r).toFixed(2)+' '+(Math.sin(a)*r).toFixed(2)}).join('')+'" fill="none" stroke="#7d8a9c" stroke-width=".4"/><circle r="2.2" fill="#9c1e2c" stroke="#f0d38c" stroke-width=".6"/></g>';
+ return s+plate()+'<circle r="80" filter="url(#mtex)" style="mix-blend-mode:overlay"/><circle r="80" fill="url(#msheen)"/><circle r="80" fill="url(#vignette)"/></g>'}
+/* the centre disc: three full rings with rings inside, two half rings, evenly spaced */
+function discEtch(){const Q=bkRand(61),P=[];let g='<circle r="20.6" stroke-dasharray="1 2.5"/>';
+ for(let t=0;P.length<9&&t<400;t++){const a=Q()*Math.PI*2,d=7+Math.sqrt(Q())*13,x=Math.cos(a)*d,y=Math.sin(a)*d,r=P.length<3?3+Q()*2.2:1+Q()*1.6;if(P.some(p=>Math.hypot(p[0]-x,p[1]-y)<p[2]+r+2.2))continue;P.push([x,y,r])}
+ const E=[[0,1],[1,2],[2,5],[1,3],[3,4],[4,6],[2,7],[5,8]];E.forEach(([a,b])=>{const A=P[a],B=P[b];if(!A||!B)return;const d=Math.hypot(B[0]-A[0],B[1]-A[1]),ux=(B[0]-A[0])/d,uy=(B[1]-A[1])/d;g+='<path d="M'+(A[0]+ux*A[2]).toFixed(2)+' '+(A[1]+uy*A[2]).toFixed(2)+'L'+(B[0]-ux*B[2]).toFixed(2)+' '+(B[1]-uy*B[2]).toFixed(2)+'"/>'});
+ P.forEach(([x,y,r],i)=>{g+=i<3?bkOrb(x,y,r,[0,6,2][i]):'<circle cx="'+x.toFixed(2)+'" cy="'+y.toFixed(2)+'" r="'+r.toFixed(2)+'"/>'+(r>1.8?'<circle cx="'+x.toFixed(2)+'" cy="'+y.toFixed(2)+'" r=".5" fill="currentColor"/>':'')});
+ return '<g fill="none" stroke-linecap="round" transform="scale(1.14)"><g stroke="#fff4d4" stroke-opacity=".45" stroke-width=".45" transform="translate(.3 .4)" color="#fff4d4">'+g+'</g><g class="etc" stroke="#3a2a08" stroke-opacity=".85" stroke-width=".5" color="#3a2a08">'+g+'</g></g>'}
+/* the skeleton plate over the wheels: a brass ring, bars and struts, a centre disc engraved with a name */
+function plate(){const sh=d=>'<path d="'+d+'" fill="#0c0904" opacity=".7" transform="translate(1.4 2.2)"/><path d="'+d+'" fill="url(#brP)" stroke="#3a2c12" stroke-width=".7"/><path d="'+d+'" fill="none" stroke="#fff4d4" stroke-opacity=".35" stroke-width=".5" transform="translate(-.4 -.5)"/>';
+ let s='<defs><linearGradient id="brP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8c08a"/><stop offset=".5" stop-color="#a48a52"/><stop offset="1" stop-color="#6e5a30"/></linearGradient><filter id="bev" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="b"/><feDiffuseLighting in="b" surfaceScale="2.6" diffuseConstant="1.15" lighting-color="#fff" result="d"><feDistantLight azimuth="225" elevation="48"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.25" result="lit"/><feSpecularLighting in="b" surfaceScale="2.6" specularConstant="1" specularExponent="16" lighting-color="#fff2c8" result="sp"><feDistantLight azimuth="225" elevation="40"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feComposite in="lit" in2="sp2" operator="arithmetic" k2="1" k3=".8"/></filter><path id="nmA" d="M-17 2A17 17 0 0 1 17 2"/><path id="nmB" d="M-16 4A16 16 0 0 0 16 4"/></defs>';
+ s+=sh('M0 -80A80 80 0 1 1 0 80A80 80 0 1 1 0 -80ZM0 -71A71 71 0 1 0 0 71A71 71 0 1 0 0 -71Z');
+ s+=sh('M-72 -8L-20 -14L-18 -4L-72 4Z')+sh('M72 -8L20 -14L18 -4L72 4Z');
+ s+=sh('M-58 42L-10 14L-6 22L-50 52Z')+sh('M58 42L10 14L6 22L50 52Z')+sh('M-50 52C-20 64 20 64 50 52L48 46C20 56 -20 56 -48 46Z');
+ s+=sh('M-40 -58C-20 -66 20 -66 40 -58L38 -52C20 -59 -20 -59 -38 -52Z')+sh('M-3 -71L3 -71L4 -26L-4 -26Z');
+ s+=sh('M0 -26A26 26 0 1 1 0 26A26 26 0 1 1 0 -26Z')+'<circle r="26" fill="url(#bshine)" opacity=".5"/><circle r="24" fill="none" stroke="#5a4620" stroke-width=".5"/>'
+  +discEtch();
+ [[-46,-6],[46,-6],[-30,49],[30,49],[0,-64],[-62,30],[62,30]].forEach(([x,y],i)=>s+='<g transform="translate('+x+' '+y+')"><circle r="3.2" fill="url(#'+(i===4?'jw':'capG')+')" stroke="#2a2a30" stroke-width=".5"/><path d="M-2.3 0H2.3" stroke="#2a2a30" stroke-width=".8" transform="rotate('+((x*7+y*3)%180)+')"/></g>');
+ return '<defs><radialGradient id="jw" cx="35%" cy="30%"><stop offset="0" stop-color="#ff9aa6"/><stop offset=".5" stop-color="#a0182a"/><stop offset="1" stop-color="#4a0610"/></radialGradient></defs>'+'<g filter="url(#bev)">'+s+'</g>'}
+/* every cell carries its own dirt: grime pooled in its corners and specks, different each time */
+function grime(ring,k,n,r0,r1){const R=bkRand(ring*1009+k*97+11),rm=(r0+r1)/2,hw=Math.PI*rm/n,hh=(r0-r1)/2;let g='';
+ if(ring===0){[0,1,2,3].forEach(e=>{if(R()<.62)return;const L=(e<2?hw:hh)*2*(.35+R()*.5),t=1.6+R()*2.2,o=(R()-.5)*((e<2?hw:hh)*2-L),op=(.14+R()*.2).toFixed(2);const x=e===2?-hw+2.2:e===3?hw-2.2-t:o-L/2,y=e===0?-hh+2.2:e===1?hh-2.2-t:o-L/2,w=e<2?L:t,h=e<2?t:L;g+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="'+(t/2).toFixed(1)+'" fill="#5a3a14" opacity="'+op+'" filter="url(#soft1)"/>'})}
+ else [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sy])=>{if(R()<(ring===0?.8:.28))return;const x=sx*(hw-2-R()*3),y=sy*(hh-2-R()*2.5);g+='<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="'+(ring===0?4+R()*4:2+R()*4).toFixed(1)+'" ry="'+(ring===0?3+R()*3:1.4+R()*3).toFixed(1)+'" fill="'+(ring===1?'#5a3d18':ring===0?'#4a2c0c':'#120a03')+'" opacity="'+(ring===0?.45+R()*.35:ring===1?.08+R()*.12:.22+R()*.38).toFixed(2)+'" filter="url(#'+(ring===0?'soft1':'soft2')+')"/>'});
+ if(ring===2)for(let q=0;q<4+R()*6;q++)g+='<circle cx="'+((R()-.5)*hw*1.8).toFixed(1)+'" cy="'+((R()-.5)*hh*1.8).toFixed(1)+'" r="'+(.2+R()*.6).toFixed(2)+'" fill="'+(ring===1?'#4a3010':'#0e0702')+'" opacity="'+(.3+R()*.5).toFixed(2)+'"/>';
+ if(R()<.5)g+='<path d="M'+((R()-.5)*hw).toFixed(1)+' '+((R()-.5)*hh).toFixed(1)+'l'+((R()-.5)*8).toFixed(1)+' '+((R()-.5)*3).toFixed(1)+'" stroke="'+(ring===1?'#7a5a2e':'#f2dca6')+'" stroke-opacity=".25" stroke-width=".35"/>';
+ return '<g pointer-events="none">'+g+'</g>'}
+function goldRing(r,w,beads){const n=Math.round(r*1.6),et=Array.from({length:n},(_,k)=>'<path d="M-.9 -'+(r+w*.3).toFixed(1)+'L0 -'+(r-w*.3).toFixed(1)+'L.9 -'+(r+w*.3).toFixed(1)+'" transform="rotate('+(k*360/n).toFixed(2)+')"/>').join('');return '<circle r="'+r+'" fill="none" stroke="#140b04" stroke-width="'+(w+1.6)+'" transform="translate(.8 1.2)"/><circle r="'+r+'" fill="none" stroke="url(#mGold)" stroke-width="'+w+'"/><circle r="'+(r-w/2+.5)+'" fill="none" stroke="#3a2810" stroke-width=".5"/><circle r="'+(r+w/2-.6)+'" fill="none" stroke="#fff1c8" stroke-opacity=".35" stroke-width=".45"/>'+'<g class="etch">'+et+'</g>'+(beads?Array.from({length:beads},(_,k)=>'<circle r=".9" cy="-'+r+'" fill="#f2dca6" opacity=".7" transform="rotate('+(k*360/beads)+')"/>').join(''):'')}
+function ringBand(n,r0,r1,items,ring,fill){const f=n=>(+n).toFixed(2),rm=(r0+r1)/2;let s='<g class="rg r'+ring+(O.a===ring?' act':'')+(O.a<ring&&ring<2?' locked':'')+'" data-ring="'+ring+'" style="transform:none">'+fill;
+ for(let k=0;k<n;k++){const lit=O.lit[ring]&&k===O.idx[ring];s+='<g transform="rotate('+f(k*360/n)+')">'+(ring===2?'':'<g transform="rotate('+f(180/n)+')" class="dv dv'+ring+'"><path d="M-.7 -'+(r0-1)+'V-'+(r1+1)+'M.7 -'+(r0-1)+'V-'+(r1+1)+'"/>'+(ring?'<path d="M0 -'+(rm+2.4).toFixed(1)+'L1.6 -'+rm+'L0 -'+(rm-2.4).toFixed(1)+'L-1.6 -'+rm+'Z" class="lz"/>':'')+'<path d="M-1.8 -'+(r0-.6)+'L0 -'+(r0-2.4)+'L1.8 -'+(r0-.6)+'M-1.8 -'+(r1+.6)+'L0 -'+(r1+2.4)+'L1.8 -'+(r1+.6)+'"/></g>')+'<g class="it'+(lit?' lit':'')+(O.aligned&&lit?' al':'')+'" data-i="'+k+'" transform="translate(0 -'+rm+')"><circle r="'+((r0-r1)/2-1)+'" class="hit"/>'+grime(ring,k,n,r0,r1)+items(k)+'</g></g>'}
+ return s+'</g>'}
+function ann(r0,r1,id,extra){return '<path d="M0 -'+r0+'A'+r0+' '+r0+' 0 1 1 0 '+r0+'A'+r0+' '+r0+' 0 1 1 0 -'+r0+'ZM0 -'+r1+'A'+r1+' '+r1+' 0 1 0 0 '+r1+'A'+r1+' '+r1+' 0 1 0 0 -'+r1+'Z" fill="url(#'+id+')" fill-rule="evenodd"/>'+(extra||'')}
+const JIT=R1.map((_,k)=>{const R=bkRand(k*131+17);return [(R()-.5)*5,1.32+R()*.06,(R()-.5)*1]});
+const MSW={"chamf": "stlR", "brass": "stlD", "mGold": "stlL", "lgold": "stlL", "brP": "stl", "mBrass": "stlR", "mDull": "stlD", "mCopper": "stlD", "mSteel": "stlL", "stl": "goldR", "stlL": "mGoldR", "stlD": "brassR", "enamL": "enamD", "enam": "enamD", "whl": "whlS", "capG": "capGd"};
+function swapMetal(h){return h.replace(/url\(#([A-Za-z]+)\)/g,(m,id)=>MSW[id]?'url(#'+MSW[id]+')':m)}
+function flatSVG(){return O.rev?swapMetal(flatSVG0()):flatSVG0()}
+function flatSVG0(){const n=rings(),R=bkRand(5);let scr='';for(let k=0;k<60;k++){const a=R()*Math.PI*2,r=187+R()*9,l=2+R()*9,b=a+(R()-.5)*1.2;scr+='<path d="M'+(Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r).toFixed(1)+'l'+(Math.cos(b)*l).toFixed(1)+' '+(Math.sin(b)*l).toFixed(1)+'" stroke="'+(k%3?'#f4dc9e':'#2a1a08')+'" stroke-opacity="'+(.15+R()*.3).toFixed(2)+'" stroke-width="'+(.3+R()*.5).toFixed(2)+'"/>'}
+ let dents='';for(let k=0;k<7;k++){const a=R()*Math.PI*2,r=188+R()*7;dents+='<ellipse cx="'+(Math.cos(a)*r).toFixed(1)+'" cy="'+(Math.sin(a)*r).toFixed(1)+'" rx="'+(3+R()*5).toFixed(1)+'" ry="'+(2+R()*3).toFixed(1)+'" fill="#000" opacity=".25" filter="url(#soft)"/>'}
+ return '<svg class="oracle'+(O.rev?' rv':'')+'" viewBox="-268 -236 536 472" role="img" aria-label="The Oracle"><defs>'
+ +'<linearGradient id="bronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9a56a"/><stop offset=".25" stop-color="#8f5a2a"/><stop offset=".5" stop-color="#c58a4c"/><stop offset=".75" stop-color="#6a3e18"/><stop offset="1" stop-color="#3a200a"/></linearGradient><linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cdb47a"/><stop offset=".3" stop-color="#8c6c34"/><stop offset=".55" stop-color="#b8975a"/><stop offset=".8" stop-color="#6b4f22"/><stop offset="1" stop-color="#3e2c12"/></linearGradient>'
+ +'<linearGradient id="bronzeD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c08850"/><stop offset=".3" stop-color="#7a4e26"/><stop offset=".55" stop-color="#a87040"/><stop offset=".8" stop-color="#5a361a"/><stop offset="1" stop-color="#3a2210"/></linearGradient><radialGradient id="bead" cx="35%" cy="30%"><stop offset="0" stop-color="#d9a874"/><stop offset=".5" stop-color="#7a4c24"/><stop offset="1" stop-color="#2a160a"/></radialGradient><filter id="speck" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="21"/><feColorMatrix values="0 0 0 0 .03  0 0 0 0 .02  0 0 0 0 .01  9 0 0 0 -5.6"/></filter><filter id="blotch" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="3" seed="5"/><feColorMatrix values="0 0 0 0 .04  0 0 0 0 .03  0 0 0 0 .02  3 0 0 0 -1.75"/></filter><filter id="pores" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="30"/><feColorMatrix values="0 0 0 0 .42  0 0 0 0 .34  0 0 0 0 .22  7 0 0 0 -4.5"/></filter><filter id="wd0" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".02 .42" numOctaves="3" seed="40"/><feColorMatrix values="0 0 0 0 .16  0 0 0 0 .08  0 0 0 0 .02  2.6 0 0 0 -1.1"/></filter><filter id="wd1" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".02 .42" numOctaves="3" seed="47"/><feColorMatrix values="0 0 0 0 .16  0 0 0 0 .08  0 0 0 0 .02  2.6 0 0 0 -1.1"/></filter><filter id="wd2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".02 .42" numOctaves="3" seed="54"/><feColorMatrix values="0 0 0 0 .16  0 0 0 0 .08  0 0 0 0 .02  2.6 0 0 0 -1.1"/></filter><filter id="wd3" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".02 .42" numOctaves="3" seed="61"/><feColorMatrix values="0 0 0 0 .16  0 0 0 0 .08  0 0 0 0 .02  2.6 0 0 0 -1.1"/></filter><pattern id="flor" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)"><g fill="none" stroke-linecap="round"><g stroke="#fff1c4" stroke-opacity=".4" stroke-width=".5" transform="translate(.35 .45)">'+bkOrb(10,10,7,0)+bkOrb(26,25,6,6)+'<path d="M15 15L21 20M0 30H6M28 4H34"/></g><g stroke="#2a1804" stroke-opacity=".85" stroke-width=".55">'+bkOrb(10,10,7,0)+bkOrb(26,25,6,6)+'<path d="M15 15L21 20M0 30H6M28 4H34"/></g></g></pattern>'
+ +'<radialGradient id="slope" r="50%"><stop offset=".745" stop-color="#000" stop-opacity=".55"/><stop offset=".8" stop-color="#000" stop-opacity=".25"/><stop offset=".93" stop-color="#000" stop-opacity="0"/><stop offset=".975" stop-color="#fff0d0" stop-opacity=".14"/><stop offset="1" stop-color="#fff0d0" stop-opacity=".05"/></radialGradient><radialGradient id="boxV" r="72%"><stop offset=".6" stop-color="#1a1004" stop-opacity="0"/><stop offset="1" stop-color="#1a1004" stop-opacity=".55"/></radialGradient><linearGradient id="rimL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d6" stop-opacity=".75"/><stop offset=".42" stop-color="#fff6d6" stop-opacity="0"/><stop offset=".58" stop-color="#140a02" stop-opacity="0"/><stop offset="1" stop-color="#140a02" stop-opacity=".65"/></linearGradient><linearGradient id="enamL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f1e2"/><stop offset="1" stop-color="#e9e1cc"/></linearGradient><linearGradient id="stlL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f3f5"/><stop offset=".4" stop-color="#c4c6cb"/><stop offset=".65" stop-color="#e2e3e6"/><stop offset="1" stop-color="#8e9096"/></linearGradient><pattern id="silE" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(12)"><g fill="none" stroke-linecap="round"><g stroke="#ffffff" stroke-opacity=".55" stroke-width=".35" transform="translate(.3 .35)"><path d="M0 7C3 3 4 3 7 7S11 11 14 7"/><circle cx="7" cy="7" r="1.3"/><circle cx="0" cy="0" r="2.2"/><circle cx="14" cy="14" r="2.2"/></g><g stroke="#3a3a42" stroke-opacity=".55" stroke-width=".35"><path d="M0 7C3 3 4 3 7 7S11 11 14 7"/><circle cx="7" cy="7" r="1.3"/><circle cx="0" cy="0" r="2.2"/><circle cx="14" cy="14" r="2.2"/></g></g></pattern><linearGradient id="lgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset=".35" stop-color="#ecd08a"/><stop offset=".6" stop-color="#f8e4a8"/><stop offset="1" stop-color="#b8923e"/></linearGradient><radialGradient id="bloomG" r="50%"><stop offset="0" stop-color="#ffe6a0" stop-opacity=".9"/><stop offset=".4" stop-color="#ffd27a" stop-opacity=".35"/><stop offset=".8" stop-color="#ffc860" stop-opacity=".18"/><stop offset="1" stop-color="#ffc860" stop-opacity="0"/></radialGradient><marker id="gth" viewBox="-3 -3 6 6" markerWidth="3.6" markerHeight="3.6" orient="auto" markerUnits="strokeWidth"><path d="M-2.8 0L0 -1L2.8 0L0 1Z" fill="#5a2a10"/></marker><linearGradient id="stlR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f5f7"/><stop offset=".3" stop-color="#a9acb3"/><stop offset=".55" stop-color="#dfe1e5"/><stop offset=".8" stop-color="#7c7f86"/><stop offset="1" stop-color="#4c4e54"/></linearGradient><linearGradient id="goldR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2a6"/><stop offset=".35" stop-color="#c49a46"/><stop offset=".6" stop-color="#ecd08a"/><stop offset="1" stop-color="#6a4a1c"/></linearGradient><linearGradient id="mGoldR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset=".4" stop-color="#d8b062"/><stop offset=".65" stop-color="#f2d894"/><stop offset="1" stop-color="#9a7230"/></linearGradient><linearGradient id="brassR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8a052"/><stop offset=".5" stop-color="#8a6626"/><stop offset="1" stop-color="#4a3410"/></linearGradient><linearGradient id="enamD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#232838"/><stop offset="1" stop-color="#151926"/></linearGradient><linearGradient id="whlS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e1e22"/><stop offset=".25" stop-color="#e8eaee"/><stop offset=".5" stop-color="#a8abb2"/><stop offset=".8" stop-color="#55585e"/><stop offset="1" stop-color="#1a1a1e"/></linearGradient><radialGradient id="capGd" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff6d8"/><stop offset=".35" stop-color="#e0b860"/><stop offset="1" stop-color="#6a4a18"/></radialGradient><linearGradient id="pbS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a40"/><stop offset=".25" stop-color="#ffffff"/><stop offset=".55" stop-color="#b8bbc2"/><stop offset="1" stop-color="#3a3c42"/></linearGradient><radialGradient id="gsheen" cx="30%" cy="25%" r="80%"><stop offset="0" stop-color="#fff8e0" stop-opacity=".32"/><stop offset=".4" stop-color="#fff8e0" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></radialGradient><linearGradient id="chamf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2d68c"/><stop offset=".3" stop-color="#c49a46"/><stop offset=".55" stop-color="#e6c473"/><stop offset=".8" stop-color="#9a7230"/><stop offset="1" stop-color="#6a4a1c"/></linearGradient>'
+ +'<linearGradient id="mGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e09a"/><stop offset=".5" stop-color="#d0a64e"/><stop offset="1" stop-color="#8a6424"/></linearGradient><linearGradient id="mBrass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecd08a"/><stop offset=".5" stop-color="#b8903e"/><stop offset="1" stop-color="#6e5020"/></linearGradient>'
+ +'<linearGradient id="mCopper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d49a6a"/><stop offset=".5" stop-color="#9a5a2e"/><stop offset="1" stop-color="#4e2a12"/></linearGradient><linearGradient id="mSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8c890"/><stop offset=".5" stop-color="#a87a40"/><stop offset="1" stop-color="#5a3a18"/></linearGradient>'
+ +'<linearGradient id="mDull" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8bc78"/><stop offset=".5" stop-color="#a8884a"/><stop offset="1" stop-color="#7a5c26"/></linearGradient><radialGradient id="blued"><stop offset="0" stop-color="#4a64b8"/><stop offset="1" stop-color="#1a2350"/></radialGradient>'
+ +'<radialGradient id="plate" r="60%"><stop offset="0" stop-color="#ecc870"/><stop offset=".6" stop-color="#c0943e"/><stop offset="1" stop-color="#7a5620"/></radialGradient><radialGradient id="vignette" r="50%"><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient>'
+ +'<pattern id="perlage" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="4" fill="none" stroke="#e8cf98" stroke-width=".35" opacity=".5"/><circle cx="0" cy="0" r="4" fill="none" stroke="#e8cf98" stroke-width=".35" opacity=".3"/></pattern>'
+ +'<filter id="tarnish" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="3"/><feColorMatrix values="0 0 0 0 .18  0 0 0 0 .12  0 0 0 0 .04  1.3 0 0 0 -.62"/></filter>'
+ +'<filter id="grime" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="8"/><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .08  0 0 0 0 .04  0 0 0 -1.6 1.05"/></filter>'
+ +'<filter id="paperT" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".02 .35" numOctaves="3" seed="2"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .28  0 0 0 -1.4 .62"/></filter>'
+ +'<filter id="wood" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .28" numOctaves="3" seed="11"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .1  0 0 0 0 .03  2.4 0 0 0 -1.05"/></filter>'
+ +'<filter id="rough" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence baseFrequency=".9" numOctaves="1" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale=".9"/></filter>'
+ +'<filter id="brushed" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 1.6" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .93  0 0 0 0 .78  0 0 0 .55 -.18"/></filter><filter id="ink" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence baseFrequency="1.4" numOctaves="2" seed="6" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" result="d"/><feGaussianBlur in="d" stdDeviation=".18"/></filter><filter id="mtex" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.8" numOctaves="2" seed="12"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .9  0 0 0 0 .7  0 0 0 .45 -.12"/></filter><filter id="soft2" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="2.6"/></filter><filter id="soft"><feGaussianBlur stdDeviation="2"/></filter><filter id="soft1" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="1.3"/></filter><filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+ +'<radialGradient id="bshine" cx="32%" cy="26%" r="75%"><stop offset="0" stop-color="#fff6d8" stop-opacity=".42"/><stop offset=".35" stop-color="#fff6d8" stop-opacity=".05"/><stop offset=".7" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient><radialGradient id="recess" r="50%"><stop offset=".76" stop-color="#1a1004" stop-opacity=".55"/><stop offset=".8" stop-color="#1a1004" stop-opacity="0"/><stop offset=".95" stop-color="#1a1004" stop-opacity="0"/><stop offset="1" stop-color="#1a1004" stop-opacity=".5"/></radialGradient><linearGradient id="msheen" x1="0" y1="0" x2="1" y2="1"><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset=".42" stop-color="#fff3d0" stop-opacity=".28"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient><pattern id="geneva" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="2.5" height="5" fill="#fff3d0" opacity=".14"/><path d="M2.5 0V5" stroke="#3a2810" stroke-width=".3" opacity=".45"/></pattern><pattern id="guill" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 3Q1.5 0 3 3T6 3" fill="none" stroke="#f6dc98" stroke-width=".35" opacity=".55"/><path d="M0 6Q1.5 3 3 6T6 6" fill="none" stroke="#5a3e14" stroke-width=".3" opacity=".5"/></pattern><radialGradient id="paper" r="50%"><stop offset=".78" stop-color="#eee3c4"/><stop offset=".88" stop-color="#e3d4aa"/><stop offset=".96" stop-color="#cdb683"/><stop offset="1" stop-color="#9c8656"/></radialGradient><linearGradient id="ivsheen" x1="0" y1="0" x2="1" y2="1"><stop offset=".2" stop-color="#fff" stop-opacity=".35"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#6a5428" stop-opacity=".12"/></linearGradient><radialGradient id="woodC" r="50%"><stop offset=".6" stop-color="#9a6638"/><stop offset=".85" stop-color="#7a4c26"/><stop offset="1" stop-color="#5a361a"/></radialGradient>'
+ +'<clipPath id="bezC">'+ann(196,187,'x').replace('fill="url(#x)"','')+'</clipPath><clipPath id="caseC">'+ann(187,150,'x').replace('fill="url(#x)"','')+'</clipPath><clipPath id="papC">'+ann(149,125,'x').replace('fill="url(#x)"','')+'</clipPath><clipPath id="woodK">'+ann(122,91,'x').replace('fill="url(#x)"','')+'</clipPath><linearGradient id="stl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4e5e8"/><stop offset=".35" stop-color="#9a9ca2"/><stop offset=".6" stop-color="#c8cacf"/><stop offset="1" stop-color="#5a5c62"/></linearGradient><linearGradient id="stlD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8aab0"/><stop offset=".5" stop-color="#6e7076"/><stop offset="1" stop-color="#3e4046"/></linearGradient><linearGradient id="pew" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9c9aa2"/><stop offset=".5" stop-color="#86848c"/><stop offset="1" stop-color="#6a6870"/></linearGradient><linearGradient id="rimB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8a47a"/><stop offset=".5" stop-color="#5a4a2e"/><stop offset="1" stop-color="#2a2014"/></linearGradient><radialGradient id="enam" r="50%"><stop offset=".8" stop-color="#f6f2e6"/><stop offset=".95" stop-color="#e8e2d0"/><stop offset="1" stop-color="#cfc7b0"/></radialGradient><linearGradient id="cop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d88a5e"/><stop offset=".45" stop-color="#a65a34"/><stop offset="1" stop-color="#6a321a"/></linearGradient><radialGradient id="capG" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#c8cad0"/><stop offset="1" stop-color="#5a5c64"/></radialGradient><filter id="mottle" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="4" seed="14"/><feColorMatrix values="0 0 0 0 .3  0 0 0 0 .29  0 0 0 0 .33  0 0 -2.2 0 1.25"/></filter><filter id="rust" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="3" seed="33"/><feColorMatrix values="0 0 0 0 .42  0 0 0 0 .14  0 0 0 0 .08  0 14 0 0 -9.4"/></filter></defs>'
+ // the box: worn pewter with rust, engraved arcs, a raised chamfered frame, hinges on the right, fluted crowns top and bottom
+ +thumb()
+ +'<path d="'+boxPath(230,40)+'" fill="#0c0b0e" opacity=".6" transform="translate(3 6)" filter="url(#soft)"/><path d="'+boxPath(230,40)+'" fill="url(#brass)" stroke="#2a1a08" stroke-width="1"/><path d="'+boxPath(230,40)+'" fill="url(#tarnish)" opacity=".0"/><path d="'+boxPath(224,37)+'" fill="#5a4220"/><path d="'+boxPath(222,36)+'" fill="url(#chamf)" stroke="#3a2a10" stroke-width=".8"/><path d="'+boxPath(218,34)+'" fill="none" stroke="#f0f0f4" stroke-opacity=".35" stroke-width=".8"/><path d="'+boxPath(214,32)+'" fill="url(#chamf)" stroke="#2e2010" stroke-width="1"/>'
+ +'<clipPath id="boxC"><path d="'+boxPath(213,31)+'"/></clipPath><g clip-path="url(#boxC)"><rect x="-214" y="-214" width="428" height="428" filter="url(#brushed)" opacity=".5"/><rect x="-214" y="-214" width="428" height="428" filter="url(#tarnish)" opacity=".75"/><rect x="-214" y="-214" width="428" height="428" filter="url(#blotch)" opacity=".35"/><rect x="-214" y="-214" width="428" height="428" filter="url(#speck)" opacity=".25"/><rect x="-214" y="-214" width="428" height="428" fill="url(#boxV)"/>'+engr2()+'</g>'
+ +'<path d="'+boxPath(209,29)+'" fill="none" stroke="#e4e6ea" stroke-opacity=".7" stroke-width="1"/>'
+ +'<g id="dial">'
+ // steel collar and the ribbed bezel
+ +'<circle r="214" fill="#0c0b0e" opacity=".35" filter="url(#soft)" transform="translate(2 4)"/><circle r="212" fill="url(#stl)" stroke="#2a2a30" stroke-width="1"/><circle r="206" fill="url(#chamf)" stroke="#2a1a08" stroke-width=".6"/><circle r="205" fill="#3a2810"/>'
+ +'<g class="ribs">'+Array.from({length:240},(_,k)=>'<path d="M0 -204V-189" transform="rotate('+(k*1.5)+')"/>').join('')+'</g><circle r="188.6" fill="url(#mGold)" stroke="#2a1a08" stroke-width=".6"/><circle r="187" fill="#2a2a30"/>'
+ +ringBand(n[0],187,150,k=>{const J=JIT[k];return '<g class="en" transform="rotate('+(-k*360/n[0]+J[0]).toFixed(1)+') scale('+J[1].toFixed(2)+') translate(0 '+J[2].toFixed(1)+')">'+r1sym(R1[k])+'</g>'},0,'<circle r="187" fill="#3a3a40"/>'+cells(n[0],150,187,'url(#enamL)','#55565c')+'<g clip-path="url(#caseC)"><rect x="-190" y="-190" width="380" height="380" filter="url(#tarnish)" opacity=".12"/></g>')
+ +'<circle r="150" fill="none" stroke="url(#stl)" stroke-width="3"/><circle r="148.4" fill="none" stroke="#2a2a30" stroke-width=".6"/>'
+ // brushed steel ring of numerals
+ +ringBand(n[1],148,126,k=>{const Q=bkRand(k*53+7),Lg=String(r2()[k]).length,fit=r2()[k]==='0'?1.7:Lg>=5?.54:Lg===4?.66:Lg===3?.8:1,j=[(Q()-.5)*4,(.92+Q()*.1)*fit,(Q()-.5)*1];const v=r2()[k];if(COURT[v])return '<g transform="rotate('+(-k*360/n[1]+j[0]).toFixed(1)+') scale(1.3)" class="crt"><g class="crH" transform="translate(.45 .55)">'+COURT[v]+'</g><g class="crD">'+COURT[v]+'</g></g>';return '<g transform="rotate('+(-k*360/n[1]+j[0]).toFixed(1)+') scale('+j[1].toFixed(2)+') translate('+j[2].toFixed(1)+' 0)"><text class="cvH" text-anchor="middle" dy="4.4" x=".5" y=".6">'+nmL(r2()[k])+'</text><text class="cvS" text-anchor="middle" dy="4.4" x="-.35" y="-.45">'+nmL(r2()[k])+'</text><text class="cvD" text-anchor="middle" dy="4.4">'+nmL(r2()[k])+'</text></g>'},1,'<circle r="148" fill="#2a2a30"/>'+cells(n[1],126,148,'url(#stlL)','#3a3a42')+'<g clip-path="url(#papC)"><rect x="-150" y="-150" width="300" height="300" filter="url(#brushed)" opacity=".45"/><rect x="-150" y="-150" width="300" height="300" filter="url(#tarnish)" opacity=".4"/><rect x="-150" y="-150" width="300" height="300" filter="url(#speck)" opacity=".18"/><rect x="-150" y="-150" width="300" height="300" fill="url(#silE)" opacity=".75"/></g>')
+ +'<circle r="125" fill="none" stroke="#1a1004" stroke-width="3.4"/><circle r="125" fill="none" stroke="url(#lgold)" stroke-width="2.6"/><circle r="126" fill="none" stroke="#fff0c8" stroke-opacity=".5" stroke-width=".4"/><circle r="123.6" fill="none" stroke="#2a1a08" stroke-width=".6"/>'
+ // grooved copper ring of elements
+ +ringBand(n[2],122,92,k=>'',2,woodTiles(n[2])+'<path d="M0 -122A122 122 0 1 1 0 122A122 122 0 1 1 0 -122ZM0 -91A91 91 0 1 0 0 91A91 91 0 1 0 0 -91Z" fill="url(#slope)" fill-rule="evenodd" pointer-events="none"/>')
+ +'<circle r="91.4" fill="none" stroke="#1a1a1e" stroke-width="2.4"/><circle r="90.2" fill="#0e0d10"/>'
+ +'<g class="mvflip"><g transform="scale(1.12)">'+movement()+'</g></g>'
+ +'<circle r="214" class="bloom" fill="url(#bloomG)" pointer-events="none"/>'
+ +'<g class="hands'+(O.aligned?' al':'')+'"><path class="h1'+(O.a>=0?' set':'')+'" style="transform:rotate(calc('+handA(0)+'deg + var(--w,0deg)))" d="M0 10L-3.2 0L-1.6 -154C-6 -158 -6 -164 0 -176C6 -164 6 -158 1.6 -154L3.2 0Z"/><path class="h2'+(O.a>=1?' set':'')+'" style="transform:rotate(calc('+handA(1)+'deg + var(--w,0deg)*-1.3))" d="M0 10L-3.8 0L-2 -128A6 6 0 1 1 2 -128L3.8 0Z"/><path class="h3'+(O.aligned?' set':'')+'" style="transform:rotate(calc(var(--w,0deg)*.8))" d="M0 10L-4.4 0L-2.2 -94C-8 -96 -8 -104 0 -112C8 -104 8 -96 2.2 -94L4.4 0Z"/><circle r="8" fill="url(#capG)" stroke="#2a2a30" stroke-width=".7"/><circle r="3" fill="url(#jw)"/><circle r="8" fill="url(#bshine)" opacity=".4"/></g>'
+ +'</g>'
+ +pusher()+'<rect class="fanhit" id="hT" x="220" y="-62" width="42" height="124" fill="transparent"/><rect class="fanhit" id="hP" x="168" y="-140" width="94" height="48" fill="transparent"/>'
+ +'</svg>'}
+function boxPath(h,c){return 'M'+(-h+c)+' '+(-h)+'H'+(h-c)+'L'+h+' '+(-h+c)+'V'+(h-c)+'L'+(h-c)+' '+h+'H'+(-h+c)+'L'+(-h)+' '+(h-c)+'V'+(-h+c)+'Z'}
+function thumb(){const fl=Array.from({length:26},(_,k)=>'<rect x="235" y="'+(k*4-52)+'" width="20" height="2.2" fill="#140a04" opacity=".7"/><rect x="234" y="'+(k*4-31.4)+'" width="22" height=".7" fill="#fff0c8" opacity=".45"/>').join('');
+ const hood='M224 -60C248 -60 262 -48 262 -30V30C262 48 248 60 224 60Z';
+ return '<g id="crT"><defs><linearGradient id="whl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e1206"/><stop offset=".25" stop-color="#e2c27a"/><stop offset=".5" stop-color="#b08a48"/><stop offset=".8" stop-color="#5a4018"/><stop offset="1" stop-color="#1a1004"/></linearGradient><clipPath id="whC"><rect x="235" y="-45" width="20" height="90" rx="9"/></clipPath></defs>'
+  +'<path d="'+hood+'" fill="#0c0904" opacity=".5" transform="translate(1.5 2.5)"/><path d="'+hood+'" fill="url(#brass)" stroke="#2a1a08" stroke-width=".8"/><path d="'+hood+'" fill="url(#tarnish)" opacity=".5"/><path d="M226 -56C246 -56 257 -46 258 -30" fill="none" stroke="#fff0c8" stroke-opacity=".45" stroke-width=".9"/><path d="M258 30C257 46 246 56 226 56" fill="none" stroke="#1a1004" stroke-opacity=".6" stroke-width=".9"/>'
+  +'<rect x="232.5" y="-47.5" width="25" height="95" rx="8" fill="none" stroke="#fff0c8" stroke-opacity=".35" stroke-width="1" transform="translate(.6 .8)"/><rect x="232.5" y="-47.5" width="25" height="95" rx="8" fill="#0c0602" stroke="#2a1a08" stroke-width=".8"/>'
+  +'<rect x="235" y="-45" width="20" height="90" rx="9" fill="url(#whl)"/><g clip-path="url(#whC)"><g class="fw">'+fl+'</g><rect x="235" y="-45" width="20" height="90" fill="url(#whl)" opacity=".35"/></g><rect x="235" y="-45" width="20" height="90" rx="9" fill="none" stroke="#1a1004" stroke-width=".7"/>'
+  +'</g>'}
+/* a small brass watch pusher under the crown: press to turn the constellation upright or reversed */
+function pusher(){const c='M224 -134C236 -134 244 -130 246 -124V-108C244 -102 236 -98 224 -98Z';
+ return '<g id="psh"><path d="'+c+'" fill="#0c0904" opacity=".5" transform="translate(1.5 2.5)"/><path d="'+c+'" fill="url(#stl)" stroke="#2a2a30" stroke-width=".8"/><path d="M226 -131C236 -131 242 -128 243.5 -123" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".8"/>'
+  +'<rect x="243" y="-124" width="6" height="16" rx="1.4" fill="#16161a"/><g class="pbtn"><rect x="245" y="-123" width="10" height="14" rx="3" fill="url(#pbS)" stroke="#2a2a30" stroke-width=".6"/><rect x="246" y="-121.6" width="8" height="3" rx="1.4" fill="#fff" opacity=".55"/><path d="M254.6 -121V-111" stroke="#2a2a30" stroke-opacity=".5" stroke-width=".8"/></g>'
+  +'<g class="rvlab"><text x="204" y="-112" text-anchor="end" dy="2.4">REVERSE</text><path d="M207 -112H219M215.5 -115L219.4 -112L215.5 -109" fill="none"/></g></g>'}
+function fan(y,dir,id,tf){let w='';for(let k=0;k<24;k++){const a=k*15;w+='<path d="M0 0L'+(Math.cos(a*Math.PI/180)*34).toFixed(2)+' '+(Math.sin(a*Math.PI/180)*34).toFixed(2)+'L'+(Math.cos((a+7.5)*Math.PI/180)*34).toFixed(2)+' '+(Math.sin((a+7.5)*Math.PI/180)*34).toFixed(2)+'Z" fill="'+(k%2?'#4a4c52':'#d8dadf')+'"/>'}
+ return '<g class="fan" id="'+id+'" transform="'+(tf||'translate(0 '+y+')')+'"><ellipse rx="37" ry="14" cy="'+(dir*2)+'" fill="#0a0a0c" opacity=".4" filter="url(#soft)"/><g transform="scale(1 .5)"><circle r="35" fill="url(#stl)" stroke="#2a2a30" stroke-width="1"/><g class="fw">'+w+'</g><circle r="35" fill="url(#bshine)" opacity=".6"/><circle r="7" fill="url(#capG)" stroke="#2a2a30" stroke-width=".6"/></g><rect x="-38" y="-20" width="76" height="40" fill="transparent"/></g>'}
+function hinge(){let s='<rect x="226" y="-196" width="20" height="392" fill="#1a1a1e" opacity=".5"/>';[[-182,-66],[-56,56],[66,182]].forEach(([a,b])=>{s+='<rect x="228" y="'+a+'" width="18" height="'+(b-a)+'" rx="4" fill="#0c0c0e" opacity=".5" transform="translate(1.5 2)"/><rect x="228" y="'+a+'" width="18" height="'+(b-a)+'" rx="4" fill="url(#hng)" stroke="#2a2a30" stroke-width=".6"/><path d="M237 '+((a+b)/2-22)+'L242 '+((a+b)/2)+'L237 '+((a+b)/2+22)+'L232 '+((a+b)/2)+'Z M237 '+((a+b)/2-12)+'V'+((a+b)/2+12)+'M232 '+((a+b)/2)+'H242" fill="none" stroke="#3a3a40" stroke-width=".7"/><path d="M237 '+((a+b)/2-22)+'L242 '+((a+b)/2)+'L237 '+((a+b)/2+22)+'" fill="none" stroke="#f4f4f6" stroke-opacity=".45" stroke-width=".5" transform="translate(.5 .5)"/>'});
+ return '<defs><linearGradient id="hng" x1="0" x2="1"><stop offset="0" stop-color="#4a4c52"/><stop offset=".35" stop-color="#d4d6da"/><stop offset=".6" stop-color="#9a9ca2"/><stop offset="1" stop-color="#3a3c42"/></linearGradient></defs>'+s}
+function engr2(){let g='';const Q=bkRand(23),top=[[174,174,30,0],[174,174,15,3],[204,128,7,3],[128,204,7,5],[196,60,4,2],[60,198,5,0],[150,206,3,6]],bot=[[174,174,30,2],[174,174,16,6],[206,140,6,6],[140,206,9,2],[200,80,5,0],[90,200,4,5],[118,170,3,3]];
+ [[1,-1,top],[-1,-1,top],[1,1,bot],[-1,1,bot]].forEach(([a,b,L])=>{L.forEach(([x,y,r,k])=>{g+=bkOrb(a*x,b*y,r,k==null?(b<0?1:4):k)});
+  g+='<path d="M'+(a*150)+' '+(b*150)+'L'+(a*160)+' '+(b*160)+'M'+(a*198)+' '+(b*176)+'H'+(a*212)+'M'+(a*176)+' '+(b*198)+'V'+(b*212)+'"/><path d="M'+(a*204)+' '+(b*135)+'C'+(a*202)+' '+(b*160)+' '+(a*194)+' '+(b*170)+' '+(a*194)+' '+(b*176)+'M'+(a*135)+' '+(b*204)+'C'+(a*160)+' '+(b*202)+' '+(a*170)+' '+(b*194)+' '+(a*176)+' '+(b*194)+'"/>'
+  +(b<0?'<path d="M'+(a*196)+' '+(b*64)+'L'+(a*204)+' '+(b*100)+'M'+(a*64)+' '+(b*198)+'C'+(a*90)+' '+(b*206)+' '+(a*110)+' '+(b*206)+' '+(a*128)+' '+(b*204)+'"/>':'<path d="M'+(a*200)+' '+(b*85)+'C'+(a*208)+' '+(b*104)+' '+(a*208)+' '+(b*120)+' '+(a*206)+' '+(b*134)+'M'+(a*94)+' '+(b*200)+'L'+(a*136)+' '+(b*206)+'"/>')});
+ g+='<circle r="216" stroke-dasharray="1 4"/><circle r="222"/><circle r="236" stroke-dasharray="2 5"/><circle r="262"/><circle r="276" stroke-dasharray="1 3"/>'+bkOrb(0,-226,9,0)+bkOrb(0,226,9,2)+bkOrb(-226,0,9,4)+bkOrb(226,0,9,4);
+ for(let k=0;k<40;k++){const x=(Q()-.5)*420,y=-Q()*210;if(Math.hypot(x,y)>214){g+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(.5+Q()*.6).toFixed(2)+'" fill="currentColor"/><circle cx="'+(-x).toFixed(1)+'" cy="'+(-y*.98).toFixed(1)+'" r="'+(.5+Q()*.6).toFixed(2)+'" fill="currentColor"/>'}}
+ return '<g fill="none" stroke-linecap="round"><g stroke="#fff4d4" stroke-opacity=".4" stroke-width=".7" color="#fff4d4" transform="translate(.6 .8)">'+g+'</g><g class="etc" stroke="#3a2808" stroke-opacity=".8" stroke-width=".75" color="#3a2808">'+g+'</g></g>'}
+function engr(){const Q=bkRand(9);let g='';const arcs=['M-212 -150C-120 -196 120 -196 212 -150','M-212 -170C-100 -214 100 -214 212 -170','M-212 150C-120 196 120 196 212 150','M-212 172C-100 214 100 214 212 172','M-212 -60C-200 -140 -150 -190 -60 -212','M212 60C200 140 150 190 60 212','M-212 90C-190 160 -140 200 -80 212','M80 -212C150 -200 196 -150 212 -80','M-212 -205L-150 -150','M212 205L150 150','M212 -205L150 -150','M-212 205L-150 150'];
+ arcs.forEach(d=>g+='<path d="'+d+'"/>');return '<g fill="none" stroke-linecap="round"><g stroke="#f2f2f6" stroke-opacity=".35" stroke-width=".7" transform="translate(.6 .8)">'+g+'</g><g stroke="#2e2c34" stroke-opacity=".7" stroke-width=".7">'+g+'</g><g stroke="#c8a45e" stroke-opacity=".7" stroke-width="1.1"><path d="M-212 -160C-120 -205 120 -205 212 -160"/><path d="M-212 161C-120 206 120 206 212 161"/></g></g>'}
+function cells(n,r0,r1,fill,stroke){const f=v=>v.toFixed(2),P=(r,a)=>f(Math.cos(a)*r)+' '+f(Math.sin(a)*r),h=Math.PI/n;let s='';
+ const tile=(r0,r1,g)=>{const a=-Math.PI/2-h,b=-Math.PI/2+h;return 'M'+P(r1,a+g/r1)+'A'+r1+' '+r1+' 0 0 1 '+P(r1,b-g/r1)+'L'+P(r0,b-g/r0)+'A'+r0+' '+r0+' 0 0 0 '+P(r0,a+g/r0)+'Z'};
+ for(let k=0;k<n;k++){const d=tile(r0+1.2,r1-1.2,1.3);s+='<g transform="rotate('+f(k*360/n)+')"><path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width=".8"/><path d="'+tile(r0+2.6,r1-2.6,2.6)+'" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".5" transform="translate(-.3 -.4)"/></g>'}
+ return s}
+/* the card as a symbol: its arcana sigil, or its suit with the rank beneath */
+function cardSym(c){const mk='<defs><marker id="gthG" viewBox="-3 -3 6 6" markerWidth="3.6" markerHeight="3.6" orient="auto" markerUnits="strokeWidth"><path d="M-2.8 0L0 -1L2.8 0L0 1Z" fill="#f2d48a"/></marker></defs>';return mk+cardSym0(c)}
+function cardSym0(c){if(c.s==='major')return '<g class="csy" transform="scale(1.15)">'+TAR_MSYM[c.i]+'</g>';const rk=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV'][c.i]||'';return '<g class="csy" transform="translate(0 -3) scale(.95)">'+TAR_SYM[c.s]+'</g><text class="crk" y="15" text-anchor="middle">'+rk+'</text>'}
+function nmL(v){return v==='0'?'•':v}
+function woodTiles(n){const f=v=>v.toFixed(2),P=(r,a)=>f(Math.cos(a)*r)+' '+f(Math.sin(a)*r);let s='<path d="M0 -122A122 122 0 1 1 0 122A122 122 0 1 1 0 -122ZM0 -91A91 91 0 1 0 0 91A91 91 0 1 0 0 -91Z" fill="#4a2e16" fill-rule="evenodd"/>';
+ const h=Math.PI/n,tile=(r0,r1,g)=>{const a=-Math.PI/2-h,b=-Math.PI/2+h;return 'M'+P(r1,a+g/r1)+'A'+r1+' '+r1+' 0 0 1 '+P(r1,b-g/r1)+'L'+P(r0,b-g/r0)+'A'+r0+' '+r0+' 0 0 0 '+P(r0,a+g/r0)+'Z'};
+ const plank='<g transform="rotate(18)"><rect x="-130" y="-130" width="260" height="260" fill="#5e3618"/><rect x="-130" y="-130" width="260" height="260" filter="url(#wdC)"/><rect x="-130" y="-130" width="260" height="260" filter="url(#wdB)"/><rect x="-130" y="-130" width="260" height="260" filter="url(#wdA)"/></g>';
+ let clips='',tiles='';for(let k=0;k<n;k++){const d=tile(92.2,121,.6),R=bkRand(k*71+5);clips+='<clipPath id="wt'+k+'"><path d="'+d+'" transform="rotate('+f(k*360/n)+')"/></clipPath>';
+  tiles+='<g clip-path="url(#wt'+k+')">'+plank+'<rect x="-130" y="-130" width="260" height="260" fill="'+(k%3?'#000':'#fff3d0')+'" opacity="'+(.03+R()*.07).toFixed(2)+'"/></g><g transform="rotate('+f(k*360/n)+')"><path d="'+tile(93.6,119.6,2)+'" fill="none" stroke="#e8b47a" stroke-opacity=".25" stroke-width=".7" transform="translate(-.4 -.5)"/><path d="'+d+'" fill="none" stroke="#1a0b03" stroke-width="1.4" stroke-opacity=".6"/><path d="'+d+'" fill="none" stroke="#0c0602" stroke-width=".5"/></g>'}
+ return '<defs>'+clips+'<filter id="wdA" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .55" numOctaves="3" seed="41" result="n"/><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="n" in2="w" scale="14"/><feColorMatrix values="0 0 0 0 .12  0 0 0 0 .05  0 0 0 0 .01  3.6 0 0 0 -1.55"/></filter><filter id="wdB" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".004 .07" numOctaves="3" seed="7" result="n"/><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="2" seed="11" result="w"/><feDisplacementMap in="n" in2="w" scale="30"/><feColorMatrix values="0 0 0 0 .16  0 0 0 0 .07  0 0 0 0 .02  2.6 0 0 0 -.95"/></filter><filter id="wdC" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".008 .03" numOctaves="3" seed="19"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .32  0 0 0 0 .15  1.8 0 0 0 -.75"/></filter></defs>'+s+tiles}
+/* ---------- constellation particles over the centre ---------- */
+function constellation(c){const {S,L}=tarStars(c),f=n=>(+n).toFixed(2),R=bkRand(c.id.length*97+c.i+3);
+ return '<svg class="cons'+(O.rev?' rev':'')+'" viewBox="-14 -14 28 28"><defs><radialGradient id="stH"><stop offset="0" stop-color="#fff0c8" stop-opacity=".75"/><stop offset=".35" stop-color="#ffd27a" stop-opacity=".28"/><stop offset="1" stop-color="#ffb84a" stop-opacity="0"/></radialGradient><radialGradient id="stG"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff2cc"/><stop offset="1" stop-color="#ffd890" stop-opacity="0"/></radialGradient></defs><g class="cl">'+L.map(([a,b],k)=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(2,Math.round(d/.55));let g='';for(let q=1;q<n;q++){const t=q/n,j=(R()-.5)*.18;g+='<circle class="lp" cx="'+f(a[0]+(b[0]-a[0])*t+j)+'" cy="'+f(a[1]+(b[1]-a[1])*t+j)+'" r="'+f(.1+R()*.11)+'" style="animation-delay:'+(1+k*.05+t*.25).toFixed(2)+'s,'+(2+R()*2).toFixed(2)+'s"/>'}
+  const px=-(b[1]-a[1])/d,py=(b[0]-a[0])/d,SH=['#fffaf0','#ffe8b0','#ffd27a','#f0b860','#fff2d0','#e8c48a'];for(let q=0;q<n*2;q++){const t=(q+.5)/(n*2),o=(R()-.5)*.55;g+='<circle class="lp2" cx="'+f(a[0]+(b[0]-a[0])*t+px*o)+'" cy="'+f(a[1]+(b[1]-a[1])*t+py*o)+'" r="'+f(.035+R()*.06)+'" fill="'+SH[Math.floor(R()*SH.length)]+'" style="animation-delay:'+(1.1+k*.05+t*.25).toFixed(2)+'s,'+(R()*3).toFixed(2)+'s;animation-duration:.6s,'+(.8+R()*1.8).toFixed(2)+'s"/>'}return g}).join('')+'</g>'
+  +S.map((p,k)=>{const ang=R()*Math.PI*2,d=10+R()*8,m=p[2]>=1?.78:.48,x=p[0],y=p[1],L=m*(p[2]>=1?4.2:2.6),w=m*.16,sp=(a)=>'<path d="M'+f(-L)+' 0L0 '+f(-w)+'L'+f(L)+' 0L0 '+f(w)+'Z" transform="rotate('+a+')"/>';
+  return '<g class="st" transform="translate('+f(x)+' '+f(y)+')"><g class="stin" style="--fx:'+f(Math.cos(ang)*d)+'px;--fy:'+f(Math.sin(ang)*d)+'px;animation-delay:'+(k*.035).toFixed(2)+'s"><circle class="sh" r="'+f(m*2.6)+'"/><g class="spk" style="animation-delay:'+(1.2+R()*2).toFixed(2)+'s;animation-duration:'+(2.6+R()*2).toFixed(2)+'s">'+sp(0)+sp(90)+'<g class="spk2">'+sp(45)+sp(135)+'</g></g><circle class="sg" r="'+f(m*1.05)+'"/><circle class="sc" r="'+f(m*.5)+'"/></g></g>'}).join('')
+  +Array.from({length:26},(_,k)=>{const a=R()*Math.PI*2,r=R()*12;return '<circle class="dust" cx="'+f(Math.cos(a)*r)+'" cy="'+f(Math.sin(a)*r)+'" r=".18" style="animation-delay:'+(R()*1.4).toFixed(2)+'s"/>'}).join('')+'</svg>'}
+/* a round knob with curved cuts out of its edge, in black-speckled bronze */
+function knob(r,n,id){const P=(rr,a)=>(Math.cos(a)*rr).toFixed(2)+' '+(Math.sin(a)*rr).toFixed(2);let d='';const w=Math.PI/n,c=r*.24;
+ for(let k=0;k<n;k++){const a=k/n*Math.PI*2-Math.PI/2;d+=(k?'L':'M')+P(r,a-w+c/r)+'A'+r+' '+r+' 0 0 1 '+P(r,a-c/r)+'A'+c+' '+c+' 0 0 0 '+P(r,a+c/r)}d+='A'+r+' '+r+' 0 0 1 '+P(r,-Math.PI/2-w+c/r)+'Z';
+ const s=r+5;return '<svg viewBox="'+(-s)+' '+(-s)+' '+2*s+' '+(2*s+(id==='cw'?10:0))+'">'
+  +(id==='cw'?'<rect x="-6" y="'+(r-3)+'" width="12" height="'+(16)+'" fill="url(#kStem)" stroke="#0e0703" stroke-width=".6"/>'+[2,6,10].map(y=>'<path d="M-6 '+(r-3+y)+'H6" stroke="#0e0703" stroke-width=".6" opacity=".7"/>').join(''):'')
+  +'<path d="'+d+'" fill="#0a0502" transform="translate(1 1.6)" opacity=".7"/><g class="kn" id="'+id+'"><path d="'+d+'" fill="url(#bronzeD)" stroke="#0e0703" stroke-width=".7"/><path d="'+d+'" filter="url(#speck)" clip-path="none" opacity=".9"/>'
+  +'<circle r="'+(r*.72).toFixed(1)+'" fill="none" stroke="#0e0703" stroke-width=".8"/><circle r="'+(r*.72-.8).toFixed(1)+'" fill="none" stroke="#c48a52" stroke-opacity=".35" stroke-width=".5"/>'
+  +Array.from({length:n},(_,k)=>'<circle r="'+(r*.06+.4).toFixed(2)+'" cy="'+(-r*.58).toFixed(1)+'" fill="url(#bead)" transform="rotate('+(k*360/n+180/n)+')"/>').join('')
+  +'<circle r="'+(r*.3).toFixed(1)+'" fill="url(#mGold)" stroke="#2a1a08" stroke-width=".6"/><circle r="'+(r*.12).toFixed(1)+'" fill="#8a1424"/></g><circle r="'+r+'" fill="url(#bshine)" pointer-events="none" opacity=".8"/>'
+  +'<defs><linearGradient id="kStem" x1="0" x2="1"><stop offset="0" stop-color="#2a160a"/><stop offset=".45" stop-color="#9a6a3c"/><stop offset="1" stop-color="#2a160a"/></linearGradient></defs></svg>'}
+/* a crown seen from the side: a fluted bronze barrel on its stem */
+function sideCrown(){const H=60,W=20,fl=Array.from({length:16},(_,k)=>'<rect x="0" y="'+(k*6-12)+'" width="'+W+'" height="3.4" fill="url(#cAf)"/><rect x="0" y="'+(k*6-8.2)+'" width="'+W+'" height=".9" fill="#ffe2b0" opacity=".4"/>').join('');
+ return '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><defs><linearGradient id="cAb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a170a"/><stop offset=".22" stop-color="#e0ac74"/><stop offset=".4" stop-color="#a87444"/><stop offset=".75" stop-color="#5a361a"/><stop offset="1" stop-color="#1e1007"/></linearGradient><linearGradient id="cAf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140a04" stop-opacity=".15"/><stop offset=".5" stop-color="#140a04" stop-opacity=".85"/><stop offset="1" stop-color="#140a04" stop-opacity=".15"/></linearGradient><clipPath id="cAc"><rect width="'+W+'" height="'+H+'" rx="5"/></clipPath></defs>'
+  +'<rect width="'+W+'" height="'+H+'" rx="5" fill="url(#cAb)"/><g clip-path="url(#cAc)"><g class="flutes">'+fl+'</g><rect width="'+W+'" height="'+H+'" filter="url(#speck)" opacity=".5"/><rect x="'+(W-4)+'" width="4" height="'+H+'" fill="#000" opacity=".3"/><rect width="5" height="'+H+'" fill="#000" opacity=".35"/></g><rect width="'+W+'" height="'+H+'" rx="5" fill="none" stroke="#140a04" stroke-width=".7"/></svg>'}
+/* ---------- drawing ---------- */
+function draw(){const c=O.aligned;
+ const showC=c&&Date.now()-(O.glowAt||0)>1300;$('stage').innerHTML='<div class="face'+(O.rev?' rev':'')+(c?' glow':'')+((O.glowAt&&Date.now()-O.glowAt<1600)?' glowin':'')+'" id="face">'+flatSVG()+'<div class="consw'+(showC?' tap':'')+'" id="consw" role="button" aria-label="Place the card">'+(showC?constellation(c):'')+'</div></div><svg class="hint" id="hint" viewBox="0 0 536 472" preserveAspectRatio="none" aria-hidden="true"><path d="M424 470H513V306" fill="none" stroke="#e6c26e" stroke-width="1.6" stroke-linejoin="round"/><path d="M507 316L513 302L519 316" fill="none" stroke="#e6c26e" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="424" cy="470" r="2" fill="#e6c26e"/></svg>'
+  ;
+ drawCap();
+ $('slots').innerHTML=O.slots.every(s=>!s)?'':POS.map((p,i)=>{const s=O.slots[i];return '<div class="slot'+(s?' full':'')+(!s&&i===O.slots.indexOf(null)?' next':'')+'" data-slot="'+i+'"><div class="frame">'+(s?'<svg viewBox="-17 -17 34 34" class="seal'+(s[1]?' rv':'')+'">'+cardSym(TARM[s[0]])+'</svg><button class="x" data-x="'+i+'" aria-label="Remove">✕</button>':'<span class="emp">'+RN[i+1]+'</span>')+'</div>'+(s?'<div class="cn">'+tE(TARM[s[0]].n)+(s[1]?' <i>reversed</i>':'')+'</div>':'')+'<div class="pn">'+p+'</div></div>'}).join('');
+ hints();drawInfo();wire();sendH()}
+function drawCap(){const c=O.aligned,x=R1[O.idx[0]],rk=v=>({P:'Page',Kn:'Knight',Q:'Queen',K:'King'})[v]||nmL(v);let cap='';
+ if(c)cap='<div class="lab"><span class="k2">'+rk(r2()[O.idx[1]])+'</span> · <span class="k1">'+FAMN[c.s]+'</span></div><h2>'+tE(c.n)+(O.rev?' <small>reversed</small>':'')+'</h2><p>'+tE(c.k)+'</p><p class="mean">'+tE(O.rev?c.r:c.u)+'</p><p class="cue">Press the crown to place it'+(EMB&&!EX.full?' in '+tE(EX.next):'')+'</p>';
+ else cap='<div class="lab"><span class="k'+(O.a+1)+'">'+['Turn the crown: the family','Now the number'][O.a]+'</span></div><h2 class="dim">'+(O.a>=1?FAMN[x.f]:'The Oracle')+'</h2><p>'+(O.a===0?'Turn to a family, then press the crown.':'Turn to the number, then press the crown.')+' <span class="rv" id="revst">'+(O.rev?'Reversed':'Upright')+'</span></p>';
+ const el=$('cap');if(el)el.innerHTML=cap;sendH()}
+function hints(){return;const x=R1[O.idx[0]],sel=r=>'.rg.r'+r+' .it';
+ if(O.a===1&&x.t==='maj'){const n=document.querySelector(sel(1)+'[data-i="'+x.i+'"]');if(n)n.classList.add('hintx')}
+ if(O.a===2&&O.miss>0&&!O.aligned){const c=cardNow();if(c)document.querySelectorAll(sel(2)).forEach(n=>{if(R3[+n.dataset.i]===elOf(c))n.classList.add('hintx')})}}
+function tarConstSeal(c,rev){const {S,L}=tarStars(c),f=n=>(+n).toFixed(2);return '<circle r="13.5" class="sr0"/><g'+(rev?' transform="rotate(180)"':'')+'><g class="scl">'+L.map(([a,b])=>'<path d="M'+f(a[0])+' '+f(a[1])+'L'+f(b[0])+' '+f(b[1])+'"/>').join('')+'</g>'+S.map(p=>'<circle cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="'+f(p[2]*.5)+'" class="sst"/>').join('')+'</g>'}
+/* information, sorted: one card at a time by tabs, then the Threads */
+function drawInfo(){const placed=O.slots.map((s,i)=>s?[i,s]:null).filter(Boolean);if(!placed.length){$('info').innerHTML='';return}
+ if(O.sel==null||!O.slots[O.sel])O.sel=placed[placed.length-1][0];
+ const [i,s]=[O.sel,O.slots[O.sel]],c=TARM[s[0]],m=tarMeaning(c,s[1]);
+ $('info').innerHTML='<div class="tabs">'+placed.map(([k,x])=>'<button data-sel="'+k+'" class="'+(k===O.sel?'on':'')+'"><b>'+POS[k]+'</b><span>'+tE(TARM[x[0]].n)+'</span></button>').join('')+(placed.length>1?'<button data-sel="t" class="'+(O.sel==='t'?'on':'')+'"><b>Together</b><span>The Threads</span></button>':'')+'</div>'
+  +(O.sel==='t'?'<section class="sec"><div class="lab">The unfolding reading</div><h3>The Threads</h3><p class="rod">Rodger’s collective reading of all '+placed.length+' cards appears here, rewritten each time the reading changes.</p></section>'
+  :'<section class="sec"><div class="lab">'+POS[i]+' · '+(s[1]?'Reversed':'Upright')+' · <span class="k3">'+elOf(c)+'</span></div><h3>'+tE(c.n)+'</h3><div class="kw">'+c.k.split(' · ').map(k=>'<span>'+tE(k)+'</span>').join('')+'</div>'
+   +'<h4>The Meaning</h4><dl><dt>Represents</dt><dd>'+tE(m.what)+'</dd><dt>Imagery</dt><dd>'+tE(m.sym)+'</dd><dt>In the deck</dt><dd>'+tE(m.sig)+'</dd>'+(m.orient?'<dt>Reversed</dt><dd>'+tE(m.orient)+'</dd>':'')+'</dl>'
+   +'<h4>The Interpretation</h4><p class="rod">Rodger’s reading of '+tE(c.n)+' in the '+POS[i].toLowerCase()+' position, for your intention, appears here.</p></section>')}
+/* ---------- turning ---------- */
+function wire(){const face=$('face'),cr=face.querySelector('#hT'),pb=face.querySelector('#hP');let st=null;
+ const ang=e=>{const b=face.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*536-268,y=(e.clientY-b.top)/b.height*472-236;return Math.hypot(x,y)};
+ face.onclick=e=>{if(e.target.closest('#consw.tap')){place();return}if(e.target.closest('.fan,.fanhit'))return;const d=ang(e),hit=d>=150&&d<=187?0:d>=124&&d<150?1:-1;if(hit<0)return;if(hit<O.a||O.aligned)reopen(hit)};
+ pb.onclick=e=>{e.stopPropagation();poke();reverse()};
+ /* turning the crown moves the active hand; pressing it confirms and engages the next */
+ cr.onpointerdown=e=>{poke();if(O.aligned){wire.al=1;return}const ring=O.a,n=rings()[ring],h=face.querySelector('.hands .h'+(ring+1));if(!h)return;
+  const i0=O.cur&&O.cur.ring===ring?O.cur.idx:O.idx[ring];st={ring,n,h,y0:e.clientY,base:i0*360/n,rot:0,moved:false,last:i0,v:0,t:performance.now(),k:face.querySelector('#crT .fw')};h.style.transition='none';cr.setPointerCapture(e.pointerId);cr.classList.add('held')};
+ cr.onpointermove=e=>{if(!st)return;const dy=e.clientY-st.y0;st.y0=e.clientY;const da=-dy*.7,now=performance.now();st.v=da/Math.max(8,now-st.t);st.t=now;st.rot+=da;if(Math.abs(st.rot)>2)st.moved=true;const deg=st.base+st.rot;st.h.style.transform='rotate('+deg+'deg)';st.k.style.transform='translateY('+((-st.rot*.9)%4)+'px)';const idx=((Math.round(deg/(360/st.n))%st.n)+st.n)%st.n;if(idx!==st.last){st.last=idx;tick();mark(st.ring,idx)}};
+ cr.onpointerup=cr.onpointercancel=e=>{if(wire.al){wire.al=0;if(e.type==='pointerup')place();return}if(!st)return;const s=st;st=null;cr.classList.remove('held');
+  if(!s.moved){if(e.type==='pointerup'){tick();settle(s.ring,s.last)}return}
+  let deg=s.base+s.rot,v=s.v*16,kr=s.rot*3;const coast=()=>{if(Math.abs(v)>.4){deg+=v;kr+=v*3;v*=.93;s.h.style.transform='rotate('+deg+'deg)';s.k.style.transform='translateY('+((-kr*.3)%4)+'px)';const idx=((Math.round(deg/(360/s.n))%s.n)+s.n)%s.n;if(idx!==s.last){s.last=idx;tick();mark(s.ring,idx)}requestAnimationFrame(coast)}
+   else{const to=s.last*360/s.n;let a=deg;while(a-to>180)a-=360;while(to-a>180)a+=360;s.h.style.transform='rotate('+a+'deg)';void s.h.getBoundingClientRect();s.h.style.transition='transform .45s cubic-bezier(.3,.9,.3,1.15)';s.h.style.transform='rotate('+to+'deg)';O.cur={ring:s.ring,idx:s.last};mark(s.ring,s.last)}};coast()}}
+/* the cell under the active hand glows softly until the crown is pressed */
+function mark(ring,idx){const f=$('face');if(!f)return;f.querySelectorAll('.it.pend').forEach(n=>n.classList.remove('pend'));const it=f.querySelector('.rg.r'+ring+' .it[data-i="'+idx+'"]');if(it)it.classList.add('pend');O.cur={ring,idx};if(ring===0)capPreview()}
+function capPreview(){const h=document.querySelector('#cap h2');if(h&&!O.aligned&&O.a===0&&O.cur)h.textContent=FAMN[R1[O.cur.idx].f]}
+/* the pusher: the constellation turns over, upright or reversed */
+function reverse(){const f=$('face');if(f&&f.classList.contains('turning'))return;tick();const p0=document.querySelector('#psh .pbtn');if(p0){p0.classList.remove('press');void p0.getBoundingClientRect();p0.classList.add('press')}
+ if(f){f.classList.add('turning');setTimeout(()=>{O.rev=!O.rev;const was=document.querySelector('#consw .cons');draw();const g=$('face');g.classList.add('turning','turn2');const c=document.querySelector('#consw .cons');if(c&&was){c.classList.toggle('rev',!O.rev);void c.getBoundingClientRect();c.classList.toggle('rev',O.rev)}setTimeout(()=>g.classList.remove('turning','turn2'),520)},420)}
+ return;const p=document.querySelector('#psh .pbtn');if(p){p.classList.remove('press');void p.getBoundingClientRect();p.classList.add('press')}
+ const c=document.querySelector('#consw .cons');if(c)c.classList.toggle('rev',O.rev);if(O.aligned)drawCap();else{const m=$('revst');if(m)m.textContent=O.rev?'Reversed':'Upright'}}
+/* a gold arrow down the side after five quiet seconds */
+let IDLE=Date.now();function poke(){IDLE=Date.now();const h=$('hint');if(h)h.classList.remove('on')}
+setInterval(()=>{const h=$('hint');if(h&&!O.aligned&&!wire.pend&&Date.now()-IDLE>5000)h.classList.add('on')},500);
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#hT'))poke()},true);
+/* the hands sway a little when the phone moves (a damped spring on the tilt) */
+const WB={x:0,v:0,t:0,on:false};function wobStart(){if(WB.on)return;WB.on=true;const go=()=>addEventListener('deviceorientation',e=>{if(e.gamma!=null)WB.t=Math.max(-24,Math.min(24,e.gamma))*.22});
+ try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted')go()}).catch(()=>{});else go()}catch(e){}
+ let last=performance.now();const step=n=>{const dt=Math.min(.05,(n-last)/1000);last=n;WB.v+=((WB.t-WB.x)*38-WB.v*3.2)*dt;WB.x+=WB.v*dt;const f=$('face');if(f)f.style.setProperty('--w',WB.x.toFixed(2)+'deg');requestAnimationFrame(step)};requestAnimationFrame(step)}
+document.addEventListener('pointerdown',wobStart,{once:true,capture:true});
+let AC=null;function tick(){try{navigator.vibrate&&navigator.vibrate(4)}catch(e){}try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=2400;g.gain.setValueAtTime(.025,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.03);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.035)}catch(e){}}
+function settle(ring,idx){poke();O.cur=null;O.idx[ring]=idx;O.lit[ring]=true;O.aligned=null;
+ if(ring===0){O.idx[1]=0;O.lit[1]=false;O.a=1}else{const c=cardNow();if(c)O.aligned=c}
+ if(O.aligned)O.glowAt=Date.now();draw();{const it=document.querySelector('.rg.r'+ring+' .it[data-i="'+idx+'"]');if(it)it.classList.add('flash')}
+ if(O.aligned){const al=O.aligned;setTimeout(()=>{if(O.aligned===al){const w=$('consw');if(w&&!w.innerHTML){w.innerHTML=constellation(al);w.classList.add('tap')}}},1300);try{navigator.vibrate&&navigator.vibrate([20,40,30])}catch(e){}}}
+function reopen(ring){O.a=ring;O.cur=null;for(let r=ring;r<3;r++)O.lit[r]=false;O.aligned=null;draw()}
+function flip(){const f=$('face');f.classList.add('flipping');setTimeout(()=>{O.rev=!O.rev;draw();const g=$('face');g.classList.add('flipped')},450)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='choose'){place();return}
+ if(b.dataset.x!=null){O.slots[+b.dataset.x]=null;draw();return}
+ if(b.dataset.sel!=null){O.sel=b.dataset.sel==='t'?'t':+b.dataset.sel;drawInfo();return}
+});
+function place(){if(!O.aligned)return;
+ if(EMB){if(EX.full){alertMsg('The spread is full. Remove a card with ✕ to make room.');return}if(EX.used.includes(O.aligned.id)){alertMsg('That card is already on the table.');return}
+  const src=document.querySelector('#consw .cons'),r=src?src.getBoundingClientRect():null;toApp({t:'place',id:O.aligned.id,rev:O.rev,r:r?{x:r.left,y:r.top,w:r.width,h:r.height}:null,html:src?src.outerHTML:''});
+  if(src)src.style.visibility='hidden';setTimeout(()=>{O.a=0;O.lit=[false,false,false];O.aligned=null;O.miss=0;O.glowAt=0;O.rev=false;draw()},250);return}const k=O.slots.indexOf(null);if(k<0){alertMsg('All three placements are filled. Remove one with ✕.');return}
+ const src=document.querySelector('#consw .cons'),r0=src?src.getBoundingClientRect():null,ghost=src?src.cloneNode(true):null;
+ O.slots[k]=[O.aligned.id,O.rev];O.sel=k;O.a=0;O.lit=[false,false,false];O.aligned=null;O.miss=0;O.glowAt=0;draw();
+ const slot=document.querySelector('.slot[data-slot="'+k+'"]'),fr=slot&&slot.querySelector('.frame');if(!fr||!ghost){slot&&slot.classList.add('land');return}
+ const seal=fr.querySelector('.seal');if(seal)seal.style.opacity='0';const r1=fr.getBoundingClientRect(),sx=scrollX,sy=scrollY;
+ ghost.classList.add('ghost');ghost.style.cssText='position:absolute;left:'+(r0.left+sx)+'px;top:'+(r0.top+sy)+'px;width:'+r0.width+'px;height:'+r0.height+'px;z-index:50;pointer-events:none;overflow:visible';document.body.appendChild(ghost);
+ const tw=r1.width*1.05,dx=(r1.left+sx+r1.width/2)-(r0.left+sx+r0.width/2),dy=(r1.top+sy+r1.height/2)-(r0.top+sy+r0.height/2),sc=tw/r0.width;
+ const a=ghost.animate([{transform:'none',opacity:1},{transform:'translate('+dx*.5+'px,'+(dy*.5-40)+'px) scale('+((1+sc)/2)+')',opacity:1,offset:.55},{transform:'translate('+dx+'px,'+dy+'px) scale('+sc+')',opacity:.9}],{duration:1100,easing:'cubic-bezier(.45,0,.2,1)',fill:'forwards'});
+ const ty=r1.top+sy-innerHeight*.45;if(ty>scrollY)window.scrollTo({top:ty,behavior:'smooth'});
+ a.onfinish=()=>{ghost.animate([{opacity:.9,transform:'translate('+dx+'px,'+dy+'px) scale('+sc+')'},{opacity:0,transform:'translate('+dx+'px,'+dy+'px) scale('+(sc*1.35)+')'}],{duration:600,easing:'ease-out',fill:'forwards'}).onfinish=()=>ghost.remove();if(seal){seal.style.transform='scale(.6)';seal.style.transition='opacity .6s ease-out .1s,transform .7s cubic-bezier(.2,.9,.3,1.3) .1s';requestAnimationFrame(()=>{seal.style.opacity='1';seal.style.transform='none'})}slot.classList.add('landed')}}
+function alertMsg(t){const m=$('msg');m.textContent=t;m.classList.add('on');clearTimeout(alertMsg.t);alertMsg.t=setTimeout(()=>m.classList.remove('on'),2600)}
+draw();
+</script></body></html>
