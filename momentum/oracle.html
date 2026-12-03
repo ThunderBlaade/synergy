@@ -350,6 +350,8 @@ html.emb #cap h2{font-size:15px;text-shadow:0 0 6px rgba(255,215,130,.75),0 0 14
 .rvg{right:1.2%;top:50%;bottom:auto;width:6.5%;border-radius:50%;transform:translateY(-50%);color:#2b2f38;
  background:radial-gradient(circle at 35% 30%,#ffffff 0%,#dfe2e8 30%,#9aa0aa 70%,#5d626c 100%);box-shadow:0 1px 3px rgba(0,0,0,.6),inset 0 1px 1px #fff,inset 0 -1px 2px rgba(0,0,0,.35),0 0 0 1px #2a2c31}
 .rvg.on{color:#f4f6fa;background:radial-gradient(circle at 35% 30%,#b9bec7 0%,#6c727d 60%,#3a3e46 100%)}
+.gsig .gsl{opacity:.82;mix-blend-mode:screen;filter:drop-shadow(0 0 2px #fff4d0) drop-shadow(0 0 6px #ffd77a) drop-shadow(0 0 12px rgba(232,180,80,.6))}
+.rvg{right:-.6%;width:6%;box-shadow:inset 0 1px 1px #fff,inset 0 -1px 2px rgba(0,0,0,.4),0 0 0 2px #1c1206,0 0 0 3.5px rgba(160,120,50,.55),inset 0 0 0 1px rgba(0,0,0,.25)}
 </style></head><body>
 <div class="page"><div class="top"><a>‹ Arcana</a><span class="lab">Prototype</span></div>
 <div class="lab" style="text-align:center">Momentum</div><h1>The Oracle</h1>
@@ -741,7 +743,7 @@ function ringDrag(face){const DS={};const P=(cx,cy)=>{const b=face.getBoundingCl
  face.addEventListener('touchend',e=>{for(const t of e.changedTouches)end(t.identifier)});face.addEventListener('touchcancel',e=>{for(const t of e.changedTouches)delete DS[t.identifier]});
  face.addEventListener('mousedown',e=>{if(start('m',e.clientX,e.clientY)){const mm=ev=>move('m',ev.clientX,ev.clientY),mu=()=>{removeEventListener('mousemove',mm);removeEventListener('mouseup',mu);end('m')};addEventListener('mousemove',mm);addEventListener('mouseup',mu)}})}
 /* turning a ring again after a card has formed lets the card go */
-function upr(L,d){return;const t='rotate('+(-d).toFixed(2)+'deg)';(L._up||(L._up=L.querySelectorAll('.up > *'))).forEach(n=>n.style.transform=t)}
+function upr(L,d){const t='rotate('+(-d).toFixed(2)+'deg)';(L._up||(L._up=L.querySelectorAll('.up > *'))).forEach(n=>n.style.transform=t)}
 function unAlign(ring){if(!O.aligned&&!O.lit[ring])return;O.aligned=null;O.lit[ring]=false;const w=$('consw');if(w){w.innerHTML='';w.classList.remove('tap')}}
 /* a ring glides to bring the chosen symbol under the pointer; symbols stay upright as it turns */
 function turnTo(ring,idx,quiet){unAlign(ring);const f=$('face'),L=f&&f.querySelector('.orl'+ring);if(!L)return;const n=rings()[ring],st=360/n;
