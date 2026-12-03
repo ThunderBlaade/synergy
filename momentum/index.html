@@ -1180,6 +1180,14 @@ div.ar-still img{position:absolute;inset:0;width:100%;height:100%;object-fit:con
 .ttl2 small{color:rgba(243,230,196,.6);font-size:12px;line-height:1.4}
 .ttog p{margin:12px 0 2px;font-size:13px;line-height:1.55;color:rgba(243,230,196,.82)}
 </style>
+<style>/* 3 Dec 13:45 */
+.trest{inset:12%!important;width:76%!important;height:76%!important}
+.trest .tcl path{stroke:#fff0c4;stroke-opacity:.95;filter:drop-shadow(0 0 1px #ffe6a6) drop-shadow(0 0 3px #e8b850)}
+.trest .tcs circle{fill:#fffaf0;filter:drop-shadow(0 0 1.2px #fff) drop-shadow(0 0 3px #ffd88a)}
+.ttl{font:300 40px/1.05 "BkText",Georgia,serif!important;letter-spacing:.06em!important;color:#f0d6a0;text-shadow:0 0 18px rgba(230,190,110,.35)}
+.tintbox{padding:6px 14px 7px!important;margin:12px auto 14px!important}
+.ttl2 b i{font-size:inherit;font-style:italic}
+</style>
 </head><body><script>if(/^1$/.test('__LAB__'))document.write('<div id="labtag">LAB · TEST DATA</div>')</script>
 <div id="app">
 <header><span class="lab" style="color:var(--fg);letter-spacing:.42em">Momentum<button id="brain" aria-label="What R.O.D.G.E.R. is running on"><i id="bwifi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 15.9a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19.2" r="1.3" fill="currentColor" stroke="none"/></svg></i><i id="bgo"></i><i id="bgq"></i><i id="bpc"></i><i id="bsrc"></i></button><button id="hmem" aria-label="Memory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button><button id="hfid" aria-label="Use Face ID"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9.5v1M15 9.5v1M12 9.5v3.5h-1M9.5 15.5a3.5 3.5 0 0 0 5 0"/></svg></button><i id="sync"></i></span><span class="lab" id="hdate"></span><button id="qabtn" aria-label="Quick Access" onclick="qaOpen()"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg></button></header>
@@ -2057,7 +2065,7 @@ function tarDraw(){const el=$('tar'),d=tarLoad(),y=el.scrollTop;let h='';
   const slot=(p,i)=>{const c=d.c[i],sel=c&&TS.rd===i;return '<div class="tslot'+(TS.fresh===i?' tnew':'')+(!c&&i===nx?' tnext':'')+(sel?' tsel':'')+'" style="grid-area:s'+i+'"><div class="tcw"><button class="tcard tsymc'+(c?' on':'')+'" data-slot="'+i+'" aria-label="'+tE(p)+(c?': '+tE(TARM[c[0]].n):' (empty)')+'">'+tarFrameSVG()+(c?tarRest(TARM[c[0]],c[1]):'<span class="temp">'+TAR_RN[i+1]+'</span>')+'</button>'+(c?'<button class="tx2" data-rm="'+i+'" aria-label="Remove '+tE(TARM[c[0]].n)+'">✕</button><button class="tturn" data-turn="'+i+'" aria-label="Turn upright or reversed">↻</button>':'')+'</div>'+(c?'':'<div class="tpl">'+tE(p)+'</div>')+'</div>'};
   const k=TAR_SPO.indexOf(d.sp),mini='<div class="tspmini" style="grid-template-areas:'+S.g.map(r=>"'"+r+"'").join(' ')+'">'+S.pos.map((p,i)=>'<i style="grid-area:s'+i+'"></i>').join('')+'</div>';
   h='<div id="tarA"><div class="tlab c tmom">Momentum</div><h1 class="ttl">The Oracle</h1>'
-   +'<label class="tintbox"><span>Your intention</span><input id="tint" value="'+tE(d.int)+'" placeholder="What would you like to understand?" autocomplete="off" enterkeyhint="done"></label>'
+   +'<label class="tintbox"><span>What’s on your mind?</span><input id="tint" value="'+tE(d.int)+'" placeholder="Type it here…" autocomplete="off" enterkeyhint="done"></label>'
    +'<div class="tspnav"><button data-spn="-1" aria-label="Previous spread"'+(k<=0?' disabled':'')+'>‹</button><button class="tspname" data-a="spinfo" aria-expanded="'+!!TS.spi+'">'+tE(S.n)+'<small>'+S.pos.length+' card'+(S.pos.length>1?'s':'')+'</small></button><button data-spn="1" aria-label="Next spread"'+(k>=TAR_SPO.length-1?' disabled':'')+'>›</button></div>'
    +(TS.spi?'<div class="tbub tspbub" role="note">'+mini+'<p>'+tE(S.d)+'</p></div>':'')
    +'</div><div id="torw"></div><div id="tarB"><div class="tgrid" style="--cw:'+S.w+'px;grid-template-columns:repeat('+S.g[0].split(' ').length+',var(--cw));grid-template-areas:'+S.g.map(r=>"'"+r+"'").join(' ')+'">'+S.pos.map(slot).join('')+'</div>';
@@ -3920,7 +3928,7 @@ async function poll(){if(!hasPC())return setTimeout(poll,20000);try{const j=awai
 setTimeout(poll,4000);
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.)/.test(location.hostname)))navigator.serviceWorker.register(STATIC?'./sw.js':'/sw.js').catch(()=>{});
 // stay up to date: when a newer Momentum is published, switch to it by itself at a quiet moment (never mid-call or mid-typing)
-const BUILD='20261203132848';let UPD=false;
+const BUILD='20261203134202';let UPD=false;
 async function updCheck(){if(!STATIC||BUILD.startsWith('__')||!navigator.onLine)return;try{const t=await (await fetch('sw.js?'+Date.now(),{cache:'no-store'})).text();const m=t.match(/momentum-(\d+)/);if(m&&m[1]!==BUILD)UPD=true}catch(e){}updApply()}
 function updApply(){if(!UPD)return;const busy=(typeof LV!=='undefined'&&LV.on)||talking||($('ask')&&$('ask').value)||document.querySelector('.sheet.on')||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName));
  if(busy){setTimeout(updApply,15000);return}UPD=false;try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})}catch(e){}setTimeout(()=>location.reload(),400)}
@@ -5823,7 +5831,7 @@ document.querySelector('nav')&&document.querySelector('nav').addEventListener('c
 
 <script>/* speed: looping decorations pause while off screen */
 (()=>{if(!('IntersectionObserver' in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>e.target.toggleAttribute('data-off',!e.isIntersecting)));const seen=new WeakSet();
- const scan=()=>document.querySelectorAll('.ar-frame,.bktws').forEach(n=>{if(!seen.has(n)){seen.add(n);io.observe(n)}});
+ const scan=()=>document.querySelectorAll('.bktws').forEach(n=>{if(!seen.has(n)){seen.add(n);io.observe(n)}});
  new MutationObserver(()=>{clearTimeout(scan.t);scan.t=setTimeout(scan,120)}).observe(document.documentElement,{childList:true,subtree:true});scan()})();
 </script>
 </body></html>
