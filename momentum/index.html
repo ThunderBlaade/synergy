@@ -1218,6 +1218,19 @@ div.ar-still img{position:absolute;inset:0;width:100%;height:100%;object-fit:con
 .tbsym{color:#e9c77a}.tbsym svg{width:30px;height:30px}
 .tor-frame{opacity:0;transition:opacity .3s ease}.tor-frame.ok{opacity:1}
 </style>
+<style>/* reading boxes */
+.tib{margin:12px 0;border-radius:16px;border:1px solid rgba(226,196,132,.2);background:rgba(20,12,30,.5);overflow:hidden}
+.tibh{display:grid;grid-template-columns:1fr auto;width:100%;text-align:left;padding:12px 16px;background:none;border:0;color:inherit}
+.tibh .tlab{grid-column:1}.tibh b{grid-column:1;font:300 17px var(--serif);color:#f3e6c4}.tibh b i{font-size:inherit}
+.tibh em{grid-row:1/3;grid-column:2;align-self:center;font:300 20px var(--sans);color:rgba(226,196,132,.7);font-style:normal}
+.tibb{padding:0 16px 14px}
+.tfacts{display:flex;gap:8px;margin:2px 0 10px}.tfacts span{flex:1;padding:7px 8px;border-radius:10px;background:rgba(255,240,210,.05);font:400 13px var(--serif);color:#f3e6c4;text-align:center}
+.tfacts small{display:block;font:500 8px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:rgba(226,196,132,.65);margin-bottom:2px}
+.tkw{font-size:12px;color:rgba(243,230,196,.6);margin:0 0 6px}
+.tib .ttog{margin:0 0 10px;padding:0;border:0;background:none}
+#tref{background:rgba(255,240,210,.035)!important;border:1px solid rgba(226,196,132,.22);border-radius:14px;padding:10px 12px!important;line-height:1.5!important}
+.tkeep{font:300 11px var(--sans)!important;letter-spacing:.16em!important;padding:8px 16px!important}
+</style>
 </head><body><script>if(/^1$/.test('__LAB__'))document.write('<div id="labtag">LAB · TEST DATA</div>')</script>
 <div id="app">
 <header><span class="lab" style="color:var(--fg);letter-spacing:.42em">Momentum<button id="brain" aria-label="What R.O.D.G.E.R. is running on"><i id="bwifi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 15.9a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19.2" r="1.3" fill="currentColor" stroke="none"/></svg></i><i id="bgo"></i><i id="bgq"></i><i id="bpc"></i><i id="bsrc"></i></button><button id="hmem" aria-label="Memory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button><button id="hfid" aria-label="Use Face ID"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9.5v1M15 9.5v1M12 9.5v3.5h-1M9.5 15.5a3.5 3.5 0 0 0 5 0"/></svg></button><i id="sync"></i></span><span class="lab" id="hdate"></span><button id="qabtn" aria-label="Quick Access" onclick="qaOpen()"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg></button></header>
@@ -2095,16 +2108,12 @@ function tarDraw(){const el=$('tar'),d=tarLoad(),y=el.scrollTop;let h='';
   const slot=(p,i)=>{const c=d.c[i],sel=c&&TS.rd===i;return '<div class="tslot'+(TS.fresh===i?' tnew':'')+(!c&&i===nx?' tnext':'')+(sel?' tsel':'')+'" style="grid-area:s'+i+'"><div class="tcw"><button class="tcard tsymc'+(c?' on':'')+'" data-slot="'+i+'" aria-label="'+tE(p)+(c?': '+tE(TARM[c[0]].n):' (empty)')+'">'+tarFrameSVG()+(c?tarRest(TARM[c[0]],c[1]):'<span class="temp">'+TAR_RN[i+1]+'</span>')+'</button>'+(c?'<button class="tx2" data-rm="'+i+'" aria-label="Remove '+tE(TARM[c[0]].n)+'">✕</button><button class="tturn" data-turn="'+i+'" aria-label="Turn upright or reversed">↻</button>':'')+'</div>'+(c?'':'<div class="tpl">'+tE(p)+'</div>')+'</div>'};
   const k=TAR_SPO.indexOf(d.sp),mini='<div class="tspmini" style="grid-template-areas:'+S.g.map(r=>"'"+r+"'").join(' ')+'">'+S.pos.map((p,i)=>'<i style="grid-area:s'+i+'"></i>').join('')+'</div>';
   h='<div id="tarA"><div class="tlab c tmom">Momentum</div><h1 class="ttl">The Oracle</h1>'
-   +'<label class="tintbox"><span>What’s on your mind?</span><input id="tint" value="'+tE(d.int)+'" placeholder="Type it here…" autocomplete="off" enterkeyhint="done"></label>'
+   +'<label class="tintbox"><input id="tint" value="'+tE(d.int)+'" placeholder="What’s on your mind?…" autocomplete="off" enterkeyhint="done"></label>'
    +'<div class="tspnav"><button data-spn="-1" aria-label="Previous spread"'+(k<=0?' disabled':'')+'>‹</button><button class="tspname" data-a="spinfo" aria-expanded="'+!!TS.spi+'">'+tE(S.n)+'<small>'+S.pos.length+' card'+(S.pos.length>1?'s':'')+'</small></button><button data-spn="1" aria-label="Next spread"'+(k>=TAR_SPO.length-1?' disabled':'')+'>›</button></div>'
    +(TS.spi?'<div class="tbub tspbub" role="note">'+mini+'<p>'+tE(S.d)+'</p></div>':'')
    +'</div><div id="torw"></div><div id="tarB"><div class="tgrid" style="--cw:'+S.w+'px;grid-template-columns:repeat('+S.g[0].split(' ').length+',var(--cw));grid-template-areas:'+S.g.map(r=>"'"+r+"'").join(' ')+'">'+S.pos.map(slot).join('')+'</div>';
-  if(TS.rd!=null&&TS.rd!=='t'&&d.c[TS.rd]){const c=TARM[d.c[TS.rd][0]],rv=d.c[TS.rd][1];h+='<div class="tbub tcbub" role="note"><div class="tlab">'+tE(S.pos[TS.rd])+' · '+(rv?'Reversed':'Upright')+'</div><b>'+tE(c.n)+'</b><small>'+tE(c.k)+'</small><button data-a="readmore">Read the card ↓</button></div>'}
-  if(placed.length>=2)h+=tarTogether(d,S,placed);
-  if(placed.length>=2)h+='<button class="tthrb'+(TS.rd==='t'?' on':'')+'" data-rd="t">✦ The Threads</button>';
-  const AI=tarAI();placed.forEach(([p,i])=>{const c=TARM[d.c[i][0]],rv=d.c[i][1];h+='<section class="tdet'+(TS.fresh===i?' tnew':'')+(TS.rd===i?' on':'')+'" id="tdet'+i+'"><div class="tlab">'+tE(p)+' · '+(rv?'Reversed':'Upright')+'</div><div class="tdh"><span class="tmini"><svg class="trest tmsig" viewBox="-14 -14 28 28" aria-hidden="true">'+tarConst(c,{rev:rv})+'</svg></span><div><h3>'+tE(c.n)+'</h3><small>'+tE(c.k)+'</small></div></div><h4>The Meaning</h4>'+tarMeanHTML(c,rv)+'<h4>The Interpretation</h4><div class="tai" data-ai="'+i+'">'+tarAIhtml(AI,i)+'</div></section>'});
-  if(placed.length>=2)h+='<section class="tthr'+(TS.rd==='t'?' on':'')+'"><div class="tlab c">The unfolding reading</div><h3>The Threads</h3>'+(d.int?'<div class="tq">“'+tE(d.int)+'”</div>':'')+'<div class="tai" data-ai="t">'+tarAIhtml(AI,'t')+'</div><div class="tlab">'+placed.length+' of '+S.pos.length+' cards placed</div></section>';
-  if(placed.length)h+='<textarea id="tref" placeholder="Your reflection…" rows="3">'+tE(d.ref)+'</textarea><button class="tkeep" data-a="keep">Add to Record ›</button>';
+  h+=tarInfo(d,S,placed);
+  if(placed.length)h+='<textarea id="tref" placeholder="Your reflection…" rows="3">'+tE(d.ref)+'</textarea><button class="tkeep" data-a="keep">Add to Record</button>';
   h+='<button class="tclear" data-a="clear">Clear table</button></div>'}
  if(TS.tab==='deck'){if(TS.col){setTimeout(()=>tarFilter('tdgrid',TS.q),0);const L=TAR.filter(c=>(TS.col==='major'?c.s==='major':c.s===TS.col));
    h='<div class="tsub"><button data-a="cols">‹ Collection</button></div><h2 class="tcol">'+(TS.col==='major'?'Major Arcana':TAR_SUIT[TS.col][0])+'</h2><input id="tq" class="tsearch" value="'+tE(TS.q||'')+'" placeholder="Search '+(TS.col==='major'?'Major Arcana':TAR_SUIT[TS.col][0])+'…" autocomplete="off">'
@@ -2124,6 +2133,21 @@ function tarTogether(d,S,placed){const cs=placed.map(([p,i])=>({p,c:TARM[d.c[i][
  if(rev)notes.push(rev===cs.length?'Every card is reversed: energy is blocked or turned inward. Look at what is being held back.':(rev===1?'One card is reversed: one part of the story is':rev+' cards are reversed: some parts of the story are')+' stuck, delayed or internal.');
  const line=cs.map(x=>'<li><span>'+tE(x.p)+'</span><b>'+tE(x.c.n)+(x.rv?' <i>reversed</i>':'')+'</b><small>'+tE(x.c.k)+'</small></li>').join('');
  return '<section class="ttog"><div class="tlab c">The cards together</div>'+(d.int?'<div class="tq">“'+tE(d.int)+'”</div>':'')+'<ol class="ttl2">'+line+'</ol>'+(notes.length?'<p>'+notes.map(tE).join(' ')+'</p>':'')+(placed.length<S.pos.length?'<div class="tlab c">'+placed.length+' of '+S.pos.length+' cards placed</div>':'')+'</section>'}
+/* the reading, card by card: newest open on top; earlier cards and the Threads can be folded away */
+const TAR_EL=['Air','Air','Water','Earth','Fire','Earth','Air','Water','Fire','Earth','Fire','Air','Water','Water','Fire','Earth','Fire','Air','Water','Fire','Fire','Earth'];
+const TAR_YN_MAJ='YYMYYYYYYMYMMNYNNYNYYY';
+function tarFacts(c,rv){let el,yn;const n=+String(c.id).split('-')[1];
+ if(c.s==='major'){el=TAR_EL[n]||'Spirit';yn=TAR_YN_MAJ[n]}
+ else{el=TAR_SUIT[c.s][1];const r=n+1,T={wands:{5:'N',7:'M',10:'N'},cups:{5:'N',8:'N',4:'M',7:'M'},swords:{1:'Y',4:'M',6:'M'},pentacles:{5:'N',4:'M',7:'M'}}[c.s];yn=T[r]||(c.s==='swords'?'N':'Y')}
+ if(rv)yn=yn==='Y'?'M':yn==='M'?'N':'N';return {el,yn:{Y:'Yes',M:'Maybe',N:'No'}[yn]}}
+function tarInfo(d,S,placed){if(!placed.length)return '';TS.ib=TS.ib||{};const AI=tarAI(),order=placed.slice().sort((x,y)=>(d.t&&d.t[y[1]]||y[1])-(d.t&&d.t[x[1]]||x[1])),top=order[0][1];let h='';
+ order.forEach(([p,i])=>{const c=TARM[d.c[i][0]],rv=d.c[i][1],f=tarFacts(c,rv),open=i===top||TS.ib[i]||TS.rd===i;
+  h+='<section class="tib'+(open?' on':'')+(i===top?' ttop1':'')+'" id="tdet'+i+'"><button class="tibh" data-ib="'+i+'"'+(i===top?' disabled':'')+'><span class="tlab">'+tE(p)+'</span><b>'+tE(c.n)+(rv?' <i>reversed</i>':'')+'</b>'+(i===top?'':'<em>'+(open?'–':'+')+'</em>')+'</button>'
+   +(open?'<div class="tibb"><div class="tfacts"><span><small>Yes or no</small>'+f.yn+'</span><span><small>Element</small>'+f.el+'</span><span><small>In '+tE(S.n)+'</small>'+tE(p)+'</span></div>'
+   +'<p class="tkw">'+tE(c.k)+'</p>'+tarMeanHTML(c,rv)+'<h4>For you</h4><div class="tai" data-ai="'+i+'">'+tarAIhtml(AI,i)+'</div></div>':'')+'</section>'});
+ if(placed.length>=2){const open=TS.ib.t!==0;h+='<section class="tib tthrx'+(open?' on':'')+'"><button class="tibh" data-ib="t"><span class="tlab">'+placed.length+' of '+S.pos.length+' cards</span><b>The Threads</b><em>'+(open?'–':'+')+'</em></button>'
+  +(open?'<div class="tibb">'+tarTogether(d,S,placed).replace('<section class="ttog">','<div class="ttog">').replace(/<\/section>$/,'</div>')+'<div class="tai" data-ai="t">'+tarAIhtml(AI,'t')+'</div></div>':'')+'</section>'}
+ return h}
 function tarFrameSVG(){return tarFrameSVG.h||(tarFrameSVG.h='<svg class="tfrm" viewBox="0 0 50 80" preserveAspectRatio="none" aria-hidden="true"><rect x=".6" y=".6" width="48.8" height="78.8" rx="4"/><rect class="i" x="3.2" y="3.2" width="43.6" height="73.6" rx="2.4"/><g class="o"><path d="M3.2 11V3.2H11M39 3.2H46.8V11M46.8 69V76.8H39M11 76.8H3.2V69"/><path d="M25 5.6L26.6 7.4L25 9.2L23.4 7.4Z"/><path d="M25 70.8L26.6 72.6L25 74.4L23.4 72.6Z"/><path d="M14 7.4H21M29 7.4H36M14 72.6H21M29 72.6H36"/></g></svg>')}
 function tarRest(c,rev){return '<svg class="trest" viewBox="-14 -14 28 28" aria-hidden="true">'+tarConst(c,{rev})+'</svg>'}
 /* Stardust: the constellation dissolves into fine gold particles that stream down and re-form, exactly, in its place */
@@ -2159,7 +2183,7 @@ function tarOrSync(){const f=$('torf');if(!f||!f.contentWindow)return;const d=ta
 window.addEventListener('message',e=>{const m=e.data,f=$('torf');if(!m||!m.oracle||!f||e.source!==f.contentWindow)return;
  if(m.t==='h'){f.style.height=m.h+'px';tarOrSync();return}
  if(m.t==='place'){const d=tarLoad(),k=tarOrNext(),S=TAR_SP[d.sp];if(k<0||!TARM[m.id])return;const fr=f.getBoundingClientRect();
-  d.c[k]=[m.id,!!m.rev];TS.target=null;TS.rd=k;tarSave();buzz(10);TS.keep=1;tarDraw();
+  d.c[k]=[m.id,!!m.rev];d.t=d.t||{};d.t[k]=Date.now();TS.target=null;TS.rd=k;tarSave();buzz(10);TS.keep=1;tarDraw();
   const slot=document.querySelector('#tar .tslot [data-slot="'+k+'"]'),rest=slot&&slot.querySelector('.trest'),bx=slot&&slot.closest('.tslot');if(!rest||!m.r)return;
   bx.classList.add('tarriving');const tl=$('tar'),r0=rest.getBoundingClientRect();if(r0.bottom>innerHeight-40)tl.scrollTo({top:tl.scrollTop+r0.bottom-innerHeight*.62,behavior:'smooth'});
   setTimeout(()=>{const f2=f.getBoundingClientRect(),r1=rest.getBoundingClientRect(),src={x:f2.left+m.r.x,y:f2.top+m.r.y,w:m.r.w,h:m.r.h};
@@ -2175,6 +2199,7 @@ function tarClick(e){const b=e.target.closest('button');const sh=$('tarsh');if(e
  if(b.dataset.tab){TS.tab=b.dataset.tab;TS.col=null;TS.q='';return tarDraw()}
  if(b.dataset.sp){tarSetSp(b.dataset.sp);tarSheet();return}
  if(A==='shx')return tarSheet();
+ if(b.dataset.ib!=null){const k=b.dataset.ib==='t'?'t':+b.dataset.ib;TS.ib=TS.ib||{};TS.ib[k]=k==='t'?(TS.ib.t===0?1:0):!TS.ib[k];if(TS.rd===k&&!TS.ib[k])TS.rd=null;TS.keep=1;return tarDraw()}
  if(b.dataset.rd!=null){TS.rd=b.dataset.rd==='t'?(TS.rd==='t'?null:'t'):+b.dataset.rd;TS.keep=1;tarDraw();const t=document.querySelector('#tar .tthr.on');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return}
  if(b.dataset.slot!=null){const i=+b.dataset.slot;if(d.c[i]){TS.rd=TS.rd===i?null:i;TS.spi=0;TS.keep=1;return tarDraw()}const g=b.closest('.tslot');if(g){g.classList.remove('tnudge');void g.offsetWidth;g.classList.add('tnudge')}return}
  if(b.dataset.spn){const k=TAR_SPO.indexOf(d.sp)+(+b.dataset.spn);if(k<0||k>=TAR_SPO.length)return;TS.spi=1;clearTimeout(TS.spt);TS.spt=setTimeout(()=>{if(TS.spi){TS.spi=0;TS.keep=1;tarDraw()}},6500);tarSetSp(TAR_SPO[k]);return}
@@ -3958,7 +3983,7 @@ async function poll(){if(!hasPC())return setTimeout(poll,20000);try{const j=awai
 setTimeout(poll,4000);
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.)/.test(location.hostname)))navigator.serviceWorker.register(STATIC?'./sw.js':'/sw.js').catch(()=>{});
 // stay up to date: when a newer Momentum is published, switch to it by itself at a quiet moment (never mid-call or mid-typing)
-const BUILD='20261203161905';let UPD=false;
+const BUILD='20261203162713';let UPD=false;
 async function updCheck(){if(!STATIC||BUILD.startsWith('__')||!navigator.onLine)return;try{const t=await (await fetch('sw.js?'+Date.now(),{cache:'no-store'})).text();const m=t.match(/momentum-(\d+)/);if(m&&m[1]!==BUILD)UPD=true}catch(e){}updApply()}
 function updApply(){if(!UPD)return;const busy=(typeof LV!=='undefined'&&LV.on)||talking||($('ask')&&$('ask').value)||document.querySelector('.sheet.on')||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName));
  if(busy){setTimeout(updApply,15000);return}UPD=false;try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})}catch(e){}setTimeout(()=>location.reload(),400)}
