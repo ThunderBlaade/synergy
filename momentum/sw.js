@@ -1,5 +1,5 @@
 // Momentum on the web: opens offline, shows notifications. Bump VERSION when publishing.
-const VERSION='momentum-20261202233347',SHELL=['./','index.html','manifest.json','icon-192.png','icon-512.png','apple-touch-icon.png','arcana.html','three.module.min.js','oracle.html'];
+const VERSION='momentum-20261203125502',SHELL=['./','index.html','manifest.json','icon-192.png','icon-512.png','apple-touch-icon.png','oracle.html','arcana-still.webp'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(VERSION).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==VERSION&&x.startsWith('momentum-')).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin||!u.pathname.includes('/momentum/'))return;
