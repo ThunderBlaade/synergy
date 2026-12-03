@@ -374,6 +374,14 @@ html.emb #cap h2{min-height:1.3em;white-space:nowrap}
 .rvg{top:auto;bottom:3%}
 
 .gsig .gsl{filter:drop-shadow(0 0 2px #fff6d8) drop-shadow(0 0 7px #ffd77a) drop-shadow(0 0 16px rgba(240,190,90,.75))}
+/* glow, then fade: device, chosen symbols and the centre sigil */
+.face>.oimg.oglow{animation:oglow3 2.4s ease-in-out both}
+@keyframes oglow3{0%{opacity:0}35%{opacity:1}100%{opacity:.25}}
+.it.flash .en,.it.flash .crD,.it.flash text.cvD{animation:fl3 1.8s ease-in-out both}
+@keyframes fl3{0%{filter:drop-shadow(0 0 0 rgba(255,215,120,0))}30%{filter:drop-shadow(0 0 2px #fff4d0) drop-shadow(0 0 7px #ffc850) drop-shadow(0 0 12px rgba(255,190,70,.8))}100%{filter:drop-shadow(0 0 1.5px #fff2c0) drop-shadow(0 0 4px rgba(255,184,58,.6))}}
+.gsig .gsl{animation:gsl3 2.2s ease-in-out both}
+@keyframes gsl3{0%{opacity:0;filter:drop-shadow(0 0 0 rgba(255,215,120,0))}35%{opacity:1;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 10px #ffd77a) drop-shadow(0 0 22px rgba(255,200,100,.95))}100%{opacity:.85;filter:drop-shadow(0 0 2px #fff6d8) drop-shadow(0 0 7px #ffd77a) drop-shadow(0 0 16px rgba(240,190,90,.75))}}
+.gsig.still .gsl{animation:none}
 </style></head><body>
 <div class="page"><div class="top"><a>‹ Arcana</a><span class="lab">Prototype</span></div>
 <div class="lab" style="text-align:center">Momentum</div><h1>The Oracle</h1>
