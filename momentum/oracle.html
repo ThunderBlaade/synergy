@@ -382,6 +382,14 @@ html.emb #cap h2{min-height:1.3em;white-space:nowrap}
 .gsig .gsl{animation:gsl3 2.2s ease-in-out both}
 @keyframes gsl3{0%{opacity:0;filter:drop-shadow(0 0 0 rgba(255,215,120,0))}35%{opacity:1;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 10px #ffd77a) drop-shadow(0 0 22px rgba(255,200,100,.95))}100%{opacity:.85;filter:drop-shadow(0 0 2px #fff6d8) drop-shadow(0 0 7px #ffd77a) drop-shadow(0 0 16px rgba(240,190,90,.75))}}
 .gsig.still .gsl{animation:none}
+/* numbers: the same gold as the symbols */
+.it.lit text.cvD{fill:#c8860c!important;stroke:#c8860c;stroke-width:.3;filter:drop-shadow(0 0 1.5px #fff2c0) drop-shadow(0 0 6px #ffb83a)!important}
+/* the whole device: dark → glowing → dark, smoothly */
+.face>.oimg.oglow{animation:oglow4 3.2s cubic-bezier(.45,0,.55,1) both}
+@keyframes oglow4{0%{opacity:0}45%{opacity:1}100%{opacity:0}}
+/* the centre sigil made of light */
+.gsig .gsl *{stroke:#fffaf0!important;stroke-width:1.8px!important}
+.gsig .gsl{mix-blend-mode:screen;filter:blur(.2px) drop-shadow(0 0 2px #fff) drop-shadow(0 0 6px #ffe2a0) drop-shadow(0 0 14px #ffc860) drop-shadow(0 0 26px rgba(255,190,90,.7))}
 </style></head><body>
 <div class="page"><div class="top"><a>‹ Arcana</a><span class="lab">Prototype</span></div>
 <div class="lab" style="text-align:center">Momentum</div><h1>The Oracle</h1>
