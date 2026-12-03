@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html><html lang="en"><head><link rel="prefetch" href="oracle.html"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Momentum"><meta name="theme-color" content="#000000">
@@ -1195,6 +1195,18 @@ div.ar-still img{position:absolute;inset:0;width:100%;height:100%;object-fit:con
 @keyframes arglow2{0%,100%{opacity:.25;transform:scale(.92)}50%{opacity:1;transform:scale(1.06)}}
 
 </style>
+<style>/* 3 Dec 16:00 */
+.ttl{font:400 40px/1.1 "BkText",Georgia,serif!important;letter-spacing:.03em!important}
+.tmom{margin-bottom:12px!important}
+.tclear{display:none!important}
+#tref{font:300 13px/26px var(--serif);padding:2px 12px;background:repeating-linear-gradient(transparent 0 25px,rgba(226,196,132,.18) 25px 26px);background-attachment:local}
+#tref::placeholder{font-weight:300;font-size:12px;letter-spacing:.04em}
+.tintbox{margin:14px auto 22px!important;border-color:rgba(230,194,110,.2)!important;box-shadow:none!important;background:rgba(255,240,210,.025)!important}
+#torw{margin-bottom:8px}
+#tarB>.tgrid{margin-top:4px}
+.tbsym{display:grid;place-items:center;width:40px;height:40px;padding:0!important;filter:drop-shadow(0 0 4px rgba(255,214,130,.8)) drop-shadow(0 0 10px rgba(230,180,90,.45))}
+.tbsym svg{width:24px;height:24px}
+</style>
 </head><body><script>if(/^1$/.test('__LAB__'))document.write('<div id="labtag">LAB · TEST DATA</div>')</script>
 <div id="app">
 <header><span class="lab" style="color:var(--fg);letter-spacing:.42em">Momentum<button id="brain" aria-label="What R.O.D.G.E.R. is running on"><i id="bwifi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 15.9a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19.2" r="1.3" fill="currentColor" stroke="none"/></svg></i><i id="bgo"></i><i id="bgq"></i><i id="bpc"></i><i id="bsrc"></i></button><button id="hmem" aria-label="Memory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button><button id="hfid" aria-label="Use Face ID"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9.5v1M15 9.5v1M12 9.5v3.5h-1M9.5 15.5a3.5 3.5 0 0 0 5 0"/></svg></button><i id="sync"></i></span><span class="lab" id="hdate"></span><button id="qabtn" aria-label="Quick Access" onclick="qaOpen()"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg></button></header>
@@ -2064,7 +2076,7 @@ function tarBgLines(){if(tarBgLines.h)return tarBgLines.h;const R=bkRand(77);let
  let st='';for(let k=0;k<70;k++){st+='<circle cx="'+(R()*400).toFixed(1)+'" cy="'+(R()*800).toFixed(1)+'" r="'+(.4+R()*.8).toFixed(2)+'"/>'}
  return tarBgLines.h='<g fill="none" stroke="#c9a46a" stroke-opacity=".1" stroke-width=".7">'+g+'</g><g fill="#e6c995" opacity=".18">'+st+'</g>'}
 function tarFrame(inner){return '<div class="tfr"><svg class="tbg" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true">'+tarBgLines()+'</svg>'
- +'<div class="ttop"><button data-a="close" class="tback">‹ Arcana</button><span class="tstar">'+(BK_SIGM&&BK_SIGM.tarot?bkSigArt('tarot',22):'✦')+'</span></div>'+inner
+ +'<div class="ttop"><button data-a="close" class="tback tbsym" aria-label="Back to the Arcana">'+(BK_SIGM&&BK_SIGM.tarot?bkSigArt('tarot',24):'✦')+'</button></div>'+inner
  +'<div role="tablist" class="ttabs">'+[['reading','Reading'],['deck','The Deck'],['record','Record']].map(([k,n])=>'<button data-tab="'+k+'" class="'+(TS.tab===k?'on':'')+'">'+n+'</button>').join('')+'</div></div>'}
 function tarDraw(){const el=$('tar'),d=tarLoad(),y=el.scrollTop;let h='';
  if(TS.tab==='reading'){const S=TAR_SP[d.sp],nx=tarOrNext(),placed=S.pos.map((p,i)=>d.c[i]?[p,i]:null).filter(Boolean);
@@ -2081,7 +2093,7 @@ function tarDraw(){const el=$('tar'),d=tarLoad(),y=el.scrollTop;let h='';
   if(placed.length>=2)h+='<button class="tthrb'+(TS.rd==='t'?' on':'')+'" data-rd="t">✦ The Threads</button>';
   const AI=tarAI();placed.forEach(([p,i])=>{const c=TARM[d.c[i][0]],rv=d.c[i][1];h+='<section class="tdet'+(TS.fresh===i?' tnew':'')+(TS.rd===i?' on':'')+'" id="tdet'+i+'"><div class="tlab">'+tE(p)+' · '+(rv?'Reversed':'Upright')+'</div><div class="tdh"><span class="tmini"><svg class="trest tmsig" viewBox="-14 -14 28 28" aria-hidden="true">'+tarConst(c,{rev:rv})+'</svg></span><div><h3>'+tE(c.n)+'</h3><small>'+tE(c.k)+'</small></div></div><h4>The Meaning</h4>'+tarMeanHTML(c,rv)+'<h4>The Interpretation</h4><div class="tai" data-ai="'+i+'">'+tarAIhtml(AI,i)+'</div></section>'});
   if(placed.length>=2)h+='<section class="tthr'+(TS.rd==='t'?' on':'')+'"><div class="tlab c">The unfolding reading</div><h3>The Threads</h3>'+(d.int?'<div class="tq">“'+tE(d.int)+'”</div>':'')+'<div class="tai" data-ai="t">'+tarAIhtml(AI,'t')+'</div><div class="tlab">'+placed.length+' of '+S.pos.length+' cards placed</div></section>';
-  if(placed.length)h+='<textarea id="tref" placeholder="Your reflection…" rows="3">'+tE(d.ref)+'</textarea><button class="tkeep" data-a="keep">Keep this reading ›</button>';
+  if(placed.length)h+='<textarea id="tref" placeholder="Your reflection…" rows="3">'+tE(d.ref)+'</textarea><button class="tkeep" data-a="keep">Add to Record ›</button>';
   h+='<button class="tclear" data-a="clear">Clear table</button></div>'}
  if(TS.tab==='deck'){if(TS.col){setTimeout(()=>tarFilter('tdgrid',TS.q),0);const L=TAR.filter(c=>(TS.col==='major'?c.s==='major':c.s===TS.col));
    h='<div class="tsub"><button data-a="cols">‹ Collection</button></div><h2 class="tcol">'+(TS.col==='major'?'Major Arcana':TAR_SUIT[TS.col][0])+'</h2><input id="tq" class="tsearch" value="'+tE(TS.q||'')+'" placeholder="Search '+(TS.col==='major'?'Major Arcana':TAR_SUIT[TS.col][0])+'…" autocomplete="off">'
@@ -3935,7 +3947,7 @@ async function poll(){if(!hasPC())return setTimeout(poll,20000);try{const j=awai
 setTimeout(poll,4000);
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.)/.test(location.hostname)))navigator.serviceWorker.register(STATIC?'./sw.js':'/sw.js').catch(()=>{});
 // stay up to date: when a newer Momentum is published, switch to it by itself at a quiet moment (never mid-call or mid-typing)
-const BUILD='20261203154619';let UPD=false;
+const BUILD='20261203155747';let UPD=false;
 async function updCheck(){if(!STATIC||BUILD.startsWith('__')||!navigator.onLine)return;try{const t=await (await fetch('sw.js?'+Date.now(),{cache:'no-store'})).text();const m=t.match(/momentum-(\d+)/);if(m&&m[1]!==BUILD)UPD=true}catch(e){}updApply()}
 function updApply(){if(!UPD)return;const busy=(typeof LV!=='undefined'&&LV.on)||talking||($('ask')&&$('ask').value)||document.querySelector('.sheet.on')||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName));
  if(busy){setTimeout(updApply,15000);return}UPD=false;try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})}catch(e){}setTimeout(()=>location.reload(),400)}
