@@ -329,6 +329,14 @@ html.emb #cap h2 small{font-size:9px;letter-spacing:.2em}html.emb #cap p{font-si
 .gsig .gsl path,.gsig .gsl line,.gsig .gsl polyline,.gsig .gsl ellipse,.gsig .gsl rect,.gsig .gsl circle:not([r="5.5"]){fill:none!important;stroke:#f3d68c!important}
 .gsig .gsl circle[r="5.5"]{fill:#fff1c8!important;stroke:none!important}
 .gsig .gsl *{vector-effect:non-scaling-stroke;stroke-width:2.4px!important}
+
+.orl .up>*{transform-box:fill-box;transform-origin:center}
+.gsig .gsl{animation:gsin2 1.4s ease-out both}@keyframes gsin2{from{opacity:0}to{opacity:1}}
+.gsig.still .gsl{animation:none}
+.face>.oimg.oglow{animation:oglow 1.6s ease-in-out both}
+.rvg{right:-2.2%;top:50%;bottom:auto;transform:translateY(-50%);width:9%;border-radius:30%;box-shadow:inset 0 1px 1px rgba(255,250,225,.7),inset 0 -2px 3px rgba(80,50,10,.6),0 0 0 2px #3a2508,0 0 0 4px rgba(201,154,62,.5)}
+.rvg:active{transform:translateY(-50%) scale(.94)}
+.orl1 text{fill:#7d6a4c!important}
 </style></head><body>
 <div class="page"><div class="top"><a>‹ Arcana</a><span class="lab">Prototype</span></div>
 <div class="lab" style="text-align:center">Momentum</div><h1>The Oracle</h1>
@@ -684,7 +692,7 @@ function draw(){const c=O.aligned;
  drawInfo();wire();sendH()}
 function drawCap(){const c=O.aligned,x=R1[O.idx[0]],rk=v=>({P:'Page',Kn:'Knight',Q:'Queen',K:'King'})[v]||nmL(v);let cap='';
  if(c)cap='<div class="lab"><span class="k2">'+rk(r2()[O.idx[1]])+'</span> · <span class="k1">'+FAMN[c.s]+'</span></div><h2>'+tE(c.n)+(O.rev?' <small>reversed</small>':'')+'</h2><p>'+tE(c.k)+'</p>'+(EMB?'':'<p class="mean">'+tE(O.rev?c.r:c.u)+'</p>')+'<p class="cue">Tap the Oracle to place it'+(EMB&&!EX.full?' in '+tE(EX.next):'')+'</p>';
- else cap='<div class="lab"><span class="k'+(O.a+1)+'">'+['Tap a family','Now the number'][O.a]+'</span></div><h2 class="dim">'+(O.a>=1?FAMN[x.f]:(EMB&&EX.next?'Your '+tE(EX.next)+' card':'Choose a card'))+'</h2><p>'+(O.a===0?'Tap a symbol. It is chosen after a second.':'Tap a number. It is chosen after a second.')+' <span class="rv" id="revst">'+(O.rev?'Reversed':'Upright')+'</span></p>';
+ else cap='<div class="lab"><span class="k'+(O.a+1)+'">'+['Tap a family','Now the number'][O.a]+'</span></div><h2 class="dim">'+(O.a>=1?FAMN[x.f]:(EMB&&EX.next?'Your '+tE(EX.next)+' card':'Choose a card'))+'</h2><p>'+(O.a===0?'Tap a symbol. It is chosen after a moment.':'Tap a number. It is chosen after a moment.')+' <span class="rv" id="revst">'+(O.rev?'Reversed':'Upright')+'</span></p>';
  const el=$('cap');if(el)el.innerHTML=cap;sendH()}
 /* information, sorted: one card at a time by tabs, then the Threads */
 function drawInfo(){const placed=O.slots.map((s,i)=>s?[i,s]:null).filter(Boolean);if(!placed.length){$('info').innerHTML='';return}
@@ -701,7 +709,7 @@ function wire(){const face=$('face');if(!face)return;
  face.onclick=e=>{if(Date.now()-(face._drag||0)<400)return;const b=face.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*476-238,y=(e.clientY-b.top)/b.height*476-238,d=Math.hypot(x,y);
   if(e.target.closest('#rvg'))return;
   const hit=d>=150&&d<=188?0:d>=119&&d<150?1:-1;
-  if(O.aligned&&hit<0){place();return}
+  if(hit<0){if(O.aligned)place();return}
   const ring=hit>=0?hit:(O.lit[0]?1:0),n=rings()[ring],cur=ringAt(ring),ang=(Math.atan2(x,-y)*180/Math.PI+360)%360;
   const idx=hit===ring?((Math.round(ang/(360/n))+cur)%n+n)%n:(cur+1)%n;
   if(idx===cur&&hit===ring){choose(ring,idx);return}
@@ -713,20 +721,21 @@ function ringDrag(face){const DS={};const P=(cx,cy)=>{const b=face.getBoundingCl
   for(const k in DS)if(DS[k].ring===ring)return false;const L=$('face').querySelector('.orl'+ring);if(!L)return false;cancelAnimationFrame(L._raf);clearTimeout(wire['t'+ring]);const n=rings()[ring];if(L._b==null)L._b=ringAt(ring);
   DS[id]={ring,L,n,st:360/n,d0:L._d||0,g:A(x,y),acc:0,moved:false,last:ringAt(ring)};return true};
  const move=(id,cx,cy)=>{const D=DS[id];if(!D)return false;const [x,y]=P(cx,cy);let g=A(x,y),dg=g-D.g;if(dg>180)dg-=360;if(dg<-180)dg+=360;D.g=g;D.acc+=dg;if(Math.abs(D.acc)>3&&!D.moved){D.moved=true;unAlign(D.ring)}if(!D.moved)return true;
-  const d=D.d0+D.acc;D.L._d=d;D.L.style.transform='rotate('+d.toFixed(2)+'deg)';const idx=((Math.round(D.L._b-d/D.st)%D.n)+D.n)%D.n;if(idx!==D.last){D.last=idx;tick();capPeek(D.ring,idx)}return true};
+  const d=D.d0+D.acc;D.L._d=d;D.L.style.transform='rotate('+d.toFixed(2)+'deg)';upr(D.L,d);const idx=((Math.round(D.L._b-d/D.st)%D.n)+D.n)%D.n;if(idx!==D.last){D.last=idx;tick();capPeek(D.ring,idx)}return true};
  const end=id=>{const D=DS[id];if(!D)return;delete DS[id];if(!D.moved)return;face._drag=Date.now();turnTo(D.ring,D.last,true)};
  face.addEventListener('touchstart',e=>{for(const t of e.changedTouches)start(t.identifier,t.clientX,t.clientY)},{passive:true});
  face.addEventListener('touchmove',e=>{let used=false;for(const t of e.changedTouches)if(move(t.identifier,t.clientX,t.clientY))used=true;if(used&&Object.values(DS).some(D=>D.moved))e.preventDefault()},{passive:false});
  face.addEventListener('touchend',e=>{for(const t of e.changedTouches)end(t.identifier)});face.addEventListener('touchcancel',e=>{for(const t of e.changedTouches)delete DS[t.identifier]});
  face.addEventListener('mousedown',e=>{if(start('m',e.clientX,e.clientY)){const mm=ev=>move('m',ev.clientX,ev.clientY),mu=()=>{removeEventListener('mousemove',mm);removeEventListener('mouseup',mu);end('m')};addEventListener('mousemove',mm);addEventListener('mouseup',mu)}})}
 /* turning a ring again after a card has formed lets the card go */
+function upr(L,d){const t='rotate('+(-d).toFixed(2)+'deg)';(L._up||(L._up=L.querySelectorAll('.up > *'))).forEach(n=>n.style.transform=t)}
 function unAlign(ring){if(!O.aligned&&!O.lit[ring])return;O.aligned=null;O.lit[ring]=false;const w=$('consw');if(w){w.innerHTML='';w.classList.remove('tap')}}
 /* a ring glides to bring the chosen symbol under the pointer; symbols stay upright as it turns */
 function turnTo(ring,idx,quiet){unAlign(ring);const f=$('face'),L=f&&f.querySelector('.orl'+ring);if(!L)return;const n=rings()[ring],st=360/n;
  if(L._b==null)L._b=ringAt(ring);const d0=L._d||0;let d1=-(idx-L._b)*st;while(d1-d0>180)d1-=360;while(d0-d1>180)d1+=360;
  if(!quiet)tick();cancelAnimationFrame(L._raf);const t0=performance.now(),D=Math.min(520,200+Math.abs(d1-d0)*4),ez=t=>1-Math.pow(1-t,3);capPeek(ring,idx);
- const fr=now=>{const t=Math.min(1,(now-t0)/D),d=d0+(d1-d0)*ez(t);L._d=d;L.style.transform='rotate('+d.toFixed(2)+'deg)';if(t<1)L._raf=requestAnimationFrame(fr);else{O.cur={ring,idx};ringLayerSwap(ring);mark(ring,idx)}};L._raf=requestAnimationFrame(fr);
- clearTimeout(wire['t'+ring]);wire['t'+ring]=setTimeout(()=>choose(ring,idx),1000)}
+ const fr=now=>{const t=Math.min(1,(now-t0)/D),d=d0+(d1-d0)*ez(t);L._d=d;L.style.transform='rotate('+d.toFixed(2)+'deg)';upr(L,d);if(t<1)L._raf=requestAnimationFrame(fr);else{O.cur={ring,idx};ringLayerSwap(ring);mark(ring,idx)}};L._raf=requestAnimationFrame(fr);
+ clearTimeout(wire['t'+ring]);wire['t'+ring]=setTimeout(()=>choose(ring,idx),1500)}
 function capPeek(ring,idx){const c=O.cur;O.cur={ring,idx};capPreview();O.cur=c}
 /* the chosen card's symbol, in gold, like the symbols in the Arcana */
 function goldSigil(c){return '<svg class="cons gsig'+(O.rev?' rev':'')+'" viewBox="-15 -15 30 30" aria-hidden="true"><g class="gsl">'+tarSigil(c).replace(/r="\.05"/g,'r="5.5"')+'</g></svg>'}
@@ -735,7 +744,7 @@ function choose(ring,idx){clearTimeout(wire['t'+ring]);settle(ring,idx)}
 function mark(ring,idx){const f=$('face');if(!f)return;f.querySelectorAll('.it.pend').forEach(n=>n.classList.remove('pend'));const it=f.querySelector('.rg.r'+ring+' .it[data-i="'+idx+'"]');if(it)it.classList.add('pend');O.cur={ring,idx};capPreview()}
 function capPreview(){const h=document.querySelector('#cap h2');if(!h||O.aligned||!O.cur)return;if(O.cur.ring===0)h.textContent=FAMN[R1[O.cur.idx].f];else{const x=R1[O.lit[0]?O.idx[0]:ringAt(0)],c=x.f==='major'?TAR.find(t=>t.s==='major'&&t.i===O.cur.idx):TAR.find(t=>t.s===x.f&&t.i===O.cur.idx);if(c)h.textContent=c.n}}
 /* the centre button: the card turns upright or reversed, instantly */
-function reverse(){tick();O.rev=!O.rev;const c=O.cur;draw();if(c){O.cur=c;mark(c.ring,c.idx)}if(O.aligned){const w=$('consw');if(w){w.innerHTML=goldSigil(O.aligned);w.classList.add('tap')}}}
+function reverse(){tick();O.rev=!O.rev;const c=O.cur;draw();if(c){O.cur=c;mark(c.ring,c.idx)}if(O.aligned){const w=$('consw');if(w){w.innerHTML=goldSigil(O.aligned).replace('class="cons gsig','class="cons gsig still');w.classList.add('tap')}}}
 function poke(){}
 
 
