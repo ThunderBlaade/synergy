@@ -336,7 +336,7 @@ html.emb #cap h2 small{font-size:9px;letter-spacing:.2em}html.emb #cap p{font-si
 .face>.oimg.oglow{animation:oglow 1.6s ease-in-out both}
 .rvg{right:-2.2%;top:50%;bottom:auto;transform:translateY(-50%);width:9%;border-radius:30%;box-shadow:inset 0 1px 1px rgba(255,250,225,.7),inset 0 -2px 3px rgba(80,50,10,.6),0 0 0 2px #3a2508,0 0 0 4px rgba(201,154,62,.5)}
 .rvg:active{transform:translateY(-50%) scale(.94)}
-.orl1 text{fill:#7d6a4c!important}
+.orl1 .it:not(.pend):not(.lit) text{fill:#7d6a4c}
 
 /* calm selection: no burst, a smooth glow */
 .it.flash .en,.it.flash .burn,.it.flash .crD,.it.flash text.cvD{animation:fl2 1.2s ease-in-out both}
@@ -359,6 +359,16 @@ html.emb #cap h2{min-height:1.3em;white-space:nowrap}
  box-shadow:0 2px 3px rgba(0,0,0,.65),inset 0 1px 1px rgba(255,252,235,.95),inset 0 -2px 3px rgba(70,40,5,.6),0 0 0 1.5px #3d2706,0 0 0 3px #c9993f,0 0 0 4px #4a3008}
 .rvg:active{transform:scale(.94)}
 .rvg.on{color:#fff3cf;background:radial-gradient(circle at 32% 28%,#f2d58a 0%,#b8862e 50%,#5e3e0c 100%)}
+
+/* same size in every state: the glow changes, never the size */
+.it .en,.it.lit .en,.it.pend .en,.it.flash .en{stroke-width:1.15!important}
+.it.lit text.cvD,.it.pend text.cvD{fill:#ffd77a!important;filter:drop-shadow(0 0 1.5px #fff2c0) drop-shadow(0 0 5px #ffb83a)}
+.it.lit .en,.it.pend .en{stroke:#ffe39a!important;filter:drop-shadow(0 0 1.5px #fff2c0) drop-shadow(0 0 6px #ffb83a)!important}
+.consw.fadeout{transition:opacity .7s ease;opacity:0}
+/* flip button: flat, set into the box, in the box's own colours */
+.rvg{width:6.5%;top:3%;right:3%;color:#c9a35a;background:#2a1d10;
+ box-shadow:inset 0 2px 3px rgba(0,0,0,.75),inset 0 -1px 0 rgba(201,163,90,.35),0 0 0 1.5px #6b4a1e,0 1px 0 1.5px rgba(255,220,150,.12)}
+.rvg.on{color:#2a1d10;background:#b8904a}
 </style></head><body>
 <div class="page"><div class="top"><a>‹ Arcana</a><span class="lab">Prototype</span></div>
 <div class="lab" style="text-align:center">Momentum</div><h1>The Oracle</h1>
@@ -693,7 +703,7 @@ function oCss(){if(OCSS!=null)return OCSS;let t='';for(const sh of document.styl
 function oImg(key,body,defs,rev,glow){let el=OIMG.get(key);if(el)return el;
  const svg='<svg xmlns="http://www.w3.org/2000/svg" '+VB+' width="952" height="952"><style>'+oCss().replace(/<\/?style/gi,'')+'</style>'+(defs||'')
   +'<g class="face'+(rev?' rev':'')+(glow?' glow':'')+'"><g class="oracle'+(rev?' rv':'')+'">'+body+'</g></g></svg>';
- el=new Image();el.decoding='async';el.alt='';el.setAttribute('aria-hidden','true');el.src=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));OIMG.set(key,el);return el}
+ el=new Image();el.decoding='sync';el.alt='';el.setAttribute('aria-hidden','true');el.src=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));OIMG.set(key,el);return el}
 function layered(){const f=flatSVG(),[a0,b0,r0]=seg(f,0),[a1,b1,r1]=seg(f,1),d0=f.indexOf('<defs>'),d1=f.indexOf('</defs>')+7,defs=f.slice(d0,d1);
  const open=f.indexOf('>')+1,base=f.slice(open,a0),top='<g>'+f.slice(b1).replace(/<\/svg>$/,''),rev=!!O.rev,glow=!!O.aligned,k=(rev?'r':'n')+(glow?'g':'');
  layered.parts={base:oImg('base'+k+':'+base.length,base.replace(defs,'')+'</g>',defs,rev,glow),top:oImg('top'+k+':'+top.length,top,defs,rev,glow),
@@ -782,7 +792,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.dataset.x!=null){O.slots[+b.dataset.x]=null;draw();return}
  if(b.dataset.sel!=null){O.sel=b.dataset.sel==='t'?'t':+b.dataset.sel;drawInfo();return}
 });
-function place(){if(!O.aligned)return;
+function place(){if(!O.aligned)return;{const w=$('consw');if(w)w.classList.add('fadeout')}
  if(EMB){if(EX.full){alertMsg('The spread is full. Remove a card with ✕ to make room.');return}if(EX.used.includes(O.aligned.id)){alertMsg('That card is already on the table.');return}
   const src=document.querySelector('#consw .cons'),r=src?src.getBoundingClientRect():null;toApp({t:'place',id:O.aligned.id,rev:O.rev,r:r?{x:r.left,y:r.top,w:r.width,h:r.height}:null,html:src?src.outerHTML:''});
   if(src)src.style.visibility='hidden';setTimeout(()=>{O.a=0;O.lit=[false,false,false];O.aligned=null;O.miss=0;O.glowAt=0;O.rev=false;draw()},250);return}const k=O.slots.indexOf(null);if(k<0){alertMsg('All three placements are filled. Remove one with ✕.');return}

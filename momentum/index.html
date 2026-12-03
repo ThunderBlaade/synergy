@@ -1191,8 +1191,9 @@ div.ar-still img{position:absolute;inset:0;width:100%;height:100%;object-fit:con
 <style>/* 3 Dec 14:00 */
 .ttl{font:400 46px/1.15 "Snell Roundhand","Zapfino","Apple Chancery","BkText",cursive!important;letter-spacing:.01em!important;color:#f4dca6!important;text-shadow:0 0 10px rgba(255,220,150,.55),0 0 26px rgba(230,180,90,.35)!important}
 .ar-frame{position:relative}
-.ar-still::after{content:"";position:absolute;inset:-12%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,214,130,.38) 0%,rgba(200,150,255,.14) 38%,transparent 66%);animation:arglow2 3.4s ease-in-out infinite;will-change:opacity,transform}
+.ar-still::after{display:none;content:"";position:absolute;inset:-12%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,214,130,.38) 0%,rgba(200,150,255,.14) 38%,transparent 66%);animation:arglow2 3.4s ease-in-out infinite;will-change:opacity,transform}
 @keyframes arglow2{0%,100%{opacity:.25;transform:scale(.92)}50%{opacity:1;transform:scale(1.06)}}
+
 </style>
 </head><body><script>if(/^1$/.test('__LAB__'))document.write('<div id="labtag">LAB · TEST DATA</div>')</script>
 <div id="app">
@@ -3934,7 +3935,7 @@ async function poll(){if(!hasPC())return setTimeout(poll,20000);try{const j=awai
 setTimeout(poll,4000);
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.)/.test(location.hostname)))navigator.serviceWorker.register(STATIC?'./sw.js':'/sw.js').catch(()=>{});
 // stay up to date: when a newer Momentum is published, switch to it by itself at a quiet moment (never mid-call or mid-typing)
-const BUILD='20261203135935';let UPD=false;
+const BUILD='20261203154619';let UPD=false;
 async function updCheck(){if(!STATIC||BUILD.startsWith('__')||!navigator.onLine)return;try{const t=await (await fetch('sw.js?'+Date.now(),{cache:'no-store'})).text();const m=t.match(/momentum-(\d+)/);if(m&&m[1]!==BUILD)UPD=true}catch(e){}updApply()}
 function updApply(){if(!UPD)return;const busy=(typeof LV!=='undefined'&&LV.on)||talking||($('ask')&&$('ask').value)||document.querySelector('.sheet.on')||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName));
  if(busy){setTimeout(updApply,15000);return}UPD=false;try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})}catch(e){}setTimeout(()=>location.reload(),400)}
