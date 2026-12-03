@@ -3953,7 +3953,7 @@ async function poll(){if(!hasPC())return setTimeout(poll,20000);try{const j=awai
 setTimeout(poll,4000);
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.)/.test(location.hostname)))navigator.serviceWorker.register(STATIC?'./sw.js':'/sw.js').catch(()=>{});
 // stay up to date: when a newer Momentum is published, switch to it by itself at a quiet moment (never mid-call or mid-typing)
-const BUILD='20261203160432';let UPD=false;
+const BUILD='20261203161321';let UPD=false;
 async function updCheck(){if(!STATIC||BUILD.startsWith('__')||!navigator.onLine)return;try{const t=await (await fetch('sw.js?'+Date.now(),{cache:'no-store'})).text();const m=t.match(/momentum-(\d+)/);if(m&&m[1]!==BUILD)UPD=true}catch(e){}updApply()}
 function updApply(){if(!UPD)return;const busy=(typeof LV!=='undefined'&&LV.on)||talking||($('ask')&&$('ask').value)||document.querySelector('.sheet.on')||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName));
  if(busy){setTimeout(updApply,15000);return}UPD=false;try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})}catch(e){}setTimeout(()=>location.reload(),400)}
@@ -5871,7 +5871,7 @@ document.querySelector('nav')&&document.querySelector('nav').addEventListener('c
    const x=c.getContext('2d'),cx=W*.5,cy=H*.455,r=W*.23;x.clearRect(0,0,W,H);
    const g=x.createRadialGradient(cx,cy,0,cx,cy,r*.22);const k=.55+R()*.45;g.addColorStop(0,'rgba(255,250,255,'+k+')');g.addColorStop(.4,'rgba(200,160,255,'+k*.6+')');g.addColorStop(1,'rgba(140,100,255,0)');
    x.fillStyle=g;x.beginPath();x.arc(cx+(R()-.5)*r*.03,cy+(R()-.5)*r*.03,r*.22,0,7);x.fill();
-   x.lineCap='round';x.lineJoin='round';const nb=R()<.5?1:2+(R()*3|0);
+   x.lineCap='round';x.lineJoin='round';const nb=0;
    for(let i=0;i<nb;i++){x.shadowColor='rgba(190,150,255,.95)';x.shadowBlur=10*dp;x.strokeStyle='rgba(225,205,255,.9)';x.lineWidth=(1+R()*1.3)*dp;const e=bolt(0,x,cx,cy,r);
     x.shadowBlur=0;x.strokeStyle='rgba(255,255,255,.95)';x.lineWidth=.6*dp;x.stroke();x.fillStyle='rgba(235,220,255,.9)';x.beginPath();x.arc(e[0],e[1],1.6*dp,0,7);x.fill()}});
   setTimeout(()=>requestAnimationFrame(frame),70+R()*90)}
