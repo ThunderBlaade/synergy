@@ -1,0 +1,295 @@
+<style id="habitat-v1">#habitat{--hab-tone:#bac8ae;color:#e6e7df;padding:0 0 12px;font-size:14px}
+#habitat button,#hab-dialog button{min-height:44px;touch-action:manipulation}
+#habitat button:focus-visible,#hab-dialog button:focus-visible,#hab-dialog input:focus-visible,#hab-dialog select:focus-visible,#hab-dialog textarea:focus-visible{outline:2px solid #c7d5b9;outline-offset:2px}
+.hab-label{font:500 10px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--hab-tone,#b9c6a2)}
+#habitat h2,#hab-dialog h2{font:400 35px/1.05 var(--serif);letter-spacing:-.025em;margin:8px 0;color:#eeeae1}
+#habitat h3{font:400 25px/1.1 var(--serif);margin:8px 0}
+#habitat p,#hab-dialog p{font-size:13px;line-height:1.5;color:#a9ada5}
+.hab-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 7px}
+.hab-section-head button,.hab-actions button,.hab-edit button,.hab-step button,.hab-history-row button,.hab-library-row>button:last-child,#hab-dialog button:not(.hab-primary){font-size:12px;color:#c7d4bd;padding:5px 9px;border:1px solid #ffffff20;border-radius:8px}
+.hab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hab-widget{position:relative;min-width:0;border:1px solid #ffffff16;border-radius:13px;background:linear-gradient(145deg,#1e2621,#111713);overflow:hidden}
+.hab-widget.wide{grid-column:1/-1}
+.hab-widget-main{width:100%;min-height:112px!important;text-align:left;padding:13px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.hab-mini-sigil{font-size:21px;color:var(--hab-tone);line-height:1}
+.hab-widget-title{font:400 20px/1.05 var(--serif);color:#eceae1;overflow-wrap:anywhere}
+.hab-widget-desc{font-size:12px;color:#a9b3a5;line-height:1.4;overflow-wrap:anywhere}
+.hab-edit{display:flex;flex-wrap:wrap;gap:3px;padding:4px}
+.hab-edit button{flex:1;padding:3px;font-size:11px}
+.hab-panel{border:1px solid #ffffff17;border-radius:13px;background:#141a16;padding:12px;margin-top:16px}
+.hab-step,.hab-history-row,.hab-library-row{display:flex;align-items:center;gap:7px;padding:6px 0;border-bottom:1px solid #ffffff12;min-width:0}
+.hab-step>span,.hab-step>button:first-child,.hab-history-row>div,.hab-library-row>button:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.hab-step>button:first-child{text-align:left}
+.hab-step small,.hab-history-row small,.hab-library-row small{display:block;color:#a7afa4;font-size:11px;line-height:1.4}
+.hab-note{font-size:11px!important;line-height:1.5!important;margin:12px 0;color:#a1a89f!important}
+.hab-legacy{margin:16px 0 0;border-top:1px solid #ffffff20;padding-top:14px}
+.hab-legacy>summary{color:#aab6a6;font-size:12px;cursor:pointer}
+#hab-dialog{position:fixed;inset:0;z-index:3000;background:#0a0e0b;color:#eeeae1;overflow:auto;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top) + 14px) 20px calc(env(safe-area-inset-bottom) + 28px);--hab-tone:#bac8ae;font-family:var(--sans)}
+.hab-modal-inner{max-width:560px;margin:auto;display:flex;flex-direction:column;gap:12px}
+.hab-modal-inner label{display:block;font-size:12px;color:#b9c4b4}
+.hab-input{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #ffffff25;border-radius:10px;background:#181f1a;color:#eeeae1;font-size:16px;min-height:44px;resize:vertical}
+.hab-input option{background:#181f1a;color:#eeeae1}
+.hab-primary{display:block;width:100%;padding:12px;background:#344631;color:#dce8d6;border:1px solid #6e8563;border-radius:10px;font-size:14px}
+.hab-primary:disabled,#hab-dialog button:disabled{opacity:.35;cursor:default}
+.hab-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.hab-clock,.hab-total{font:400 43px/1.2 var(--serif);color:#dce8d6;text-align:center;padding:25px 0;font-variant-numeric:tabular-nums}
+.hab-history{border-top:1px solid #ffffff20;padding:12px 0;margin-top:12px}
+.hab-history summary{cursor:pointer;color:#bac8ae;font-size:13px}
+.hab-history-row strong,.hab-library-row strong{font-size:14px;display:block;line-height:1.4}
+.hab-library-row>button:first-child{text-align:left!important;border:0!important;padding-left:0!important;color:#e6e7df!important}
+.hab-workout-tools{display:block;width:100%;padding:10px;border:1px solid #ffffff26;border-radius:10px;color:#c7d4bd;margin:8px 0}
+@media(max-width:360px){.hab-widget-main{padding:10px}.hab-widget-title{font-size:18px}}
+@media(prefers-reduced-motion:reduce){#habitat *,#hab-dialog *{animation:none!important;transition:none!important}}
+/* Habitat rooms (rewritten 8 Dec 2026): stone floor, small title, five rooms with sigils, Clinic hub, Apothecary in the Kitchen */
+#mir:has(#habitat){background:#76777a}#mir:has(#habitat){--hab-top:58px}#mir:has(#habitat) .mirbar{background:none;z-index:5}#mir:has(#habitat) .mirbar:not([style*=position]){position:sticky;top:0}#mir:has(#habitat) .mirin{background:#76777a var(--hab-stone,none) center top/100% auto no-repeat;min-height:100%;margin-top:calc(-1*var(--hab-top,0px));padding-top:calc(var(--hab-top,0px) + var(--hab-pt,0px))}
+#habitat{font-family:-apple-system,BlinkMacSystemFont,sans-serif;color:#eef2ec}
+#habitat .hab-heading{position:relative;height:226px;margin:-60px -22px -8px;overflow:hidden}#habitat .hab-heading img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;filter:brightness(.8);object-position:center 70%;-webkit-mask-image:linear-gradient(#000 62%,rgba(0,0,0,.55) 80%,transparent);mask-image:linear-gradient(#000 62%,rgba(0,0,0,.55) 80%,transparent)}#habitat .hab-heading h2{position:absolute;left:22px;bottom:30px;margin:0;z-index:1;color:#eef0ec;line-height:0}#habitat .hab-word{width:133px;height:auto;display:block;overflow:visible;filter:drop-shadow(0 2px 10px rgba(0,0,0,.5))}#habitat .hab-rooms{position:relative;z-index:1}
+#habitat .hab-rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#habitat .hab-room,#habitat .hab-sub{display:block;width:100%;padding:0;margin:0;border-radius:20px;overflow:hidden;text-align:left;color:inherit;font:inherit;cursor:pointer;background:linear-gradient(160deg,rgba(255,255,255,.17),rgba(255,255,255,.05));backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 24px rgba(0,0,0,.28)}
+#habitat .hab-room.wide{grid-column:1/-1}
+#habitat .hab-photo{display:block;width:100%;height:96px;object-fit:cover;border-bottom:1px solid rgba(255,255,255,.18);background:transparent}
+#habitat .hab-room.wide .hab-photo{height:132px}#habitat .hab-sub .hab-photo{height:110px}
+#habitat .hab-nm{display:flex;align-items:center;gap:10px;padding:10px 12px 11px}
+#habitat .hab-sig{width:26px;height:26px;flex:none;color:#d7e6d2;fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+#habitat .hab-nm b{display:block;font:600 15px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:-.01em}
+#habitat .hab-nm small{display:block;font:500 9px/1.4 -apple-system,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(232,240,230,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#habitat .hab-nm i{margin-left:auto;font-style:normal;color:rgba(232,240,230,.45);font-size:18px}
+#habitat .hab-clinic{margin-top:10px;display:flex;align-items:center;gap:12px;padding:10px 12px;width:100%;border-radius:18px;background:linear-gradient(160deg,rgba(255,225,218,.16),rgba(255,225,218,.05));backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border:1px solid rgba(255,225,218,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 10px 24px rgba(0,0,0,.25);color:inherit;font:inherit;text-align:left;cursor:pointer}
+#habitat .hab-clinic img{width:46px;height:46px;border-radius:12px;object-fit:cover;flex:none}#habitat .hab-clinic .hab-sig{color:#f0d2cc}#habitat .hab-clinic .hab-nm{padding:0;flex:1;min-width:0}
+#habitat .hab-hero{border-radius:22px;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.17),rgba(255,255,255,.05));backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 24px rgba(0,0,0,.28);margin:0 0 12px}
+#habitat .hab-hero .hab-photo{height:160px}#habitat .hab-hero .hab-nm{padding:12px 14px 4px}#habitat .hab-hero .hab-nm b{font-size:22px}#habitat .hab-hero .hab-sig{width:30px;height:30px}
+#habitat .hab-hero p{margin:0;padding:0 14px 14px;color:rgba(232,240,230,.7);font-size:13px}
+#habitat .hab-sub{margin:0 0 14px}
+#habitat .hab-link{font:500 12px -apple-system,sans-serif;color:#f0d2cc;background:rgba(40,28,28,.4);border:1px solid rgba(255,220,215,.16);border-radius:999px;padding:6px 11px;cursor:pointer}
+#habitat .hab-section-head{display:flex;align-items:center;gap:6px}#habitat .hab-section-head button{white-space:nowrap;padding:8px 12px;font-size:13px;min-height:38px}#habitat .hab-section-head .hab-label{margin-right:auto}
+#habitat .hab-widget,#habitat .hab-widget:has([data-tool]),#habitat .hab-panel{background:linear-gradient(160deg,rgba(255,255,255,.15),rgba(255,255,255,.04))!important;backdrop-filter:blur(22px) saturate(1.5)!important;-webkit-backdrop-filter:blur(22px) saturate(1.5)!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 24px rgba(0,0,0,.25)!important}
+#habitat .hab-today{display:flex;gap:8px;overflow-x:auto;margin:-6px -16px 16px;padding:2px 16px 4px;scrollbar-width:none;scroll-snap-type:x mandatory}#habitat .hab-today::-webkit-scrollbar{display:none}#habitat .hab-chip{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:9px;padding:9px 13px 9px 10px;border-radius:16px;color:inherit;font:inherit;text-align:left;cursor:pointer;background:linear-gradient(160deg,rgba(255,255,255,.15),rgba(255,255,255,.04));backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}#habitat .hab-chip .hab-sig{width:22px;height:22px}#habitat .hab-chip small{display:block;font:500 9px/1.3 -apple-system,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(232,240,230,.6)}#habitat .hab-chip b{display:block;font:600 13px/1.3 -apple-system,sans-serif;white-space:nowrap}
+/* no rubber-band: the page stops at its top and bottom */
+html:has(#habitat),body:has(#habitat),#mir:has(#habitat){overscroll-behavior:none}
+#habitat .hab-section-head .hab-link{color:#f6e2dc!important;background:linear-gradient(160deg,rgba(255,225,218,.18),rgba(255,225,218,.05))!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,225,218,.28)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.24)!important;border-radius:999px!important}#habitat .hab-section-head button:not(.hab-link){color:#eef2ec!important;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05))!important;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.24)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.26)!important;border-radius:999px!important}
+/* soft press: nothing lights up while scrolling; a held tap sinks slightly */
+#habitat button{-webkit-tap-highlight-color:transparent;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s ease}
+#habitat button:active:not(:disabled){transform:scale(.985);opacity:.92;transition-delay:.12s}
+#habitat .hab-nm>span{flex:1;min-width:0}#habitat .hab-clinic{overflow:hidden}#habitat .hab-room:not(.wide) .hab-nm small{letter-spacing:.08em;font-size:8.5px}#habitat .hab-room:not(.wide) .hab-nm{gap:8px;padding-right:9px}
+body:has(#mir.on #habitat) #askbar{display:none}
+#habitat .hab-credits{font-size:11px;color:rgba(232,240,230,.5);margin:14px 4px}#habitat .hab-credits a{color:inherit}
+</style><script>/* one continuous stone floor for the Habitat: drawn once, never tiled, scrolls with the page */(function(){function habFloor(W,H){const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),im=x.createImageData(W,H),d=im.data,k=W*H/262144;let s=17;const R=()=>{s=(s*16807)%2147483647;return s/2147483647};
+ /* rough-cast relief, lit from the top left (same look as the app icon) */
+ const mk=(g)=>{const gh=Math.ceil(g*H/W),a=new Float32Array((g+2)*(gh+2));for(let i=0;i<a.length;i++)a[i]=R();return {g,gh,a}};
+ const L=[mk(14),mk(34),mk(90),mk(200)];
+ const vn=(n,u,v)=>{const X=u*n.g,Y=v*n.gh,i=Math.floor(X),j=Math.floor(Y),fx=X-i,fy=Y-j,q=t=>t*t*(3-2*t),w=n.g+2,a=n.a,P=(ii,jj)=>a[jj*w+ii];const sx=q(fx),sy=q(fy);return (P(i,j)*(1-sx)+P(i+1,j)*sx)*(1-sy)+(P(i,j+1)*(1-sx)+P(i+1,j+1)*sx)*sy};
+ const hh=new Float32Array(W*H);for(let y=0;y<H;y++){const v=y/H;for(let X=0;X<W;X++){const u=X/W;hh[y*W+X]=vn(L[0],u,v)*.45+vn(L[1],u,v)*.33+vn(L[2],u,v)*.17+vn(L[3],u,v)*.05}}
+ for(let y=0;y<H;y++)for(let X=0;X<W;X++){const i=y*W+X,h=hh[i],a=hh[Math.max(0,y-1)*W+Math.max(0,X-1)],b=hh[Math.min(H-1,y+1)*W+Math.min(W-1,X+1)],sh=(a-b)*110,g=124+(h-.5)*26+sh+(R()-.5)*9+(R()<.03?R()*8:0);const p=i*4;d[p]=g;d[p+1]=g;d[p+2]=g-1;d[p+3]=255}
+ x.putImageData(im,0,0);
+ /* 2. trowel sweeps: fans of overlapping curved strokes */
+ for(let f=0;f<11*k;f++){const cx=R()*W,cy=R()*H,r0=160+R()*320,a0=R()*6.283,span=.3+R()*.55,n=3+(R()*4|0),dr=14+R()*22,dark=R()<.5;
+  for(let k=0;k<n;k++){const r=r0+k*dr*(.7+R()*.6),a1=a0+(R()-.5)*.25,a2=a1+span*(.8+R()*.4),w=6+R()*18;
+   x.lineCap='round';x.strokeStyle=dark?'rgba(40,44,38,'+(.018+R()*.025)+')':'rgba(235,238,228,'+(.018+R()*.025)+')';x.lineWidth=w*1.6;x.beginPath();x.arc(cx,cy,r,a1,a2);x.stroke();
+   x.setLineDash([20+R()*60,6+R()*30]);x.strokeStyle='rgba(250,250,244,'+(.06+R()*.08)+')';x.lineWidth=.9;x.beginPath();x.arc(cx,cy,r+w*.8,a1+.04,a2-.03);x.stroke();
+   x.strokeStyle='rgba(30,32,28,'+(.06+R()*.07)+')';x.lineWidth=.8;x.beginPath();x.arc(cx,cy,r+w*.8+1.2,a1+.06,a2-.05);x.stroke();x.setLineDash([])}}
+ /* 3. burnished (darker, smoother) and dusty (lighter) patches */
+ for(let i=0;i<30*k;i++){const px=R()*W,py=R()*H,r=40+R()*140,l=R()<.5;const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,l?'rgba(225,228,218,.06)':'rgba(30,34,30,.07)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(px-r,py-r,2*r,2*r)}
+ for(let i=0;i<60*k;i++){const px=R()*W,py=R()*H,r=20+R()*150,l=R()<.45,al=l?.03+R()*.05:.03+R()*.08;const gr=x.createRadialGradient(px,py,0,px,py,r);gr.addColorStop(0,l?'rgba(255,255,255,'+al+')':'rgba(0,0,0,'+al+')');gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(px-r,py-r,2*r,2*r)}
+ for(let i=0;i<70*k;i++){const px=R()*W,py=R()*H,r=.6+R()*1.6;x.fillStyle='rgba(0,0,0,'+(.18+R()*.25)+')';x.beginPath();x.arc(px,py,r,0,7);x.fill();x.fillStyle='rgba(255,255,255,.12)';x.beginPath();x.arc(px+.8,py+.8,r*.7,0,7);x.fill()}
+ for(let i=0;i<450*k;i++){const px=R()*W,py=R()*H,r=.5+R()*1.5,q=R();x.fillStyle=q<.3?'rgba(150,148,142,.38)':q<.55?'rgba(60,62,58,.35)':q<.75?'rgba(205,203,193,.32)':'rgba(112,110,106,.3)';x.beginPath();x.ellipse(px,py,r,r*(.6+R()*.4),R()*3,0,7);x.fill()}
+ for(let i=0;i<16*k;i++){const px=R()*W,py=R()*H,r=60+R()*160,q=R();const gr=x.createRadialGradient(px,py,0,px,py,r);gr.addColorStop(0,q<.5?'rgba(140,138,132,.07)':'rgba(100,104,108,.06)');gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(px-r,py-r,2*r,2*r)}
+ for(let i=0;i<5*k;i++){const px=R()*W,py=R()*H,w=6+R()*22,l=120+R()*260;const gr=x.createLinearGradient(px,py,px,py+l);gr.addColorStop(0,'rgba(20,22,18,.12)');gr.addColorStop(1,'rgba(20,22,18,0)');x.fillStyle=gr;x.beginPath();x.moveTo(px-w/2,py);x.quadraticCurveTo(px+(R()-.5)*20,py+l*.5,px-w*.2,py+l);x.lineTo(px+w*.2,py+l);x.quadraticCurveTo(px+(R()-.5)*20,py+l*.5,px+w/2,py);x.fill()}
+ for(let q=0;q<10*k;q++){const cx=R()*W,cy=R()*H,r=18+R()*46;const gr=x.createRadialGradient(cx,cy,0,cx,cy,r);gr.addColorStop(0,'rgba(225,228,218,.1)');gr.addColorStop(1,'rgba(225,228,218,0)');x.fillStyle=gr;x.fillRect(cx-r,cy-r,2*r,2*r);for(let p=0;p<r*2;p++){const a=R()*6.283,dd=Math.sqrt(R())*r,pr=.4+R()*1.2;x.fillStyle='rgba(0,0,0,'+(.14+R()*.22)+')';x.beginPath();x.arc(cx+Math.cos(a)*dd,cy+Math.sin(a)*dd,pr,0,7);x.fill()}}
+ const crack=(px,py,a,len,w,dp)=>{x.lineCap='round';const pts=[[px,py]];for(let q=0;q<len;q++){a+=(R()-.5)*.7;px+=Math.cos(a)*4.5;py+=Math.sin(a)*4.5;pts.push([px,py]);if(dp<2&&R()<.06)crack(px,py,a+(R()<.5?-1:1)*(.5+R()*.6),len*.45|0,w*.65,dp+1)}
+  x.strokeStyle='rgba(255,255,250,.16)';x.lineWidth=w+.8;x.beginPath();pts.forEach(([u,v],i)=>i?x.lineTo(u+.8,v+.9):x.moveTo(u+.8,v+.9));x.stroke();x.strokeStyle='rgba(18,20,16,.5)';x.lineWidth=w;x.beginPath();pts.forEach(([u,v],i)=>i?x.lineTo(u,v):x.moveTo(u,v));x.stroke()};
+ for(let q=0;q<4*k;q++)crack(R()*W,R()*H,R()*6.283,14+R()*26|0,.6+R()*.5,0);
+ return c.toDataURL('image/jpeg',.88)}let done=0;const put=()=>{if(done)return;const h=document.getElementById('habitat');if(!h)return;done=1;try{document.documentElement.style.setProperty('--hab-stone','url('+habFloor(585,4200)+')')}catch(e){}};new MutationObserver(put).observe(document.documentElement,{childList:true,subtree:true});put()})();</script><script>(function habitatUI(M){
+ try{window.MomentumHabitat={tools:M.tools.map(t=>({id:t.id,name:t.name}))}}catch(e){}
+ const key="momentum-habitat-v1";
+ let state=M.normalize(null),warning="",room="",roomTrail=[],editing=false,modal="",draft=[],draftName="",query="",timerTick=null;
+ try{const raw=localStorage.getItem(key);if(raw)state=M.normalize(JSON.parse(raw))}catch(e){warning="Could not read saved Habitat data. Existing data has not been replaced."}
+ const E=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
+ function commit(a){if(warning.startsWith("Could not read")){toast(warning);return false}const res=M.reduce(state,{id:uid(),...a},Date.now());if(!res.ok){toast(res.message);return false}try{localStorage.setItem(key,JSON.stringify(res.state));state=res.state;warning="";return true}catch(e){warning="Storage unavailable. Change was not saved.";toast(warning);return false}}
+ const btn=(label,act,attrs="",cls="")=>'<button type="button" class="'+cls+'" data-ha="'+act+'" '+attrs+'>'+E(label)+'</button>';
+ const label=(s)=>'<div class="hab-label">'+E(s)+'</div>';
+ const toolAttr=id=>'data-tool="'+E(id)+'"';
+  const HAB_SIG={"gym": "<path d=\"M-3.8 6A6.9 6.9 0 1 1 3.8 6\"/><path d=\"M0 -8.2L-5.5 6M0 -8.2L5.5 6\"/><path d=\"M-5.5 6L-8.4 8.6H-3.8V6\"/><path d=\"M5.5 6L8.4 8.6H3.8V6\"/><circle cx=\"0\" cy=\"0.8\" r=\"0.95\" fill=\"currentColor\" stroke=\"none\"/>", "kitchen": "<path d=\"M-9.2 -1.5H9.2A9.2 9.2 0 0 1 -9.2 -1.5Z\"/><path d=\"M.6 1Q.2 -6.8 7 -7.4Q7.6 .2 .6 1Z\"/><circle cx=\"0\" cy=\"4.8\" r=\"0.95\" fill=\"currentColor\" stroke=\"none\"/>", "baths": "<circle cx=\".3\" cy=\"3.3\" r=\"7.5\"/><path d=\"M-9 -8.8Q-.6 -8.6 .3 2.2Q1.2 -8.6 9.8 -9\"/><circle cx=\"0.3\" cy=\"-9.8\" r=\"0.95\" fill=\"currentColor\" stroke=\"none\"/>", "sanctuary": "<circle cx=\"0\" cy=\".4\" r=\"8.5\"/><ellipse cx=\"0\" cy=\".4\" rx=\"11\" ry=\"4.6\" transform=\"rotate(-44 0 .4)\"/><circle cx=\"0\" cy=\"0.4\" r=\"0.95\" fill=\"currentColor\" stroke=\"none\"/>", "retreat": "<path d=\"M-9.2 -5.9H10\"/><path d=\"M-8.4 -5.9A8.4 8.4 0 0 0 8.4 -5.9\"/><path d=\"M-4.6 -5.9A4.6 4.6 0 0 0 4.6 -5.9\"/><path d=\"M0 -1.3V5\"/><circle cx=\"0\" cy=\"6.1\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/>", "apothecary": "<path d=\"M-9.8 -8.2H9.8L0 8.5Z\"/><circle cx=\"0\" cy=\"1.8\" r=\"6.5\"/><path d=\"M0 -3.8V-1.6M-1.1 -2.7H1.1\"/><circle cx=\"0\" cy=\"1.9\" r=\"0.95\" fill=\"currentColor\" stroke=\"none\"/>", "clinic": "<circle cx=\"0\" cy=\".3\" r=\"9.3\"/><path d=\"M-9.3 .3H-5.7L-2.8 -6.2L3.7 6.6L6.7 .3H9.3\"/><circle cx=\"0.3\" cy=\"0.3\" r=\"0.95\" fill=\"currentColor\" stroke=\"none\"/>"};
+ const sig=k=>'<svg class="hab-sig" viewBox="-12 -12 24 24" aria-hidden="true">'+HAB_SIG[k]+'</svg>';
+ const photo=(k,cls)=>'<img class="'+(cls||"hab-photo")+'" src="/habitat-photo/'+k+'.webp" alt="" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'">';
+ const nm=(r,extra)=>'<span class="hab-nm">'+sig(r.id)+'<span><b>'+E(r.name.replace(/^The /,""))+'</b><small>'+E(r.sub+(extra?" · "+extra:""))+'</small></span><i aria-hidden="true">›</i></span>';
+ function todayHTML(){const now=Date.now(),D=t=>new Date(t).toDateString(),T=D(now),logs=state.logs.filter(l=>D(l.ts)===T),chips=[];
+  let wo=null;try{wo=typeof woLoad==="function"?woLoad():null}catch(e){}
+  let gym="No workouts yet";if(wo&&wo.cur)gym="Workout in progress";else if(wo&&wo.log&&wo.log.length){const L=wo.log[wo.log.length-1],days=Math.round((new Date(T)-new Date(new Date(L.end||L.start||now).toDateString()))/864e5);gym=days<=0?"Trained today"+(L.mins?" · "+L.mins+" min":""):days===1?"Trained yesterday":"Last trained "+days+" days ago"}
+  chips.push(["gym","Gym",gym]);
+  const ml=logs.filter(l=>l.tool==="water").reduce((n,l)=>n+(Number(l.value)||0),0);chips.push(["kitchen","Water",ml?(ml/1000).toFixed(ml%1000?2:1).replace(/0$/,"")+" L today":"None yet today"]);
+  const regs=["vitamins","supplements","peptides","medication"],items=regs.reduce((n,k)=>n+(state.regimens[k]||[]).length,0);
+  if(items){const done=new Set(logs.filter(l=>regs.includes(l.tool)&&l.item).map(l=>l.item)).size;chips.push(["apothecary","Apothecary",done+" of "+items+" taken"])}else chips.push(["apothecary","Apothecary","Add your supplements"]);
+  const mind=logs.filter(l=>["meditation","breath","relax","focus"].includes(l.tool)).length;chips.push(["sanctuary","Mind",mind?mind+" practice"+(mind>1?"s":"")+" today":"Nothing yet today"]);
+  const sl=state.logs.filter(l=>l.tool==="sleep"&&now-l.ts<20*36e5).pop();chips.push(["retreat","Sleep",sl?(sl.text||"Logged").slice(0,26):"Log last night"]);
+  return '<div class="hab-today">'+chips.map(([k,n,v])=>'<button class="hab-chip" data-ha="room" data-room="'+k+'">'+sig(k)+'<span><small>'+E(n)+'</small><b>'+E(v)+'</b></span></button>').join('')+'</div>'}
+ const CREDITS=[["Francesco Meneghello / Archello","https://archello.com/project/industrial-loft-4"],["Hotel Designs / Lindian Village","https://hoteldesigns.net/main-slider/lindian-village-beach-resort-rhodes-curio-collection-by-hilton-debuts-on-the-greek-island/"],["Rocabu Designs","https://rocabudesigns.com/blogs/interior-design-inspiration/cozy-canadian-winter-redecorating-ideas-to-warm-your-home"],["The Lawson","https://www.the-lawson.com/"],["Stonevia","https://stonevia.co.uk/"],["Sher Maker / gooood","https://www.gooood.cn/aesop-thonglor-by-sher-maker.htm"],["Ideal House","https://ideal.house/hi/community/post/735223942104197"],["MAKHNO Studio / Archinect","https://archinect.com/makhnostudio/project/vroda-clinic-spa"]];
+
+ function summary(id){const t=M.byId[id],records=state.logs.filter(l=>l.tool===id),daily=records.filter(l=>M.day(l.ts)===M.day(Date.now()));
+ if(id==="workout"){const d=woLoad();return d.cur?"Resume "+d.cur.name:d.plans.length?d.plans.length+" saved workout"+(d.plans.length===1?"":"s"):"Build your first workout"}
+ if(id==="records")return woLoad().log.length+" completed workouts";
+ if(t.type==="water")return daily.reduce((n,l)=>n+(Number(l.value)||0),0)+" ml today";
+ if(t.type==="macros")return daily.reduce((n,l)=>n+(Number(l.value?.kcal)||0),0)+" kcal logged today";
+ if(t.type==="timer")return state.timers[id]?"Timer in progress":t.desc;
+ if(t.type==="regimen")return state.regimens[id].length+" saved item"+(state.regimens[id].length===1?"":"s");
+ return records.length?records.length+" record"+(records.length===1?"":"s"):t.desc;
+ }
+ function card(id,r){const t=M.byId[id],wide=state.wide[r.id].includes(id)||id==="workout"&&!editing;
+ return '<article class="hab-widget '+(wide?"wide":"")+'"><button class="hab-widget-main" data-ha="tool" '+toolAttr(id)+'><span class="hab-mini-sigil">◇</span><span class="hab-widget-title">'+E(t.name)+'</span><span class="hab-widget-desc">'+E(summary(id))+'</span><span class="hab-arrow" aria-hidden="true">↗</span></button>'+(editing?'<div class="hab-edit">'+btn("↑","move",toolAttr(id)+' data-dir="-1"')+btn("↓","move",toolAttr(id)+' data-dir="1"')+btn("Size","wide",toolAttr(id))+btn("Remove","unpin",toolAttr(id))+'</div>':'')+'</article>';
+ }
+ function activeHTML(){if(!state.active)return "";const a=state.active;return '<section class="hab-panel">'+label("In practice")+'<h3>'+E(a.name)+'</h3><p>'+a.done.length+' of '+a.items.length+' steps</p>'+a.items.map((id,i)=>'<div class="hab-step">'+btn(a.done.includes(i)?"✓":"○","session-check",'data-index="'+i+'" aria-label="Toggle step '+(i+1)+'"')+btn(M.byId[id].name,"tool",toolAttr(id))+'</div>').join("")+'<div class="hab-actions">'+(a.done.length===a.items.length?btn("Complete session","session-end","","hab-primary"):"")+btn("End session","session-abandon")+'</div><p class="hab-note">Open a tool and mark its step when you have completed it. Existing records are kept.</p></section>'}
+ function render(){
+ const root=document.getElementById("habitat");if(!root)return;
+ const r=M.byRoom[room];root.className="hab-root";if(r)root.dataset.room=r.id;else delete root.dataset.room;root.style.setProperty("--hab-tone",r?r.tone:"#bac8ae");
+ let content=warning?'<p class="hab-note" role="alert">'+E(warning)+'</p>':'';
+ if(!r){
+ content+='<div class="hab-heading">'+photo("habitat","hab-entrance")+'<h2><svg class="hab-word" viewBox="-2.3 -2.3 183.6 24.6" role="img" aria-label="Habitat" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="miter"><path transform="translate(0 0)" d="M0 0V20M24 0V20M0 10H24"/><path transform="translate(32 0)" d="M0 20L13 0L26 20M7.3 13H18.7"/><path transform="translate(66 0)" d="M0 0V20H16A5 5 0 0 0 16 10H0M0 10H14.5A5 5 0 0 0 14.5 0H0"/><path transform="translate(96 0)" d="M0 0V20"/><path transform="translate(101.5 0)" d="M0 0H24M12 0V20"/><path transform="translate(127 0)" d="M0 20L13 0L26 20M7.3 13H18.7"/><path transform="translate(155 0)" d="M0 0H24M12 0V20"/></svg></h2></div>'+activeHTML()+'<div class="hab-rooms">'+M.primary.map((id,i)=>{const r=M.byRoom[id];return '<button class="hab-room'+(i?'':' wide')+'" data-ha="room" data-room="'+r.id+'" style="--tone:'+r.tone+';--room:'+r.bg+'">'+photo(r.id)+nm(r)+'</button>'}).join('')+'</div>'+(()=>{const c=M.byRoom.clinic;return '<button class="hab-clinic" data-ha="room" data-room="clinic">'+photo('clinic','')+nm(c,'your health records')+'</button>'})()+'<details class="hab-credits"><summary>Image sources</summary>'+CREDITS.map(([n,u])=>'<div><a href="'+u+'" target="_blank" rel="noopener noreferrer">'+E(n)+'</a></div>').join('')+'</details>';
+ }else{
+ const previous=roomTrail.length?roomTrail[roomTrail.length-1].room:"";const back='<button type="button" data-ha="back" aria-label="Back">'+bkRet()+' '+E(previous?M.byRoom[previous].name.replace(/^The /,''):"All environments")+'</button>';
+  content+='<div class="hab-section-head">'+back+btn(editing?"Done":"Personalise","edit")+(r.hub?'':'<button type="button" class="hab-link" data-ha="room" data-room="clinic">Clinic ›</button>')+'</div><div class="hab-hero" style="--tone:'+r.tone+';--room:'+r.bg+'">'+photo(r.id)+nm(r).replace('<i aria-hidden="true">›</i>','')+'<p>'+E(r.desc)+'</p></div>'+(r.id==='kitchen'?'<button class="hab-sub" data-ha="room" data-room="apothecary">'+photo('apothecary')+nm(M.byRoom.apothecary,'vitamins, supplements, peptides')+'</button>':'')+activeHTML()+'<div class="hab-section-head">'+label("Tools")+btn("+ Add","library")+'</div><div class="hab-grid">'+state.layout[r.id].map(id=>card(id,r)).join("")+'</div>';
+ if(!state.layout[r.id].length)content+='<p class="hab-note">Your habitat is empty. Add a tool to make it yours.</p>';
+ }
+ content+='<section class="hab-panel"><div class="hab-section-head">'+label("Sessions")+btn("+ Build","builder")+'</div>'+state.sessions.map(s=>'<div class="hab-step">'+btn(s.name,"session-start",'data-id="'+E(s.id)+'"')+'<small>'+s.items.length+' steps</small>'+btn("Remove","session-remove",'data-id="'+E(s.id)+'"')+'</div>').join("")+(state.sessions.length?"":'<p>Combine any tools into a reusable routine.</p>')+'</section><p class="hab-note">Habitat records are stored on this device. Existing Momentum workouts remain unchanged.</p>';
+ root.innerHTML=content;
+ }
+try{Object.assign(window.MomentumHabitat,{commit:a=>commit(a),get:()=>state,render:()=>render(),close:()=>close(),room:()=>room,rooms:Object.values(M.byRoom).map(r=>({id:r.id,name:r.name,sub:r.sub,hub:r.hub,parent:r.parent}))})}catch(e){} function open(kind){modal=kind;query="";if(kind==="builder"){draft=[];draftName=""}drawModal();document.getElementById("hab-dialog")?.focus()}
+ function close(){modal="";document.getElementById("hab-dialog")?.remove();clearInterval(timerTick);timerTick=null;render()}
+ function history(id){const logs=state.logs.filter(l=>l.tool===id).slice(-30).reverse();return '<details class="hab-history"><summary>Recent history · '+state.logs.filter(l=>l.tool===id).length+'</summary>'+(logs.length?logs.map(l=>'<div class="hab-history-row"><div><strong>'+E(l.text)+'</strong><small>'+E(new Date(l.ts).toLocaleString())+'</small></div>'+btn("Delete","delete-log",'data-id="'+E(l.id)+'"')+'</div>').join(""):'<p>No records yet.</p>')+'</details>'}
+ function drawModal(){
+ clearInterval(timerTick);timerTick=null;
+ let el=document.getElementById("hab-dialog");if(!el){el=document.createElement("div");el.id="hab-dialog";el.tabIndex=-1;el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label","Habitat tool");document.body.appendChild(el)}
+ let title="",h="";
+ if(modal==="library"||modal==="workout-tools"){
+ title=modal==="workout-tools"?"Within reach":"All tools";
+ h='<input id="hab-query" class="hab-input" type="search" placeholder="Find a tool" aria-label="Search tools" value="'+E(query)+'"><div id="hab-results"></div>';
+ }else if(modal==="builder"){
+ title="Build a session";h='<label>Session name<input id="hab-session-name" class="hab-input" maxlength="100" placeholder="e.g. Evening care" value="'+E(draftName)+'"></label>'+label("Sequence")+draft.map((id,i)=>'<div class="hab-step"><span>'+(i+1)+'. '+E(M.byId[id].name)+'</span>'+btn("↑","draft-up",'data-index="'+i+'"')+btn("↓","draft-down",'data-index="'+i+'"')+btn("×","draft-remove",'data-index="'+i+'" aria-label="Remove step"')+'</div>').join("")+'<label>Add tool<select id="hab-builder-select" class="hab-input">'+M.tools.map(t=>'<option value="'+t.id+'">'+E(t.name)+'</option>').join("")+'</select></label>'+btn("+ Add step","draft-add","","hab-primary")+btn("Save session","session-save","","hab-primary");
+ }else{
+ const t=M.byId[modal];if(!t){close();return}title=t.name;h='<p>'+E(t.desc)+'</p>';
+ if(t.id==="workout"){h+=woCard();}else if(t.id==="records"){h+=btn("Open training history","native-records","","hab-primary")}else if(t.id==="focus"){h+=btn("Open Focus timer","native-focus","","hab-primary")}
+ else if(t.type==="timer"){
+ const a=state.timers[t.id];h+=t.id==="pelvic"?'<p class="hab-note">Use this timer for a practice you already know or have been advised to do. Pelvic floor relaxation is also important; stop if you have pain.</p>':"";
+ h+=a?'<div class="hab-clock" id="hab-clock" role="timer"></div>'+btn("Record completed practice","timer-finish",'id="hab-finish" '+toolAttr(t.id),"hab-primary")+btn("Cancel timer","timer-cancel",toolAttr(t.id)):'<label>Duration in seconds<input class="hab-input" id="hab-seconds" type="number" min="1" max="7200" step="1" value="300"></label>'+btn("Start timer","timer-start",toolAttr(t.id),"hab-primary");
+ }else if(t.type==="regimen"){
+ if(["medication","peptides"].includes(t.id))h+='<p class="hab-note">Record your existing clinician-prescribed instructions only. This tool does not recommend medicines, doses or treatment schedules.</p>';
+ h+=state.regimens[t.id].map(item=>'<div class="hab-history-row"><div><strong>'+E(item.name)+'</strong><small>'+E(item.detail)+'</small></div>'+btn("Log","reg-done",toolAttr(t.id)+' data-item="'+E(item.id)+'"')+btn("Remove","reg-remove",toolAttr(t.id)+' data-item="'+E(item.id)+'"')+'</div>').join("")+'<label>Item<input id="hab-reg-name" class="hab-input" maxlength="100" placeholder="Name"></label><label>Instructions / notes<input id="hab-reg-detail" class="hab-input" maxlength="250" placeholder="Your existing instructions"></label>'+btn("Add item","reg-add",toolAttr(t.id),"hab-primary");
+ }else if(t.type==="water"){
+ h+='<div class="hab-total">'+E(summary(t.id))+'</div><div class="hab-actions">'+[150,250,500].map(v=>btn("+"+v+" ml","water-quick",'data-value="'+v+'"')).join("")+'</div><label>Custom amount (ml)<input id="hab-water" class="hab-input" type="number" min="1" max="5000" step="1" placeholder="250"></label>'+btn("Log water","water-custom","","hab-primary");
+ }else if(t.type==="macros"){
+ h+='<div class="hab-total">'+E(summary(t.id))+'</div>'+[["kcal","Calories (kcal)"],["protein","Protein (g)"],["carbs","Carbohydrate (g)"],["fat","Fat (g)"]].map(([id,n])=>'<label>'+n+'<input id="hab-'+id+'" class="hab-input" type="number" min="0" step="any" value="0"></label>').join("")+btn("Save macros","log-macros",toolAttr(t.id),"hab-primary");
+ }else{
+ h+='<label>Your record<textarea id="hab-log" class="hab-input" maxlength="500" rows="4" placeholder="Enter details and units where relevant"></textarea></label>'+btn("Save record","log-text",toolAttr(t.id),"hab-primary");
+ }
+ if(t.type!=="native")h+=history(t.id);
+ }
+ el.innerHTML='<section class="hab-modal-inner"><div class="hab-section-head">'+label("Wellbeing · Tools")+btn("Close","close")+'</div><h2>'+E(title)+'</h2>'+h+'</section>';
+ if(modal==="library"||modal==="workout-tools"){el.querySelector("#hab-query").addEventListener("input",e=>{query=e.target.value;drawResults()});drawResults()}
+ if(modal==="builder"){el.querySelector("#hab-session-name").addEventListener("input",e=>draftName=e.target.value)}
+ if(M.byId[modal]?.type==="timer"&&state.timers[modal]){
+ const tick=()=>{const a=state.timers[modal],c=document.getElementById("hab-clock"),b=document.getElementById("hab-finish");if(!a||!c)return;const n=Math.max(0,Math.ceil((a.end-Date.now())/1000));c.textContent=Math.floor(n/60)+":"+String(n%60).padStart(2,"0");if(b)b.disabled=n>0};tick();timerTick=setInterval(tick,500)
+ }
+ }
+ function drawResults(){const el=document.getElementById("hab-results");if(!el)return;const q=query.trim().toLowerCase(),r=M.byRoom[room];el.innerHTML=M.tools.filter(t=>(modal!=="workout-tools"||t.id!=="workout"&&t.id!=="records"&&t.id!=="focus")&&(!q||(t.name+" "+t.desc).toLowerCase().includes(q))).map(t=>'<div class="hab-library-row"><button data-ha="tool" '+toolAttr(t.id)+'><strong>'+E(t.name)+'</strong><small>'+E(t.desc)+'</small></button>'+(r&&modal!=="workout-tools"?btn(state.layout[r.id].includes(t.id)?"Added":"+ Add","pin",toolAttr(t.id)+(state.layout[r.id].includes(t.id)?" disabled":"")):"")+'</div>').join("")||'<p>No matching tools.</p>'}
+ function value(id){return document.getElementById(id)?.value??""}
+ document.addEventListener("click",e=>{
+ const b=e.target.closest?.("[data-ha]");const dialog=document.getElementById("hab-dialog");
+ if(!b){const n=e.target.closest?.("#hab-dialog [data-wo]");if(n){e.preventDefault();e.stopImmediatePropagation();const k=n.dataset.wo;close();woOpen(k)}return}
+ e.preventDefault();e.stopImmediatePropagation();
+ const a=b.dataset.ha,t=b.dataset.tool,id=b.dataset.id,i=Number(b.dataset.index);
+ switch(a){
+ case "room":if(!M.byRoom[b.dataset.room]||room===b.dataset.room)return;roomTrail.push({room,editing,y:document.getElementById("mir").scrollTop});room=b.dataset.room;editing=false;render();document.getElementById("mir").scrollTop=0;return;
+ case "back":{const prev=roomTrail.pop()||{room:"",editing:false,y:0};room=prev.room;editing=prev.editing;render();document.getElementById("mir").scrollTop=prev.y;return}
+ case "home":room="";roomTrail=[];editing=false;render();document.getElementById("mir").scrollTop=0;return;
+ case "edit":editing=!editing;render();return;
+ case "library":case "builder":case "workout-tools":open(a);return;
+ case "tool":open(t);return;
+ case "close":close();return;
+ case "native-records":close();woHist();return;
+ case "native-focus":close();mirClose();go("focus");return;
+ case "draft-add":if(draft.length<50)draft.push(value("hab-builder-select"));drawModal();return;
+ case "draft-remove":draft.splice(i,1);drawModal();return;
+ case "draft-up":case "draft-down":{const j=i+(a==="draft-up"?-1:1);if(j>=0&&j<draft.length)[draft[i],draft[j]]=[draft[j],draft[i]];drawModal();return}
+ }
+ let action={type:a,room,tool:t,id:id||uid(),index:i,item:b.dataset.item,dir:Number(b.dataset.dir)};
+ if(a==="water-quick"||a==="water-custom")action={type:"log",tool:"water",value:a==="water-quick"?Number(b.dataset.value):Number(value("hab-water")),id:uid()};
+ if(a==="log-text")action={type:"log",tool:t,text:value("hab-log"),id:uid()};
+ if(a==="log-macros")action={type:"log",tool:t,value:Object.fromEntries(["kcal","protein","carbs","fat"].map(k=>[k,Number(value("hab-"+k))])),id:uid()};
+ if(a==="reg-add")Object.assign(action,{name:value("hab-reg-name"),detail:value("hab-reg-detail")});
+ if(a==="timer-start")action.seconds=Number(value("hab-seconds"));
+ if(a==="session-save")Object.assign(action,{name:draftName,items:draft});
+ if(["reg-remove","delete-log","session-remove","session-abandon"].includes(a)&&!confirm(a==="session-abandon"?"End this session? Existing tool records will be kept.":"Remove this item?"))return;
+ if(a==="session-start"&&state.active){toast("Finish or end the current session first.");return}
+ if(commit(action)){render();if(a==="session-save"){close();toast("Session saved")}else if(dialog){if(a==="pin")drawResults();else drawModal()}if(["log","log-text","log-macros","water-quick","water-custom","reg-done","timer-finish"].includes(a))toast("Recorded")}
+ },true);
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal){e.preventDefault();close()}});
+ const oldDraw=mirDraw;
+ mirDraw=function(keep){oldDraw(keep);if(MIRV.p!=="wellbeing")return;const host=document.querySelector("#mir .mirin");if(!host)return;const old=document.createElement("details");old.className="hab-legacy";const summary=document.createElement("summary");summary.textContent="Reflections & existing Wellbeing tools";old.appendChild(summary);while(host.firstChild)old.appendChild(host.firstChild);const root=document.createElement("section");root.id="habitat";host.append(root,old);render()};
+ const oldMirWire=mirWire;
+ mirWire=function(){const el=$('mir');el.addEventListener('click',e=>{if(MIRV.p==="wellbeing"&&room&&e.target.closest('#mirx')){e.stopImmediatePropagation();const prev=roomTrail.pop()||{room:"",editing:false,y:0};room=prev.room;editing=prev.editing;render();el.scrollTop=prev.y;}},true);oldMirWire()};
+ const oldOpen=mirOpen;
+ mirOpen=function(p){if(p==="wellbeing"){room="";roomTrail=[];editing=false}return oldOpen(p)};
+})((function habitatModel(){
+ const rooms=[
+ {id:"gym",sub:"The Potential",primary:1,name:"The Gym",desc:"Strength · movement · mobility",tone:"#b9c6a2",bg:"#242d25",defaults:["workout","mobility","stretch","pelvic","water","records","activity","body"]},
+ {id:"kitchen",sub:"The Nourishment",primary:1,name:"The Kitchen",desc:"Food · hydration · nourishment",tone:"#d9bf95",bg:"#342a21",defaults:["food","water","macros","recipes","digestion"]},
+ {id:"sanctuary",sub:"The Inner World",primary:1,name:"The Sanctuary",desc:"Meditation · breath · quiet",tone:"#c1b8db",bg:"#292638",defaults:["meditation","breath","focus","relax"]},
+ {id:"apothecary",sub:"The Purification",parent:"kitchen",name:"The Apothecary",desc:"Supplements · prescribed care",tone:"#d2b499",bg:"#342823",defaults:["vitamins","medication","peptides","supplements"]},
+ {id:"baths",sub:"The Renewal",primary:1,name:"The Baths",desc:"Skin · hair · daily care",tone:"#a9c9cb",bg:"#203137",defaults:["skin","hair","oral","hygiene","sun"]},
+ {id:"retreat",sub:"The Descent",primary:1,name:"The Retreat",desc:"Sleep · rest · restoration",tone:"#a6b7d9",bg:"#252b3b",defaults:["sleep","recovery","stretch","mobility","relax"]},
+ {id:"clinic",sub:"The Living Self",hub:1,name:"The Clinic",desc:"Vitals · health · records",tone:"#d2aaa8",bg:"#352728",defaults:["vitals","symptoms","appointments","sexual","labs","medication","body"]}
+ ];
+ const tools=[
+ ["workout","Workout","native","Saved training sessions"],["records","Training records","native","Sets, weights and personal records"],["focus","Focus timer","native","Existing Momentum timer"],
+ ["mobility","Mobility","timer","Joint-specific practice"],["stretch","Stretching","timer","Warm-up or cooldown"],["pelvic","Pelvic floor","timer","Relaxation or clinician-guided practice"],["activity","Activity","log","Walking, cardio or sport"],["body","Body measurements","log","Record a measurement and unit"],["water","Hydration","water","Log water in ml"],["food","Food diary","log","Record meals"],["macros","Macros","macros","Log calories and macros"],["recipes","Recipes","log","Save meals and recipe notes"],["digestion","Digestion","log","Record observations"],["meditation","Meditation","timer","A quiet timed practice"],["breath","Breathwork","timer","Gentle breathing at your own pace"],["relax","Relaxation","timer","Unwind without targets"],["vitamins","Vitamins","regimen","Personal vitamin checklist"],["medication","Medication","regimen","Record prescribed instructions"],["peptides","Peptides","regimen","Track clinician-prescribed treatment only"],["supplements","Supplements","regimen","Record your existing regimen"],["skin","Skincare","regimen","Your own care steps"],["hair","Hair & scalp","regimen","Your own care steps"],["oral","Oral care","regimen","Your own care steps"],["hygiene","Body care","regimen","Your own care steps"],["sun","Sun protection","regimen","Your own care steps"],["sleep","Sleep","log","Record duration and observations"],["recovery","Recovery","log","Record rest and recovery"],["vitals","Vital signs","log","Record measurements with units"],["symptoms","Symptoms","log","Record what you notice"],["appointments","Appointments","log","Record appointment details"],["sexual","Intimate health","log","Private on this device"],["labs","Health records","log","Record results and units"]
+ ].map(([id,name,type,desc])=>({id,name,type,desc}));
+ const primary=["gym","kitchen","baths","sanctuary","retreat"];
+ const byId=Object.fromEntries(tools.map(t=>[t.id,t]));
+ const byRoom=Object.fromEntries(rooms.map(r=>[r.id,r]));
+ const uniq=a=>[...new Set(a)];
+ const validIds=a=>uniq((Array.isArray(a)?a:[]).filter(id=>Object.hasOwn(byId,id)));
+ const safeText=(v,n=500)=>typeof v==="string"?v.trim().slice(0,n):"";
+ const day=ts=>{const d=new Date(ts);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")};
+ function normalize(raw){
+  const x=raw&&typeof raw==="object"?raw:{};
+  const layout=Object.fromEntries(rooms.map(r=>[r.id,Array.isArray(x.layout?.[r.id])?validIds(x.layout[r.id]):r.defaults.slice()]));
+  const wide=Object.fromEntries(rooms.map(r=>[r.id,validIds(x.wide?.[r.id])]));
+  const logs=(Array.isArray(x.logs)?x.logs:[]).filter(l=>l&&Object.hasOwn(byId,l.tool)&&typeof l.id==="string"&&Number.isFinite(l.ts)&&Math.abs(l.ts)<=8640000000000000&&typeof l.text==="string").slice(-10000);
+  const regimens=Object.fromEntries(tools.filter(t=>t.type==="regimen").map(t=>[t.id,(Array.isArray(x.regimens?.[t.id])?x.regimens[t.id]:[]).filter(r=>r&&typeof r.id==="string"&&typeof r.name==="string").slice(0,100)]));
+  const timers=Object.fromEntries(tools.filter(t=>t.type==="timer").map(t=>{const a=x.timers?.[t.id];return [t.id,a&&Number.isFinite(a.end)&&Number.isFinite(a.seconds)&&a.seconds>=1&&a.seconds<=7200?{end:a.end,seconds:a.seconds}:null]}));
+  const sessions=(Array.isArray(x.sessions)?x.sessions:[]).filter(s=>s&&typeof s.id==="string"&&typeof s.name==="string"&&Array.isArray(s.items)).map(s=>({...s,items:s.items.filter(i=>Object.hasOwn(byId,i)).slice(0,50)})).filter(s=>s.items.length).slice(0,100);
+  const a=x.active;const active=a&&typeof a.name==="string"&&Array.isArray(a.items)&&a.items.length&&a.items.every(i=>Object.hasOwn(byId,i))?{name:a.name,items:a.items.slice(0,50),done:uniq((Array.isArray(a.done)?a.done:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<Math.min(50,a.items.length)))}:null;
+  return {layout,wide,logs,regimens,timers,sessions,active};
+ }
+ function reduce(state,a,now){
+  const s=normalize(state);const t=Object.hasOwn(byId,a.tool)?byId[a.tool]:null;const r=Object.hasOwn(byRoom,a.room)?byRoom[a.room]:null;
+  const fail=message=>({ok:false,message,state});
+  const addLog=(tool,text,value,extra={})=>{if(!a.id||s.logs.some(l=>l.id===a.id))return false;if(s.logs.length>=10000)return false;s.logs.push({id:a.id,tool,ts:now,text,value,...extra});return true};
+  switch(a.type){
+   case "pin":if(!r||!t)return fail("Unknown tool");if(!s.layout[r.id].includes(t.id))s.layout[r.id].push(t.id);break;
+   case "unpin":if(!r||!t)return fail("Unknown tool");s.layout[r.id]=s.layout[r.id].filter(i=>i!==t.id);break;
+   case "move":{if(!r||!t||![-1,1].includes(a.dir))return fail("Invalid move");const l=s.layout[r.id],i=l.indexOf(t.id),j=i+a.dir;if(i<0||j<0||j>=l.length)return fail("No move");[l[i],l[j]]=[l[j],l[i]];break}
+   case "wide":if(!r||!t)return fail("Unknown tool");s.wide[r.id]=s.wide[r.id].includes(t.id)?s.wide[r.id].filter(i=>i!==t.id):[...s.wide[r.id],t.id];break;
+   case "log":{if(!t||t.type==="native"||t.type==="timer"||t.type==="regimen")return fail("Invalid record");let v=null,msg=safeText(a.text);
+    if(t.type==="water"){v=Number(a.value);if(!Number.isFinite(v)||v<=0||v>5000)return fail("Enter an amount from 1 to 5000 ml");msg=v+" ml"}
+    else if(t.type==="macros"){const vals=a.value;if(!vals||!["kcal","protein","carbs","fat"].every(k=>typeof vals[k]==="number"&&Number.isFinite(vals[k])&&vals[k]>=0&&vals[k]<=20000))return fail("Enter valid non-negative amounts");v=vals;msg=(msg?msg+" · ":"")+vals.kcal+" kcal · P "+vals.protein+"g · C "+vals.carbs+"g · F "+vals.fat+"g"}
+    else if(!msg)return fail("Enter a record first");
+    if(!addLog(t.id,msg,v))return fail("Record already saved or history full");break}
+   case "delete-log":{if(!s.logs.some(l=>l.id===a.id))return fail("Record not found");s.logs=s.logs.filter(l=>l.id!==a.id);break}
+   case "reg-add":{if(t?.type!=="regimen")return fail("Invalid regimen");const name=safeText(a.name,100);if(!name||!a.id||s.regimens[t.id].length>=100||s.regimens[t.id].some(x=>x.id===a.id))return fail("Enter a unique item");s.regimens[t.id].push({id:a.id,name,detail:safeText(a.detail,250)});break}
+   case "reg-remove":if(t?.type!=="regimen")return fail("Invalid regimen");s.regimens[t.id]=s.regimens[t.id].filter(x=>x.id!==a.item);break;
+   case "reg-done":{if(t?.type!=="regimen")return fail("Invalid regimen");const item=s.regimens[t.id].find(x=>x.id===a.item);if(!item)return fail("Item not found");if(!addLog(t.id,item.name+(item.detail?" · "+item.detail:""),null,{item:item.id}))return fail("Already recorded or history full");break}
+   case "timer-start":{if(t?.type!=="timer"||s.timers[t.id])return fail("Timer already running or invalid");const seconds=Number(a.seconds);if(!Number.isInteger(seconds)||seconds<1||seconds>7200)return fail("Choose 1–7200 seconds");s.timers[t.id]={end:now+seconds*1000,seconds};break}
+   case "timer-cancel":if(t?.type!=="timer")return fail("Invalid timer");s.timers[t.id]=null;break;
+   case "timer-finish":{if(t?.type!=="timer"||!s.timers[t.id]||now<s.timers[t.id].end)return fail("Timer not finished");const seconds=s.timers[t.id].seconds;if(!addLog(t.id,seconds+" sec completed",seconds))return fail("Already recorded or history full");s.timers[t.id]=null;break}
+   case "session-save":{const name=safeText(a.name,100),items=(Array.isArray(a.items)?a.items:[]).filter(i=>Object.hasOwn(byId,i)).slice(0,50);if(!name||!items.length||!a.id||s.sessions.length>=100||s.sessions.some(x=>x.id===a.id))return fail("Name the session and add tools");s.sessions.push({id:a.id,name,items});break}
+   case "session-remove":s.sessions=s.sessions.filter(x=>x.id!==a.id);break;
+   case "session-start":{if(s.active)return fail("Finish or abandon the current session first");const q=s.sessions.find(x=>x.id===a.id);if(!q)return fail("Session not found");s.active={name:q.name,items:q.items.slice(),done:[]};break}
+   case "session-check":{if(!s.active||!Number.isInteger(a.index)||a.index<0||a.index>=s.active.items.length)return fail("Unknown session step");s.active.done=s.active.done.includes(a.index)?s.active.done.filter(i=>i!==a.index):[...s.active.done,a.index];break}
+   case "session-end":if(!s.active||s.active.done.length!==s.active.items.length)return fail("Complete all steps or end the session without completing");s.active=null;break;
+   case "session-abandon":s.active=null;break;
+   default:return fail("Unknown action");
+  }
+  return {ok:true,state:s};
+ }
+ return {primary,rooms,tools,byId,byRoom,normalize,reduce,day};
+})());</script>
